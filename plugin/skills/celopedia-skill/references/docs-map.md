@@ -125,6 +125,7 @@ Use this to find the right documentation page for any topic. Links go directly t
 | Fund your Project | https://docs.celo.org/build/fund-your-project |
 | Nightfall Privacy Layer | https://docs.celo.org/build/nightfall |
 | Build with Self (ZK Identity, includes SocialConnect) | https://docs.celo.org/build/build-with-self |
+| Sign in with a Celo wallet (SIWE + Supabase Auth) | https://docs.celo.org/build/sign-in-with-celo-wallet |
 | Build with Local Stablecoins | https://docs.celo.org/build/build-with-local-stablecoin |
 | Build with USA₮ | https://docs.celo.org/build/build-with-usat |
 | Build with DeFi | https://docs.celo.org/build/build-with-defi |
