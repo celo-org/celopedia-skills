@@ -156,7 +156,7 @@ const { ethers } = require("ethers");
 const provider = new ethers.JsonRpcProvider(
   process.env.CELO_RPC || "https://forno.celo.org"
 );
-const agent = new ethers.Wallet(process.env.AGENT_PRIVATE_KEY, provider);
+const agent = new ethers.Wallet(agentKey, provider); // agentKey: load from your secret store
 
 module.exports = async (req, res) => {
   // Agent logic: deposit, feed, withdraw — whatever your contract needs
