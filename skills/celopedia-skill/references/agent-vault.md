@@ -98,7 +98,7 @@ Driving the browser uses the proxy's WebSocket protocol, so use the SDK or the M
 # Install the package as https://docs.agentvault.io/sdk/install describes
 
 # Hosted values; a self-hosted deployment shows its own in the dashboard
-export SELF_AGENT_PAY_API_KEY=av_...
+export SELF_AGENT_PAY_API_KEY=YOUR_AGENT_VAULT_KEY
 export SELF_AGENT_PAY_PROXY_URL=wss://proxy.agentvault.io/v1
 export SELF_AGENT_PAY_API_URL=https://api.agentvault.io
 ```

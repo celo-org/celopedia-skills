@@ -10,7 +10,7 @@ Ready-to-use configuration and code snippets for building on Celo.
 > - `minipay-templates.md` — copy-paste code for 6 common patterns (payments, balances, deeplinks)
 > - `minipay-app-fit.md` — scorecard to check if your idea is a good fit before you start building
 >
-> Or scaffold immediately with: `npx @celo/celo-composer@latest create -t minipay`
+> Or scaffold immediately with Celo Composer's `minipay` template (the create command is in the Celo Composer README)
 
 ---
 
@@ -62,15 +62,15 @@ contract DeployScript is Script {
 
 ```bash
 # Deploy to Celo Sepolia
-forge script script/Deploy.s.sol --rpc-url celo_sepolia --broadcast
+forge script <your deploy script> --rpc-url celo_sepolia --broadcast
 
 # Deploy to Celo Mainnet
-forge script script/Deploy.s.sol --rpc-url celo --broadcast
+forge script <your deploy script> --rpc-url celo --broadcast
 
 # Verify on Celoscan
 forge verify-contract <ADDRESS> MyContract \
   --chain-id 42220 \
-  --etherscan-api-key $CELOSCAN_API_KEY \
+  --etherscan-api-key YOUR_CELOSCAN_API_KEY \
   --verifier-url https://api.celoscan.io/api
 ```
 
@@ -147,7 +147,7 @@ export default config;
 
 ```bash
 # Deploy
-npx hardhat run scripts/deploy.ts --network celoSepolia
+npx hardhat run <your deploy script> --network celoSepolia
 
 # Verify
 npx hardhat verify --network celo <CONTRACT_ADDRESS> <CONSTRUCTOR_ARGS>
@@ -296,16 +296,16 @@ typo scaffolds the wrong project silently — check what you got before building
 
 ```bash
 # Agent / chatbot — the AI SDK starter (no contracts, no wallet, needs a Postgres URL)
-npx @celo/celo-composer@latest create -t ai-chat
+Celo Composer template: ai-chat
 
 # MiniPay Mini App — basic + MiniPay detection and auto-connect
-npx @celo/celo-composer@latest create -t minipay
+Celo Composer template: minipay
 
 # Farcaster Mini App
-npx @celo/celo-composer@latest create -t farcaster-miniapp
+Celo Composer template: farcaster-miniapp
 
 # Plain Celo dApp
-npx @celo/celo-composer@latest create -t basic
+Celo Composer template: basic
 
 # With Thirdweb (not Composer)
 npx thirdweb create app --evm
@@ -346,7 +346,7 @@ npx thirdweb create app --evm
 ```bash
 # .env
 PRIVATE_KEY=0x...                           # Deployer private key
-CELOSCAN_API_KEY=...                        # From celoscan.io/myapikey
+CELOSCAN_API_KEY=YOUR_CELOSCAN_API_KEY      # From celoscan.io/myapikey
 WALLETCONNECT_PROJECT_ID=...                # From cloud.walletconnect.com
 CELO_RPC_URL=https://forno.celo.org         # Or your Alchemy/QuickNode URL
 ```

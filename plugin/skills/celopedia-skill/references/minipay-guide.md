@@ -25,7 +25,7 @@ To see **what is already shipping** in MiniPay (categories, publishers, deep lin
 ### Scaffold a Mini App
 
 ```bash
-npx @celo/celo-composer@latest create -t minipay
+# Scaffold with Celo Composer's minipay template; the create command is in the Celo Composer README
 ```
 
 > **Prefer a raw Next.js setup without Composer?** See `minipay-scaffold-from-scratch.md` for a minimal `create-next-app` + viem + ngrok path — useful for integrating MiniPay into an existing Next.js project or skipping Composer's monorepo/Hardhat scaffolding.
