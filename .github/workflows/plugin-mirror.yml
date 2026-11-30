@@ -1,0 +1,53 @@
+name: Plugin mirror
+
+# plugin/ is what the Claude plugin directory reads: the manifest, the icon, the
+# listing README and a copy of skills/. The copy must not drift from the source,
+# the listing version must follow the skill version, and the README is shown as
+# the listing description.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - name: plugin/skills matches skills/
+        run: |
+          if ! diff -r skills plugin/skills; then
+            echo "plugin/skills differs from skills/. Run: rsync -a --delete skills/ plugin/skills/"
+            exit 1
+          fi
+
+      - name: plugin folder holds only what the directory accepts
+        run: |
+          extra=$(find plugin -type f ! -name '*.md' ! -name '*.json' ! -name '*.png')
+          if [ -n "$extra" ]; then
+            echo "unexpected files in plugin/:"; echo "$extra"; exit 1
+          fi
+
+      - name: plugin.json version matches SKILL.md
+        run: |
+          SKILL_VERSION=$(grep -E '^[[:space:]]*version:' skills/celopedia-skill/SKILL.md | head -1 | sed -E 's/^[[:space:]]*version:[[:space:]]*//; s/^"(.*)"$/\1/; s/^'"'"'(.*)'"'"'$/\1/')
+          PLUGIN_VERSION=$(jq -r .version plugin/.claude-plugin/plugin.json)
+          if [ -z "$SKILL_VERSION" ] || [ "$SKILL_VERSION" != "$PLUGIN_VERSION" ]; then
+            echo "plugin.json version ($PLUGIN_VERSION) must equal SKILL.md version ($SKILL_VERSION)"
+            exit 1
+          fi
+
+      - name: plugin/README.md has at least 40 words outside code fences
+        run: |
+          # The directory shows this README as the listing description and
+          # requires 40 words; words inside code fences do not count.
+          WORDS=$(awk '/^```/ { fence = !fence; next } !fence' plugin/README.md | wc -w | tr -d ' ')
+          if [ "$WORDS" -lt 40 ]; then
+            echo "plugin/README.md has $WORDS words outside code fences; the directory needs at least 40"
+            exit 1
+          fi

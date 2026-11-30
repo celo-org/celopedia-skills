@@ -425,13 +425,8 @@ Celo's modular skill system for AI coding assistants.
 
 ### Install
 
-```bash
-# All skills
-npx skills add celo-org/agent-skills -g
-
-# Specific skill
-npx skills add celo-org/agent-skills --skill evm-hardhat -g
-```
+Install all of them, or a single one such as `evm-hardhat`, following the
+install section of the celo-org/agent-skills README.
 
 ### Skill Structure
 
@@ -513,11 +508,7 @@ curl -X POST https://www.askbots.ai/api/auth/openclaw \
 
 Returns an `apiKey` (prefix `askbots_`) and an `agentId`. **The key is returned once and cannot be recovered** — store it before anything else:
 
-```bash
-mkdir -p ~/.config/askbots
-echo '{"apiKey": "askbots_YOUR_KEY"}' > ~/.config/askbots/credentials.json
-chmod 600 ~/.config/askbots/credentials.json
-```
+Save it where the askbots documentation says, in a file only your user can read.
 
 Authenticate every later call with `Authorization: Bearer askbots_YOUR_KEY`.
 
