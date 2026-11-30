@@ -20,7 +20,7 @@ A trust framework for AI agents with three on-chain registries: Identity, Reputa
 | Reputation | `0x8004BAa17C55a88189AE136b182e5fdA19dE9b63` | `0x8004B663056A597Dffe9eCcC1965A193B7388713` |
 | Validation (preview) | `0x8004Cc8439f36fd5F9F049D9fF86523Df6dAAB58` | `0x8004Cb1BF31DAf7788923b405b754f57acEB4272` |
 
-**Validation Registry (preview)**: the validation part of the spec is still being revised, and the contract is an upgradeable proxy owned by a single key, so its behaviour can change. Before building on it, read the interface and security notes at https://docs.celo.org/build/agents/8004 (Validation Registry section).
+**Validation Registry (preview)**: the validation part of the spec is still being revised, and the contract is an upgradeable proxy owned by a single key, so its behaviour can change. Before building on it, read the interface and security notes at https://docs.celo.org/build/agents/8004#3-validation-registry.
 
 **SDK**: `npm install @chaoschain/sdk` / `pip install chaoschain-sdk`
 
