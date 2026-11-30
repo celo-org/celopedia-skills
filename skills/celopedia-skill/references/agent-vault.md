@@ -92,10 +92,10 @@ Driving the browser uses the proxy's WebSocket protocol, so use the SDK or the M
 
 ## Playwright SDK
 
-`@agentvault/playwright` is a drop-in for Playwright's `chromium`: every browser action runs in the proxy and token fills resolve there. Server side only; Bun, or Node 20 or later. **It is not on npm** — install from the hosted tarball, then set all three environment variables:
+`@agentvault/playwright` is a drop-in for Playwright's `chromium`: every browser action runs in the proxy and token fills resolve there. Server side only; Bun, or Node 20 or later. **It is not on npm** — add it as described at https://docs.agentvault.io/sdk/install, then set all three environment variables:
 
 ```bash
-# Add the package as the SDK page in the Agent Vault dashboard describes
+# Install the package as https://docs.agentvault.io/sdk/install describes
 
 # Hosted values; a self-hosted deployment shows its own in the dashboard
 export SELF_AGENT_PAY_API_KEY=av_...
@@ -141,7 +141,7 @@ Free $0 · Plus $19/month (list $49) · Enterprise via team@self.xyz. Daily limi
 
 | Symptom | Cause / fix (per Agent Vault's docs) |
 |---|---|
-| `npm i @agentvault/playwright` fails | The package is **not on npm**. Add it as the SDK page in the Agent Vault dashboard describes |
+| `npm i @agentvault/playwright` fails | The package is **not on npm**. Install it as https://docs.agentvault.io/sdk/install describes |
 | `no API key` from `listTokens()` / `chromium.launch()` | Set all three `SELF_AGENT_PAY_*` variables |
 | `Failed to connect to proxy` | `SELF_AGENT_PAY_PROXY_URL` is unset, so the SDK targets `ws://localhost:4000/v1` |
 | `claude mcp list` shows `Needs authentication` | Sign in with `/mcp` (or `claude mcp login agent-vault`) |

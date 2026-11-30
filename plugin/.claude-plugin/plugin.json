@@ -1,12 +1,15 @@
 {
   "name": "celopedia",
   "displayName": "Celopedia",
-  "version": "1.0.0",
+  "version": "2.16.5",
   "description": "Build on Celo with verified contract addresses, ecosystem and protocol data, MiniPay, AI agent infrastructure, governance, grants and chain migration.",
   "author": {
     "name": "Celo Core Co.",
     "url": "https://celo.org"
   },
   "license": "Apache-2.0",
-  "icon": ".claude-plugin/icon.png"
+  "homepage": "https://docs.celo.org",
+  "repository": "https://github.com/celo-org/celopedia-skills",
+  "documentationUrl": "https://github.com/celo-org/celopedia-skills#readme",
+  "icon": "./icon.png"
 }

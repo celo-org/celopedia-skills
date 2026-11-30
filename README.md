@@ -96,7 +96,7 @@ Once installed, the skill activates automatically. Just describe what you need:
 
 ## Structure
 
-The skill lives at `skills/celopedia-skill/` and is organized into topic-grouped references. `plugin/` is the folder submitted to the Claude plugin directory and mirrors `skills/`; refresh it with `rsync -a --delete skills/ plugin/skills/` after editing the skill (CI checks the two match). `SKILL.md` is the main definition; everything else is loaded on demand.
+The skill lives at `skills/celopedia-skill/` and is organized into topic-grouped references. `plugin/` is the only plugin root and the folder submitted to the Claude plugin directory (enter `plugin` as the plugin path); it holds the manifest, the icon, the listing README and a mirror of `skills/`. Refresh the mirror with `rsync -a --delete skills/ plugin/skills/` after editing the skill (CI checks the two match, and that `plugin.json` `version` equals the `version` in `SKILL.md`). `SKILL.md` is the main definition; everything else is loaded on demand.
 
 ### Ecosystem Intelligence
 
