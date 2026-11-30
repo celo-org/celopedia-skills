@@ -1,0 +1,29 @@
+name: Plugin mirror
+
+# plugin/ is what the Claude plugin directory reads: the manifest, the icon and a
+# copy of skills/. The copy must not drift from the source.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - name: plugin/skills matches skills/
+        run: |
+          if ! diff -r skills plugin/skills; then
+            echo "plugin/skills differs from skills/. Run: rsync -a --delete skills/ plugin/skills/"
+            exit 1
+          fi
+
+      - name: plugin folder holds only what the directory accepts
+        run: |
+          extra=$(find plugin -type f ! -name '*.md' ! -name '*.json' ! -name '*.png')
+          if [ -n "$extra" ]; then
+            echo "unexpected files in plugin/:"; echo "$extra"; exit 1
+          fi
