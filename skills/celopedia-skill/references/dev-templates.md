@@ -47,7 +47,7 @@ import "../src/MyContract.sol";
 
 contract DeployScript is Script {
     function run() external {
-        uint256 deployerPrivateKey = vm.envUint("PRIVATE_KEY");
+        uint256 deployerPrivateKey = YOUR_DEPLOYER_KEY; // supply via your secret store at run time
         vm.startBroadcast(deployerPrivateKey);
 
         MyContract myContract = new MyContract();
@@ -106,18 +106,18 @@ const config: HardhatUserConfig = {
     celo: {
       url: "https://forno.celo.org",
       chainId: 42220,
-      accounts: process.env.PRIVATE_KEY ? [process.env.PRIVATE_KEY] : [],
+      accounts: [deployerKey], // deployerKey: load from your secret store, never commit it
     },
     celoSepolia: {
       url: "https://forno.celo-sepolia.celo-testnet.org",
       chainId: 11142220,
-      accounts: process.env.PRIVATE_KEY ? [process.env.PRIVATE_KEY] : [],
+      accounts: [deployerKey], // deployerKey: load from your secret store, never commit it
     },
   },
   etherscan: {
     apiKey: {
-      celo: process.env.CELOSCAN_API_KEY || "",
-      celoSepolia: process.env.CELOSCAN_API_KEY || "",
+      celo: "YOUR_CELOSCAN_KEY",
+      celoSepolia: "YOUR_CELOSCAN_KEY",
     },
     customChains: [
       {

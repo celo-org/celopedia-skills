@@ -141,19 +141,19 @@ Returns a structured list of all documentation pages. Use this to find the right
 ### Get contract ABI (verified contracts only)
 
 ```bash
-curl -s "https://api.celoscan.io/api?module=contract&action=getabi&address=CONTRACT_ADDRESS&apikey=API_KEY"
+curl -s "https://api.celoscan.io/api?module=contract&action=getabi&address=CONTRACT_ADDRESS&apikey=YOUR_CELOSCAN_KEY"
 ```
 
 ### Get token info
 
 ```bash
-curl -s "https://api.celoscan.io/api?module=token&action=tokeninfo&contractaddress=TOKEN_ADDRESS&apikey=API_KEY"
+curl -s "https://api.celoscan.io/api?module=token&action=tokeninfo&contractaddress=TOKEN_ADDRESS&apikey=YOUR_CELOSCAN_KEY"
 ```
 
 ### Get transaction list for address
 
 ```bash
-curl -s "https://api.celoscan.io/api?module=account&action=txlist&address=ADDRESS&startblock=0&endblock=99999999&sort=desc&apikey=API_KEY"
+curl -s "https://api.celoscan.io/api?module=account&action=txlist&address=ADDRESS&startblock=0&endblock=99999999&sort=desc&apikey=YOUR_CELOSCAN_KEY"
 ```
 
 **Note**: Celoscan API requires an API key from https://celoscan.io/myapikey. Some endpoints work without a key but are rate-limited.
