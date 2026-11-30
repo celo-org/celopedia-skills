@@ -10,8 +10,10 @@ retry, for every host below): `celopg.eco` (both `www.celopg.eco`'s redirect
 target and the bare domain), `docs.minipay.xyz`, `minipay.to`,
 `developer.minipay.to`, `link.minipay.xyz`, `askbots.ai`,
 `api.x402.celo.org`/`x402.celo.org`, `ramp.ripio.com`, `bridge.ripio.com`,
-`api.textilecredit.com`, `api.geckoterminal.com`, `li.quest` — a tenth
-consecutive run blocked on `celopg.eco`/`docs.minipay.xyz` specifically.
+`api.textilecredit.com`, `api.geckoterminal.com`, `li.quest` — the eighth
+consecutive run blocked on `celopg.eco` (§5), the seventh on
+`docs.minipay.xyz` (§6), and the sixth on source 7's third-party
+wFIAT/x402 APIs (§7); see each section for its own running count.
 Reachable: `docs.celo.org`, `api.llama.fi`, `forno.celo.org`. **Findings this
 run:**
 1. **2 new docs.celo.org pages, 2 pages removed/merged** (reference update).
@@ -63,7 +65,9 @@ run:**
    both unchanged from 2026-11-23. Every third-party wFIAT/x402 API is still
    blocked (see above); liquidity/route/x402-asset facts in section 7
    remain unverified, still dated 2026-10-22.
-`SKILL.md` bumped 2.16.5 → 2.16.6 for this data refresh. See PR for this
+`SKILL.md` bumped 2.16.5 → 2.16.9 for this data refresh (2.16.6/.7/.8 taken
+by #122/#124/#129, still open at the time of this run — see PR for this
+run's version-collision note). See PR for this
 run, `docs-watch/2026-11-30` branch.
 
 Last attempt: 2026-11-23 — PARTIAL BLOCK, same pattern as every run since
