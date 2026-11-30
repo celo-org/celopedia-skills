@@ -4,7 +4,7 @@
 >
 > **Snapshot source:** Opera MiniPay discovery export (`discover-mini-apps-export.csv`). **Point-in-time** list so developers can see categories and live-style products in the MiniPay ecosystem.
 >
-> **Last regenerated from export:** 2026-04-09 (run `python3 scripts/generate_minipay_live_apps.py <csv>` from repo root).
+> **Last regenerated from export:** 2026-04-09 (regenerated from the MiniPay apps export by the maintainers; see the repository README).
 
 ## Important for developers
 
