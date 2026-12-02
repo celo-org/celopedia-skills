@@ -31,8 +31,9 @@ celo = "https://forno.celo.org"
 celo_sepolia = "https://forno.celo-sepolia.celo-testnet.org"
 
 [etherscan]
-celo = { key = "${CELOSCAN_API_KEY}", url = "https://api.celoscan.io/api" }
-celo_sepolia = { key = "${CELOSCAN_API_KEY}", url = "https://api-sepolia.celoscan.io/api" }
+# Placeholder: replace with your key at run time (Foundry also accepts an env reference here)
+celo = { key = "YOUR_CELOSCAN_API_KEY", url = "https://api.celoscan.io/api" }
+celo_sepolia = { key = "YOUR_CELOSCAN_API_KEY", url = "https://api-sepolia.celoscan.io/api" }
 ```
 
 ### Deploy Script
@@ -98,9 +99,10 @@ forge test --fork-url https://forno.celo-sepolia.celo-testnet.org -vvv
 import { HardhatUserConfig } from "hardhat/config";
 import "@nomicfoundation/hardhat-toolbox";
 
-// Read from the environment (see the .env template below); never commit a key.
-const deployerKey = process.env.PRIVATE_KEY;
-const celoscanApiKey = process.env.CELOSCAN_API_KEY || "";
+// Placeholders: supply both from your secret store at run time (the .env template
+// below lists the usual variable names). Never commit a real key.
+const deployerKey = "YOUR_DEPLOYER_PRIVATE_KEY";
+const celoscanApiKey = "YOUR_CELOSCAN_API_KEY";
 
 const config: HardhatUserConfig = {
   solidity: {
@@ -153,14 +155,15 @@ export default config;
 
 ### Deploy & Verify
 
-`<your deploy script>` is your own deploy script, for example `scripts/deploy.ts`.
+`<your deploy script>` is your own deploy script, for example `scripts/deploy.ts`. Run
+`hardhat` through your package manager's binary runner, as the Hardhat docs show.
 
 ```bash
 # Deploy
-npx hardhat run <your deploy script> --network celoSepolia
+hardhat run <your deploy script> --network celoSepolia
 
 # Verify
-npx hardhat verify --network celo <CONTRACT_ADDRESS> <CONSTRUCTOR_ARGS>
+hardhat verify --network celo <CONTRACT_ADDRESS> <CONSTRUCTOR_ARGS>
 ```
 
 ---
@@ -311,11 +314,8 @@ Run Celo Composer's `create` command (the invocation is in the Celo Composer REA
 - `-t farcaster-miniapp` — Farcaster Mini App
 - `-t basic` — plain Celo dApp
 
-With Thirdweb instead of Composer:
-
-```bash
-npx thirdweb create app --evm
-```
+With Thirdweb instead of Composer: the thirdweb CLI's `create app --evm` command (invocation in the
+thirdweb docs: https://portal.thirdweb.com/cli).
 
 **Compose the pieces independently of the template:**
 

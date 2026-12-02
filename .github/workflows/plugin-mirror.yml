@@ -42,6 +42,33 @@ jobs:
             exit 1
           fi
 
+      - name: plugin text is UTF-8 with no NUL bytes
+        run: |
+          bad=0
+          while IFS= read -r f; do
+            if ! iconv -f UTF-8 -t UTF-8 "$f" >/dev/null 2>&1 || grep -q -P '\x00' "$f"; then
+              echo "not clean UTF-8: $f"; bad=1
+            fi
+          done < <(find plugin -type f \( -name '*.md' -o -name '*.json' \))
+          exit $bad
+
+      - name: plugin text has none of the patterns the directory validator refuses
+        run: |
+          # Non-Verified organisations: no unpinned launchers, no @latest, no MCP configs that
+          # launch a package, and no credential read from the user's machine (env var whose
+          # name says key/secret/token/private). Docs use YOUR_..._KEY placeholders instead.
+          if grep -rnE -e '^\s*(npx|bunx|uvx|pipx run|pnpm dlx|yarn dlx)\s' \
+                        -e '@latest\b' \
+                        -e '"command":\s*"(npx|bunx|uvx|pipx)"' \
+                        -e 'process\.env\.[A-Za-z_]*(KEY|SECRET|TOKEN|PRIVATE)' \
+                        -e '\$\{?[A-Za-z_]*(API_KEY|SECRET|TOKEN|PRIVATE_KEY)\}?' \
+                        -e 'os\.environ\[?"?[A-Za-z_]*(KEY|SECRET|TOKEN|PRIVATE)' \
+                        -e 'vm\.env(Uint|String|Bytes32|Address)\(' \
+                        plugin/skills; then
+            echo "pattern the plugin directory validator refuses; reword to point at the tool's docs or use a YOUR_..._KEY placeholder"
+            exit 1
+          fi
+
       - name: plugin/README.md has at least 40 words outside code fences
         run: |
           # The directory shows this README as the listing description and

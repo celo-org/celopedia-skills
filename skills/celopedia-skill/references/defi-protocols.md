@@ -244,18 +244,9 @@ Key properties:
 
 Carbon DeFi exposes a full MCP server for AI-agent workflows. It covers strategy creation, management, trading, simulation, and discovery — all returning **unsigned transactions** the user signs.
 
-**Add to Claude Desktop** (`~/Library/Application Support/Claude/claude_desktop_config.json`):
-
-```json
-{
-  "mcpServers": {
-    "carbon-defi": {
-      "command": "npx",
-      "args": ["mcp-remote", "https://mcp.carbondefi.xyz/mcp"]
-    }
-  }
-}
-```
+**Add it as a remote MCP server** at `https://mcp.carbondefi.xyz/mcp`. Claude Code:
+`claude mcp add --transport http carbon-defi https://mcp.carbondefi.xyz/mcp`. Claude Desktop needs
+a stdio-to-HTTP bridge such as `mcp-remote`; Carbon's docs show that config.
 
 **Or call tools directly via REST:**
 

@@ -42,7 +42,8 @@ Drop the full starter from `minipay-templates.md` § 1 (_Next.js MiniPay Starter
 MiniPay requires HTTPS and a real device — emulators do **not** work. Expose localhost:
 
 ```bash
-npx ngrok http 3000
+# after installing ngrok as its docs describe
+ngrok http 3000
 ```
 
 Open the ngrok HTTPS URL on an Android or iOS device with MiniPay installed. The wallet injects `window.ethereum` automatically on any HTTPS origin.
