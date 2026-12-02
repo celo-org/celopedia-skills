@@ -51,7 +51,7 @@ done < <(
 scope_args() {
   case "$1" in
     "everywhere") printf '%s' "" ;;
-    "config and source files: ts, js, json, toml, sol, env, yaml")
+    "config and source files: ts, js, json, toml, sol, env, yaml, yml")
       printf '%s' "--type-add 'cfg:*.{ts,js,json,toml,sol,env,yaml,yml}' -tcfg" ;;
     "TypeScript and TSX") printf '%s' "-g '*.ts' -g '*.tsx'" ;;
     "Solidity") printf '%s' "-g '*.sol'" ;;

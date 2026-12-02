@@ -343,7 +343,7 @@ module.exports = async (req, res) => {
     {
       method: "POST",
       headers: {
-        "Authorization": "Bearer YOUR_POSTHOG_KEY", // phx_ key from your PostHog project settings
+        "Authorization": `Bearer ${process.env.PH_API_KEY}`, // phx_ key
         "Content-Type": "application/json",
       },
       body: JSON.stringify({

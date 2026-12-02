@@ -15,7 +15,8 @@ For builders who want a minimal Next.js setup without Celo Composer's monorepo /
 ## 1. Create the Next.js app
 
 ```bash
-# Create a Next.js app (TypeScript, Tailwind, App Router, no src dir) as the Next.js docs describe
+# Create a Next.js app named my-minipay-app (TypeScript, Tailwind, App Router, no src dir)
+# as the Next.js docs describe, then:
 cd my-minipay-app
 ```
 
