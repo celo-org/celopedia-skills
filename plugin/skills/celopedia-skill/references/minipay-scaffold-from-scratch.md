@@ -8,14 +8,15 @@ For builders who want a minimal Next.js setup without Celo Composer's monorepo /
 > - Wallet connection: https://docs.minipay.xyz/getting-started/wallet-connection.html
 > - Test in MiniPay: https://docs.minipay.xyz/getting-started/test-in-minipay.html
 
-> **When to use this vs Celo Composer:** Use Composer (`npx @celo/celo-composer@latest create -t minipay`) if you want batteries-included (Hardhat, Foundry config, pre-wired wagmi/RainbowKit, monorepo layout). Use this guide if you want a clean single-app repo or are integrating MiniPay into an existing Next.js project.
+> **When to use this vs Celo Composer:** Use Composer (its `minipay` template; see the Celo Composer README) if you want batteries-included (Hardhat, Foundry config, pre-wired wagmi/RainbowKit, monorepo layout). Use this guide if you want a clean single-app repo or are integrating MiniPay into an existing Next.js project.
 
 ---
 
 ## 1. Create the Next.js app
 
 ```bash
-npx create-next-app@latest my-minipay-app --typescript --tailwind --app --no-src-dir
+# Create a Next.js app named my-minipay-app (TypeScript, Tailwind, App Router, no src dir)
+# as the Next.js docs describe, then:
 cd my-minipay-app
 ```
 

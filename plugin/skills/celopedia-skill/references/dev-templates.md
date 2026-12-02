@@ -10,7 +10,7 @@ Ready-to-use configuration and code snippets for building on Celo.
 > - `minipay-templates.md` — copy-paste code for 6 common patterns (payments, balances, deeplinks)
 > - `minipay-app-fit.md` — scorecard to check if your idea is a good fit before you start building
 >
-> Or scaffold immediately with: `npx @celo/celo-composer@latest create -t minipay`
+> Or scaffold immediately with Celo Composer's `minipay` template (the create command is in the Celo Composer README)
 
 ---
 
@@ -47,8 +47,8 @@ import "../src/MyContract.sol";
 
 contract DeployScript is Script {
     function run() external {
-        uint256 deployerPrivateKey = vm.envUint("PRIVATE_KEY");
-        vm.startBroadcast(deployerPrivateKey);
+        // No key in the script: `forge script --account <keystore-name>` supplies the signer.
+        vm.startBroadcast();
 
         MyContract myContract = new MyContract();
         console.log("Deployed at:", address(myContract));
@@ -60,17 +60,21 @@ contract DeployScript is Script {
 
 ### Deploy Commands
 
+`<your deploy script>` is the path of the script above (`script/Deploy.s.sol`) or your own.
+`--account` names a keystore created with `cast wallet import`, so the key appears in neither the
+script nor the shell history.
+
 ```bash
 # Deploy to Celo Sepolia
-forge script script/Deploy.s.sol --rpc-url celo_sepolia --broadcast
+forge script <your deploy script> --rpc-url celo_sepolia --broadcast --account <keystore-name>
 
 # Deploy to Celo Mainnet
-forge script script/Deploy.s.sol --rpc-url celo --broadcast
+forge script <your deploy script> --rpc-url celo --broadcast --account <keystore-name>
 
 # Verify on Celoscan
 forge verify-contract <ADDRESS> MyContract \
   --chain-id 42220 \
-  --etherscan-api-key $CELOSCAN_API_KEY \
+  --etherscan-api-key YOUR_CELOSCAN_API_KEY \
   --verifier-url https://api.celoscan.io/api
 ```
 
@@ -94,6 +98,10 @@ forge test --fork-url https://forno.celo-sepolia.celo-testnet.org -vvv
 import { HardhatUserConfig } from "hardhat/config";
 import "@nomicfoundation/hardhat-toolbox";
 
+// Read from the environment (see the .env template below); never commit a key.
+const deployerKey = process.env.PRIVATE_KEY;
+const celoscanApiKey = process.env.CELOSCAN_API_KEY || "";
+
 const config: HardhatUserConfig = {
   solidity: {
     version: "0.8.28",
@@ -106,18 +114,18 @@ const config: HardhatUserConfig = {
     celo: {
       url: "https://forno.celo.org",
       chainId: 42220,
-      accounts: process.env.PRIVATE_KEY ? [process.env.PRIVATE_KEY] : [],
+      accounts: deployerKey ? [deployerKey] : [],
     },
     celoSepolia: {
       url: "https://forno.celo-sepolia.celo-testnet.org",
       chainId: 11142220,
-      accounts: process.env.PRIVATE_KEY ? [process.env.PRIVATE_KEY] : [],
+      accounts: deployerKey ? [deployerKey] : [],
     },
   },
   etherscan: {
     apiKey: {
-      celo: process.env.CELOSCAN_API_KEY || "",
-      celoSepolia: process.env.CELOSCAN_API_KEY || "",
+      celo: celoscanApiKey,
+      celoSepolia: celoscanApiKey,
     },
     customChains: [
       {
@@ -145,9 +153,11 @@ export default config;
 
 ### Deploy & Verify
 
+`<your deploy script>` is your own deploy script, for example `scripts/deploy.ts`.
+
 ```bash
 # Deploy
-npx hardhat run scripts/deploy.ts --network celoSepolia
+npx hardhat run <your deploy script> --network celoSepolia
 
 # Verify
 npx hardhat verify --network celo <CONTRACT_ADDRESS> <CONSTRUCTOR_ARGS>
@@ -294,20 +304,16 @@ typo scaffolds the wrong project silently — check what you got before building
 | `farcaster-miniapp` | monorepo (`apps/web` only) | `@farcaster/frame-sdk`, `frame-core`, `miniapp-wagmi-connector`, `quick-auth`, plus a `FARCASTER_SETUP.md` | `none` / `none` |
 | `ai-chat` | **single app at the repo root — not a monorepo** | Vercel AI SDK chat app: `@ai-sdk/{anthropic,google,mistral,openai,perplexity,react}`, artifacts, Drizzle + Postgres, auth, Playwright tests | `none` / `none` |
 
+Run Celo Composer's `create` command (the invocation is in the Celo Composer README) with:
+
+- `-t ai-chat` — agent / chatbot: the AI SDK starter (no contracts, no wallet, needs a Postgres URL)
+- `-t minipay` — MiniPay Mini App: `basic` plus MiniPay detection and auto-connect
+- `-t farcaster-miniapp` — Farcaster Mini App
+- `-t basic` — plain Celo dApp
+
+With Thirdweb instead of Composer:
+
 ```bash
-# Agent / chatbot — the AI SDK starter (no contracts, no wallet, needs a Postgres URL)
-npx @celo/celo-composer@latest create -t ai-chat
-
-# MiniPay Mini App — basic + MiniPay detection and auto-connect
-npx @celo/celo-composer@latest create -t minipay
-
-# Farcaster Mini App
-npx @celo/celo-composer@latest create -t farcaster-miniapp
-
-# Plain Celo dApp
-npx @celo/celo-composer@latest create -t basic
-
-# With Thirdweb (not Composer)
 npx thirdweb create app --evm
 ```
 
@@ -346,7 +352,7 @@ npx thirdweb create app --evm
 ```bash
 # .env
 PRIVATE_KEY=0x...                           # Deployer private key
-CELOSCAN_API_KEY=...                        # From celoscan.io/myapikey
+CELOSCAN_API_KEY=YOUR_CELOSCAN_API_KEY      # From celoscan.io/myapikey
 WALLETCONNECT_PROJECT_ID=...                # From cloud.walletconnect.com
 CELO_RPC_URL=https://forno.celo.org         # Or your Alchemy/QuickNode URL
 ```

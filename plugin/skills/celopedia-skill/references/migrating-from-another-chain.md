@@ -61,38 +61,22 @@ Both chains are EVM-equivalent OP Stack rollups, so **contract bytecode ports un
 
 ## Phase 1 — Audit the repo
 
-Run these and build a findings table before changing anything.
+Search the repository for each pattern below (your editor's regex search or a
+grep tool), scoped as the last column says, and build a findings table before
+changing anything. Review every hit by hand.
 
-```bash
-# Distinctive chain IDs — safe to grep bare, but still review every hit by hand
-rg -n '\b(1135|4202|8453|34443|57073|1868|7777777)\b' --type-add 'cfg:*.{ts,js,json,toml,sol,env,yaml,yml}' -tcfg
+| What to find | Regex | Scope |
+|---|---|---|
+| Distinctive chain IDs | `\b(1135\|4202\|8453\|34443\|57073\|1868\|7777777)\b` | config and source files: ts, js, json, toml, sol, env, yaml, yml |
+| Noisy chain IDs (OP Mainnet 10, Unichain 130, Fraxtal 252): bare digits match far too much, so match only in a chain-config position | `(?i)(chain_?id\|chain)\W{0,3}(10\|130\|252)\b` | everywhere |
+| RPC and explorer hosts | `api\.lisk\.com\|blockscout\.lisk\.com\|\.gateway\.tenderly\|drpc\.org\|alchemy\|infura` | everywhere |
+| Chain object imports | `from ['"]viem/chains['"]\|\b(lisk\|liskSepolia\|base\|optimism\|mode\|ink\|unichain\|soneium)\b` | TypeScript and TSX |
+| Native-gas assumptions | `parseEther\|formatEther\|msg\.value\|nativeCurrency\|\bWETH\b\|deposit\{value` | everywhere |
+| Native CELO payout idiom (see §3.2 break 4), matched on arity: a native `.transfer`/`.send` takes one argument, an ERC-20 `transfer` takes two, so `IERC20(usdc).transfer(to, amt)` and JS `res.send` stay out. Misses a call whose single argument spans lines or nests a call; review those by hand | `\.(transfer\|send)\(\s*[^,()]*\s*\)` | Solidity |
+| User-facing "ETH" | `"[^"]*\bETH\b[^"]*"` | TypeScript and TSX |
+| Toolchain config | `rpc_endpoints\|etherscan\|verify\|chainId` | the Foundry and Hardhat config files |
 
-# Noisy chain IDs (OP Mainnet 10, Unichain 130, Fraxtal 252) — bare digits match
-# far too much, so match only in a chain-config position
-rg -n '(?i)(chain_?id|chain)\W{0,3}(10|130|252)\b'
-
-# RPC and explorer hosts
-rg -n 'api\.lisk\.com|blockscout\.lisk\.com|\.gateway\.tenderly|drpc\.org|alchemy|infura'
-
-# Chain object imports
-rg -n "from ['\"]viem/chains['\"]|\b(lisk|liskSepolia|base|optimism|mode|ink|unichain|soneium)\b" -g '*.ts' -g '*.tsx'
-
-# Native-gas assumptions
-rg -n 'parseEther|formatEther|msg\.value|nativeCurrency|\bWETH\b|deposit\{value'
-
-# Native CELO payout idiom (see §3.2 break 4). Scoped to Solidity and matched on
-# arity: a native `.transfer`/`.send` takes one argument, an ERC-20 `transfer` takes
-# two, so `IERC20(usdc).transfer(to, amt)` and JS `res.send`/`mailer.send` stay out.
-# (Misses a call whose single argument spans lines or contains a nested call —
-# review those by hand.)
-rg -n '\.(transfer|send)\(\s*[^,()]*\s*\)' -g '*.sol'
-
-# User-facing "ETH"
-rg -n '"[^"]*\bETH\b[^"]*"' -g '*.tsx' -g '*.ts'
-
-# Toolchain config
-rg -n 'rpc_endpoints|etherscan|verify|chainId' foundry.toml hardhat.config.* 2>/dev/null
-```
+In the Regex column `\|` is a Markdown table escape and stands for the alternation `|`; drop the backslash when you copy a pattern from the raw file.
 
 > **Chain IDs are the one pattern that produces false positives.** `1135` is also a plausible token amount, array length, or block number — `4202` likewise. Never bulk-replace a numeric chain ID; confirm each hit sits in a chain-config position first. `10`, `130` and `252` are so collision-prone as bare digits that the second pattern above deliberately scopes them to `chainId:`-style assignments — at the cost of missing one written any other way, which is the right trade.
 

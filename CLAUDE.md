@@ -16,7 +16,7 @@ Gotchas).
 
 The only executable things in the repo:
 
-- `tests/migration-audit/test.sh` — runs the Phase 1 `rg` patterns from
+- `tests/migration-audit/test.sh` — runs the Phase 1 audit patterns (the regex table) from
   `references/migrating-from-another-chain.md` against a committed fixture and diffs
   each hit set against `tests/migration-audit/expected/`. Needs `rg`. Run on pull
   requests that touch that file by `.github/workflows/migration-audit-test.yml`. Add a
