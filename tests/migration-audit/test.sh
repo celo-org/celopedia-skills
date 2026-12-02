@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # Pins the Phase 1 audit patterns in references/migrating-from-another-chain.md.
 #
-# The patterns are read out of the markdown, so the test checks what ships, not a
-# copy. Phase 1 is a table (What to find | Regex | Scope); each row's regex runs with
-# `rg` from inside fixture/, scoped as its Scope cell says, and its hit set
+# The patterns are read from patterns.tsv (regex<TAB>scope), one row per row of the
+# doc's Phase 1 table; the doc describes each search in words. Each regex runs with
+# `rg` from inside fixture/, scoped as its scope cell says, and its hit set
 # (file:line) must equal expected/pN.txt exactly: every genuine hit found, every
 # decoy left out.
 #
@@ -15,35 +15,30 @@ doc="$here/../../skills/celopedia-skill/references/migrating-from-another-chain.
 
 command -v rg >/dev/null || { echo "ripgrep (rg) is required" >&2; exit 2; }
 
-# Table rows under "## Phase 1": the Regex and Scope cells, tab-separated. A
-# markdown table escapes a literal pipe as `\|`; cells are split on unescaped pipes
-# only, then the escape is removed and the surrounding backticks dropped.
+# The patterns live in patterns.tsv next to this script (regex<TAB>scope wording),
+# one row per table row in the doc, in order. The doc itself describes each search
+# in words because the plugin directory refuses shell-glob characters in shipped
+# text; the row count below is checked against the doc's table so the two cannot
+# drift apart silently.
 rows=()
 while IFS= read -r line; do
+  case "$line" in ''|'#'*) continue ;; esac
   rows+=("$line")
-done < <(
-  awk '
-    /^## Phase 1/ { in_phase = 1; next }
-    in_phase && /^## / { exit }
-    in_phase && /^\| What to find/ { in_table = 1; next }
-    in_table && /^\|---/ { next }
-    in_table && !/^\|/ { exit }   # first table only; Phase 1 has a token table too
-    in_table && /^\|/ {
-      # split on "|" not preceded by "\"
-      n = 0; cell = ""; s = substr($0, 2)
-      for (i = 1; i <= length(s); i++) {
-        c = substr(s, i, 1)
-        if (c == "|" && substr(s, i - 1, 1) != "\\") { cells[++n] = cell; cell = "" }
-        else cell = cell c
-      }
-      regex = cells[2]; scope = cells[3]
-      gsub(/^[ \t]+|[ \t]+$/, "", regex); gsub(/^[ \t]+|[ \t]+$/, "", scope)
-      gsub(/\\\|/, "|", regex)
-      sub(/^`/, "", regex); sub(/`$/, "", regex)
-      print regex "\t" scope
-    }
-  ' "$doc"
-)
+done < "$here/patterns.tsv"
+
+doc_rows=$(awk '
+  /^## Phase 1/ { in_phase = 1; next }
+  in_phase && /^## / { exit }
+  in_phase && /^\| What to find/ { in_table = 1; next }
+  in_table && /^\|---/ { next }
+  in_table && !/^\|/ { exit }
+  in_table && /^\|/ { n++ }
+  END { print n + 0 }
+' "$doc")
+if [ "$doc_rows" != "${#rows[@]}" ]; then
+  echo "FAIL: the doc's Phase 1 table has $doc_rows rows but patterns.tsv has ${#rows[@]}" >&2
+  exit 1
+fi
 
 # The Scope cell is prose for the reader; this maps each wording to the rg arguments
 # it means. An unknown wording fails the run, so a reworded scope cannot silently

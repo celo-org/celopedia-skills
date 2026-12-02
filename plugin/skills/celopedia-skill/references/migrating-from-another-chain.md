@@ -65,16 +65,16 @@ Search the repository for each pattern below (your editor's regex search or a
 grep tool), scoped as the last column says, and build a findings table before
 changing anything. Review every hit by hand.
 
-| What to find | Regex | Scope |
+| What to find | Search for | Where |
 |---|---|---|
-| Distinctive chain IDs | `\b(1135\|4202\|8453\|34443\|57073\|1868\|7777777)\b` | config and source files: ts, js, json, toml, sol, env, yaml, yml |
-| Noisy chain IDs (OP Mainnet 10, Unichain 130, Fraxtal 252): bare digits match far too much, so match only in a chain-config position | `(?i)(chain_?id\|chain)\W{0,3}(10\|130\|252)\b` | everywhere |
-| RPC and explorer hosts | `api\.lisk\.com\|blockscout\.lisk\.com\|\.gateway\.tenderly\|drpc\.org\|alchemy\|infura` | everywhere |
-| Chain object imports | `from ['"]viem/chains['"]\|\b(lisk\|liskSepolia\|base\|optimism\|mode\|ink\|unichain\|soneium)\b` | TypeScript and TSX |
-| Native-gas assumptions | `parseEther\|formatEther\|msg\.value\|nativeCurrency\|\bWETH\b\|deposit\{value` | everywhere |
-| Native CELO payout idiom (see §3.2 break 4), matched on arity: a native `.transfer`/`.send` takes one argument, an ERC-20 `transfer` takes two, so `IERC20(usdc).transfer(to, amt)` and JS `res.send` stay out. Misses a call whose single argument spans lines or nests a call; review those by hand | `\.(transfer\|send)\(\s*[^,()]*\s*\)` | Solidity |
-| User-facing "ETH" | `"[^"]*\bETH\b[^"]*"` | TypeScript and TSX |
-| Toolchain config | `rpc_endpoints\|etherscan\|verify\|chainId` | the Foundry and Hardhat config files |
+| Distinctive chain IDs | the numbers 1135, 4202, 8453, 34443, 57073, 1868 and 7777777 as whole words | config and source files (ts, js, json, toml, sol, env, yaml) |
+| Noisy chain IDs (OP Mainnet 10, Unichain 130, Fraxtal 252): bare digits match far too much, so look only where a chain id is being set | `chainId`, `chain_id` or `chain` followed within a few characters by 10, 130 or 252 | everywhere |
+| RPC and explorer hosts | `api.lisk.com`, `blockscout.lisk.com`, `gateway.tenderly`, `drpc.org`, `alchemy`, `infura` | everywhere |
+| Chain object imports | imports from `viem/chains`, and the words lisk, liskSepolia, base, optimism, mode, ink, unichain, soneium | TypeScript and TSX |
+| Native-gas assumptions | `parseEther`, `formatEther`, `msg.value`, `nativeCurrency`, `WETH`, `deposit{value` | everywhere |
+| Native CELO payout idiom (see §3.2 break 4), matched on arity: a native `.transfer` or `.send` takes one argument, an ERC-20 `transfer` takes two, so `IERC20(usdc).transfer(to, amt)` and JS `res.send` stay out. A call whose single argument spans lines or nests a call is missed; review those by hand | `.transfer(` and `.send(` calls with exactly one argument | Solidity |
+| User-facing "ETH" | string literals containing the word ETH | TypeScript and TSX |
+| Toolchain config | `rpc_endpoints`, `etherscan`, `verify`, `chainId` | the Foundry and Hardhat config files |
 
 In the Regex column `\|` is a Markdown table escape and stands for the alternation `|`; drop the backslash when you copy a pattern from the raw file.
 

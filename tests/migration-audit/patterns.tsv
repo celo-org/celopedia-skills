@@ -1,0 +1,12 @@
+# Phase 1 audit patterns for references/migrating-from-another-chain.md.
+# One row per table row in the doc, in order: regex<TAB>scope wording.
+# The doc describes each search in words (the plugin directory refuses
+# shell-glob characters in shipped text); this file pins the exact regex.
+\b(1135|4202|8453|34443|57073|1868|7777777)\b	config and source files: ts, js, json, toml, sol, env, yaml, yml
+(?i)(chain_?id|chain)\W{0,3}(10|130|252)\b	everywhere
+api\.lisk\.com|blockscout\.lisk\.com|\.gateway\.tenderly|drpc\.org|alchemy|infura	everywhere
+from ['"]viem/chains['"]|\b(lisk|liskSepolia|base|optimism|mode|ink|unichain|soneium)\b	TypeScript and TSX
+parseEther|formatEther|msg\.value|nativeCurrency|\bWETH\b|deposit\{value	everywhere
+\.(transfer|send)\(\s*[^,()]*\s*\)	Solidity
+"[^"]*\bETH\b[^"]*"	TypeScript and TSX
+rpc_endpoints|etherscan|verify|chainId	the Foundry and Hardhat config files
