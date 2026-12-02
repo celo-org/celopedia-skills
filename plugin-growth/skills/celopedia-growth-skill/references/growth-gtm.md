@@ -128,7 +128,7 @@ Style:
 - Vertical 9:16 (1080×1920) — for Reels/Shorts/TikTok
 - Also export horizontal 16:9 (1920×1080) for Twitter/Farcaster
 - Captions ON by default, large readable Inter Tight or similar
-- Color palette: {paste hex codes from growth-ux-design.md}
+- Color palette: {paste hex codes from the UX design reference}
 - Font: {your project font}
 - Music: silent (so it autoplays on muted feeds — most consumption is
   silent)

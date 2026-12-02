@@ -31,9 +31,11 @@ If you add a runner, update this section and `.github/workflows/` in the same PR
 
 ## Architecture pointers
 
-- `skills/celopedia-skill/` — the skill itself: SKILL.md plus reference files; this is what installs into agents
+- `skills/celopedia-skill/` — the core skill: SKILL.md plus reference files; this is what installs into agents
+- `skills/celopedia-growth-skill/` — the builder toolkit (growth-*, business-model, brandkit, dev-methodology), split out because the plugin directory caps a plugin's text at 500 KiB
+- `plugin/`, `plugin-growth/` — the two folders submitted to the Claude plugin directory; each mirrors one skill (`rsync -a --delete skills/<skill>/ <plugin>/skills/<skill>/`); `.github/workflows/plugin-mirror.yml` fails on drift, version mismatch, the 500 KiB cap, and text patterns the directory validator refuses
 - `scripts/` — content generators (e.g. `generate_minipay_live_apps.py` builds the live-apps list)
-- `.github/workflows/celopedia-skill-tag.yml` — tags skill releases from the `version:` in `SKILL.md`
+- `.github/workflows/celopedia-skill-tag.yml` — tags each skill's release from the `version:` in its `SKILL.md`
 - `.github/workflows/issue-priority-label.yml` — turns the issue forms' Priority/Size dropdowns into labels
 - `.claude/skills/` — local mirror so sessions in this repo load the skill
 

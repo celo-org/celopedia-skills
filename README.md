@@ -2,9 +2,11 @@
 
 The comprehensive skill for building on Celo. Ecosystem intelligence, developer tools, DeFi protocols, MiniPay integration, AI agent infrastructure, governance, grants, and verified contract addresses — all in one install.
 
+The repo ships two skills: **Celopedia** (`skills/celopedia-skill/`, the protocol, MiniPay, agent and contract references) and **Celopedia Growth** (`skills/celopedia-growth-skill/`, the builder toolkit for after the code works: design, comms, go-to-market, referrals, analytics, business model, SEO, dev methodology, brand). They are split because the Claude plugin directory caps a plugin's text at 500 KiB; `npx skills add` installs both.
+
 ## Install
 
-For Codex and OpenClaw (installs to `.agents/skills/`):
+For Codex and OpenClaw (installs both skills to `.agents/skills/`):
 
 ```bash
 npx skills add celo-org/celopedia-skills
@@ -29,7 +31,7 @@ ln -s ../.agents/skills .claude/skills
 ```bash
 mkdir -p .claude/skills
 git clone --depth 1 https://github.com/celo-org/celopedia-skills.git /tmp/celopedia
-cp -r /tmp/celopedia/skills/celopedia-skill .claude/skills/
+cp -r /tmp/celopedia/skills/celopedia-skill /tmp/celopedia/skills/celopedia-growth-skill .claude/skills/
 rm -rf /tmp/celopedia
 ```
 
@@ -69,6 +71,9 @@ On-chain governance reference: proposal lifecycle, voting with Mondo/CeloCLI, Se
 ### Grant Matchmaking
 20+ grant programs tracked (3 live, 17 past) with a matchmaking guide. Find the right grant based on what you're building.
 
+### Builder Toolkit (Celopedia Growth skill)
+Design, launch comms, go-to-market for Celo and MiniPay audiences, referral loops, analytics (PostHog, The Graph, RPC scaling), stablecoin business models, SEO, spec-driven development with AI coding agents, and the Celo brand kit. Lives in `skills/celopedia-growth-skill/` and is listed in the plugin directory as `celopedia-growth`.
+
 ## Usage
 
 Once installed, the skill activates automatically. Just describe what you need:
@@ -96,7 +101,16 @@ Once installed, the skill activates automatically. Just describe what you need:
 
 ## Structure
 
-The skill lives at `skills/celopedia-skill/` and is organized into topic-grouped references. `plugin/` is the only plugin root and the folder submitted to the Claude plugin directory (enter `plugin` as the plugin path; validating the repo root instead reports a missing manifest, a missing icon and every script and test file as blockers); it holds the manifest, the icon, the listing README and a mirror of `skills/`. Refresh the mirror with `rsync -a --delete skills/ plugin/skills/` after editing the skill (CI checks the two match, and that `plugin.json` `version` equals the `version` in `SKILL.md`). `SKILL.md` is the main definition; everything else is loaded on demand.
+Two skills live under `skills/`, each organized into topic-grouped references: `celopedia-skill/` (everything below except the Builder Toolkit and Brand tables) and `celopedia-growth-skill/` (those two tables). In each, `SKILL.md` is the main definition; everything else is loaded on demand.
+
+Two plugin roots mirror them for the Claude plugin directory: `plugin/` holds `celopedia-skill`, `plugin-growth/` holds `celopedia-growth-skill`. Each holds a manifest, the icon, a listing README and a copy of its skill. Submit each folder as its own plugin (plugin path `plugin` or `plugin-growth`; validating the repo root instead reports a missing manifest and every script and test file as blockers). After editing a skill, refresh its mirror:
+
+```bash
+rsync -a --delete skills/celopedia-skill/ plugin/skills/celopedia-skill/
+rsync -a --delete skills/celopedia-growth-skill/ plugin-growth/skills/celopedia-growth-skill/
+```
+
+CI (`plugin-mirror.yml`) checks that each mirror matches, that each `plugin.json` `version` equals its `SKILL.md` `version`, that each plugin's non-image text stays under the directory's 500 KiB cap, and that no text matches a pattern the directory validator refuses (launchers, `@latest`, credentials read from the environment, a plugin file named inside a code block).
 
 ### Ecosystem Intelligence
 
@@ -117,7 +131,6 @@ The skill lives at `skills/celopedia-skill/` and is organized into topic-grouped
 | [`builder-guide.md`](skills/celopedia-skill/references/builder-guide.md) | Celo-specific dev patterns and gotchas |
 | [`dev-templates.md`](skills/celopedia-skill/references/dev-templates.md) | Foundry, Hardhat, Viem, Wagmi configs |
 | [`sdk-reference.md`](skills/celopedia-skill/references/sdk-reference.md) | SDK quick reference and selection guide |
-| [`dev-methodology.md`](skills/celopedia-skill/references/dev-methodology.md) | Spec-driven development: working with AI coding agents on Celo projects |
 | [`migrating-from-another-chain.md`](skills/celopedia-skill/references/migrating-from-another-chain.md) | Move a dApp to Celo from another L2: repo audit, token/protocol mapping, gas token + duality breaks |
 
 ### DeFi
@@ -143,26 +156,27 @@ The skill lives at `skills/celopedia-skill/` and is organized into topic-grouped
 | [`minipay-performance.md`](skills/celopedia-skill/references/minipay-performance.md) | Measure and optimize Mini App load speed against the listing requirement |
 | [`minipay-docs-map.md`](skills/celopedia-skill/references/minipay-docs-map.md) | Page-by-page index of `docs.minipay.xyz` (getting started, guides, technical references, deeplinks) |
 
-### Builder Toolkit
+### Builder Toolkit (`skills/celopedia-growth-skill/`)
 
 Non-protocol problems — the things that stall a project after the code works.
 
 | File | What |
 |------|------|
-| [`growth-diagnostic.md`](skills/celopedia-skill/references/growth-diagnostic.md) | Entry point: "where are you stuck?" — routes to the right toolkit file |
-| [`growth-gtm.md`](skills/celopedia-skill/references/growth-gtm.md) | Go-to-market for Celo and MiniPay audiences: ICP, channels, launch sequencing |
-| [`growth-comms.md`](skills/celopedia-skill/references/growth-comms.md) | Narrative, build-in-public cadence, launch-grade content |
-| [`growth-ux-design.md`](skills/celopedia-skill/references/growth-ux-design.md) | UX and design differentiation; MiniPay copy rules |
-| [`growth-referrals.md`](skills/celopedia-skill/references/growth-referrals.md) | Referral loops, dual-sided incentives, anti-sybil |
-| [`growth-analytics.md`](skills/celopedia-skill/references/growth-analytics.md) | On-chain and off-chain measurement: RPC, The Graph, PostHog |
-| [`growth-seo.md`](skills/celopedia-skill/references/growth-seo.md) | SEO playbook with country-specific worked examples |
-| [`business-model.md`](skills/celopedia-skill/references/business-model.md) | Designing a revenue layer: commissions, subscriptions, capturing stablecoin flow |
+| [`growth-diagnostic.md`](skills/celopedia-growth-skill/references/growth-diagnostic.md) | Entry point: "where are you stuck?" — routes to the right toolkit file |
+| [`growth-gtm.md`](skills/celopedia-growth-skill/references/growth-gtm.md) | Go-to-market for Celo and MiniPay audiences: ICP, channels, launch sequencing |
+| [`growth-comms.md`](skills/celopedia-growth-skill/references/growth-comms.md) | Narrative, build-in-public cadence, launch-grade content |
+| [`growth-ux-design.md`](skills/celopedia-growth-skill/references/growth-ux-design.md) | UX and design differentiation; MiniPay copy rules |
+| [`growth-referrals.md`](skills/celopedia-growth-skill/references/growth-referrals.md) | Referral loops, dual-sided incentives, anti-sybil |
+| [`growth-analytics.md`](skills/celopedia-growth-skill/references/growth-analytics.md) | On-chain and off-chain measurement: RPC, The Graph, PostHog |
+| [`growth-seo.md`](skills/celopedia-growth-skill/references/growth-seo.md) | SEO playbook with country-specific worked examples |
+| [`business-model.md`](skills/celopedia-growth-skill/references/business-model.md) | Designing a revenue layer: commissions, subscriptions, capturing stablecoin flow |
+| [`dev-methodology.md`](skills/celopedia-growth-skill/references/dev-methodology.md) | Spec-driven development: working with AI coding agents on Celo projects |
 
 ### Brand & Attribution
 
 | File | What |
 |------|------|
-| [`brandkit.md`](skills/celopedia-skill/references/brandkit.md) | Official Celo brand kit: logo usage, naming, what needs permission |
+| [`brandkit.md`](skills/celopedia-growth-skill/references/brandkit.md) | Official Celo brand kit: logo usage, naming, what needs permission (growth skill) |
 | [`attribution-tags.md`](skills/celopedia-skill/references/attribution-tags.md) | Attribution tags (ERC-8021) — tag transactions for impact tracking & future rewards |
 
 ### Platform Features
@@ -182,7 +196,7 @@ Data is sourced from official Celo documentation. If you find outdated informati
 
 1. Check [docs.celo.org](https://docs.celo.org) for the current value
 2. Update the relevant reference file
-3. Bump the version in `SKILL.md`
+3. Bump the version in that skill's `SKILL.md` and in its plugin manifest (`plugin/` or `plugin-growth/`), then refresh the mirror
 4. Open a PR
 
 ## License

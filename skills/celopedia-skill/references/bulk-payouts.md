@@ -151,7 +151,7 @@ Ranked by effectiveness against friction added:
 **Recommended starting stack**: a hard per-period treasury cap, plus a qualifying action,
 plus a short escrow window. That blocks the large majority of attempts without putting
 friction on genuine recipients. Fuller treatment, including the escrow and cap patterns:
-`growth-referrals.md` → *Anti-sybil*.
+`growth-referrals.md` (Celopedia Growth skill) → *Anti-sybil*.
 
 Note that reward programs funded by third-party revenue have a second failure mode:
 if the reward per head is fixed but the funding pool is variable, a sybil wave doesn't
@@ -178,7 +178,7 @@ pool** over a **fixed amount per head** when the funding source can fluctuate.
 
 - `contracts.md` → *Batch Distribution & Utility Contracts*, token addresses and decimals
 - `builder-guide.md` → fee currency table and adapter addresses
-- `growth-referrals.md` → anti-sybil patterns, on-chain payout attribution
+- `growth-referrals.md` (Celopedia Growth skill) → anti-sybil patterns, on-chain payout attribution
 - `odis-socialconnect.md` → phone number → address resolution
 - `self-agent-id.md` → proof-of-personhood for reward eligibility
 - `stablecoin-orchestration.md` → when recipients need fiat in a bank account instead
