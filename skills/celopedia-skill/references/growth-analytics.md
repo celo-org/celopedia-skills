@@ -305,7 +305,7 @@ The Graph and RPC tell you *what happened on-chain*. PostHog tells you *what the
 
 ```html
 <script>
-  !function(t,e){/* PostHog snippet — copy from app.posthog.com */}
+  // PostHog loader snippet goes here: copy it from app.posthog.com → Project settings
   posthog.init('phc_YOUR_PROJECT_KEY', {
     api_host: 'https://us.i.posthog.com',
     person_profiles: 'always',   // track anonymous + identified
@@ -343,7 +343,7 @@ module.exports = async (req, res) => {
     {
       method: "POST",
       headers: {
-        "Authorization": `Bearer ${process.env.PH_API_KEY}`, // phx_ key
+        "Authorization": "Bearer YOUR_POSTHOG_PERSONAL_KEY", // phx_ key; placeholder, supply from your secret store
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
@@ -365,11 +365,8 @@ module.exports = async (req, res) => {
 
 ### Step 4 — Run the PostHog wizard for zero-config setup
 
-```bash
-npx -y @posthog/wizard@latest
-# Auto-detects your framework and injects the snippet
-# Works with Next.js, Vite, vanilla HTML
-```
+PostHog's setup wizard (run command in its docs: https://posthog.com/docs/getting-started/install)
+auto-detects your framework and injects the snippet. Works with Next.js, Vite and vanilla HTML.
 
 ---
 

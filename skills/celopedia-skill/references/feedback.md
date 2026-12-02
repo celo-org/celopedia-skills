@@ -28,7 +28,7 @@ Routing hints:
 - Wrong/outdated fact **in this skill's answer or reference files** →
   `celo-org/celopedia-skills`.
 - Wrong/outdated content **on docs.celo.org** → `celo-org/docs`.
-- Anything about `npx @celo/celo-composer`, templates, or scaffolding →
+- Anything about Celo Composer (`@celo/celo-composer`), templates, or scaffolding →
   `celo-org/celo-composer`.
 - x402: the SDK, `@celo/attribution-tags`, attribution/data-suffix, ERC-8021
   → `celo-org/attribution-tags`; the running facilitator, gateway, Docker
