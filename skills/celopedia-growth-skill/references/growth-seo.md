@@ -25,7 +25,7 @@ Before any keyword strategy, every landing page needs these basics correct. Use 
 ### Meta tags
 
 ```html
-<title>{Project Name} — {One-sentence pitch from growth-comms.md §1}</title>
+<title>{Project Name} — {One-sentence pitch from the comms reference §1}</title>
 <meta name="description" content="{120-160 character summary; lead with the user benefit, not the tech}">
 <link rel="canonical" href="https://yourproject.com/">
 ```
@@ -107,9 +107,9 @@ The keyword opportunity for Celo projects in 2026 is *underexploited*. Big SEO c
 ### Prompt: "Find my best 10 SEO keywords"
 
 ```
-I'm building {project name} — {one-sentence pitch from growth-comms.md §1}.
+I'm building {project name} — {one-sentence pitch from the comms reference §1}.
 
-My target user is: {ICP description from growth-gtm.md §3}.
+My target user is: {ICP description from the go-to-market reference §3}.
 
 My target market(s): {countries / regions}.
 

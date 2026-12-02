@@ -176,7 +176,7 @@ I'm about to launch {project name} ({one-sentence pitch}).
 
 My monetization pattern is: {pattern from §3}.
 
-My target user: {ICP from growth-gtm.md §3}.
+My target user: {ICP from the go-to-market reference §3}.
 
 Comparable products and their pricing (be specific — list names and rates):
 - {Comparable 1}: {their fee/price}

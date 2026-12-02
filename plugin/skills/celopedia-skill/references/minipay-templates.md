@@ -38,7 +38,7 @@ const USDT_ADDRESS = "0x48065fbBE25f71C9282ddf5e1cD6D6A887483D5e" as const;
 // feeCurrency addresses — use ONLY in the `feeCurrency` transaction field (pay network fee in stablecoin).
 // USDm is 18-decimal so token==adapter. USDC/USDT are 6-decimal and require adapter contracts —
 // passing the token address in `feeCurrency` will make the transaction fail.
-// Canonical table: builder-guide.md → Allowed Fee Currencies (Mainnet).
+// Canonical table: the builder guide → Allowed Fee Currencies (Mainnet).
 const USDM_FEE_CURRENCY = USDM_ADDRESS;
 const USDC_FEE_CURRENCY = "0x2F25deB3848C207fc8E0c34035B3Ba7fC157602B" as const;
 const USDT_FEE_CURRENCY = "0x0e2a3e05bc9a16f5292a6170456a710cb89c6f72" as const;
@@ -436,7 +436,7 @@ import { createPublicClient, http, formatUnits } from "viem";
 import { celo } from "viem/chains";
 
 // Token addresses for balance reads. For `feeCurrency` (network fee) payments,
-// USDC/USDT need their adapter addresses instead — see builder-guide.md.
+// USDC/USDT need their adapter addresses instead — see the builder guide.
 const TOKENS = [
   { symbol: "USDm", address: "0x765DE816845861e75A25fCA122bb6898B8B1282a", decimals: 18 },
   { symbol: "USDC", address: "0xcebA9300f2b948710d2653dD7B07f33A8B32118C", decimals: 6 },
@@ -537,7 +537,7 @@ import { getPreferredStablecoin } from "@/lib/stablecoins";
 async function startPayment(userAddress: `0x${string}`) {
   const preferred = await getPreferredStablecoin(userAddress);
   if (!preferred) {
-    // Low balance — redirect to MiniPay Add Cash (see minipay-requirements.md §6)
+    // Low balance — redirect to MiniPay Add Cash (see the MiniPay requirements reference §6)
     // Canonical: https://docs.minipay.xyz/technical-references/deeplinks.html
     window.location.href = "https://link.minipay.xyz/add_cash";
     return;

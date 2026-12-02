@@ -1,0 +1,15 @@
+{
+  "name": "celopedia-growth",
+  "displayName": "Celopedia Growth",
+  "version": "1.0.0",
+  "description": "The Celo builder toolkit for after the code works: design, launch comms, go-to-market for Celo and MiniPay, referrals, analytics, stablecoin business models, SEO, spec-driven development and the Celo brand. Companion to Celopedia.",
+  "author": {
+    "name": "Celo Core Co.",
+    "url": "https://celo.org"
+  },
+  "license": "Apache-2.0",
+  "homepage": "https://docs.celo.org",
+  "repository": "https://github.com/celo-org/celopedia-skills",
+  "documentationUrl": "https://github.com/celo-org/celopedia-skills#readme",
+  "icon": ".claude-plugin/icon.png"
+}

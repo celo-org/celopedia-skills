@@ -432,7 +432,7 @@ install section of the celo-org/agent-skills README.
 
 ```
 skill-name/
-├── SKILL.md           # Main instructions (required, <5000 tokens)
+├── (skill file)       # Main instructions, Markdown (required, <5000 tokens)
 ├── references/        # Detailed documentation (loaded on-demand)
 ├── rules/             # Best practices and standards
 └── scripts/           # Executable scripts

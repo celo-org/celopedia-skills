@@ -177,7 +177,7 @@ A k-factor ≥ 1.0 is the holy grail — every user brings ≥ 1 new user, and g
 ```
 I'm designing a referral program for {project name} — {one-sentence pitch}.
 
-My business model: {pattern from business-model.md §3 — commission /
+My business model: {pattern from the business model reference §3 — commission /
 sale / subscription / agent calls — with my actual rate}.
 
 My current users: {number; their primary action; LTV estimate if you have one}.

@@ -99,7 +99,7 @@ const AAVE_POOL = "0x3E59A31363E2ad014dcbc521c4a0d5757d9f3402";
 const USDC = "0xcebA9300f2b948710d2653dD7B07f33A8B32118C";
 // NOTE: the USDC constant above is the token address — correct for balances/approvals/transfers.
 // If you pay gas in USDC via `feeCurrency`, use the adapter `0x2F25deB3848C207fc8E0c34035B3Ba7fC157602B`
-// instead. See builder-guide.md → Allowed Fee Currencies.
+// instead. See the builder guide → Allowed Fee Currencies.
 
 // 1. Approve USDC to Pool
 await walletClient.writeContract({

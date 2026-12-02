@@ -225,7 +225,7 @@ gh api repos/celo-org/governance/contents/CGPs | jq -r '.[].name' | sort -V | ta
 ### Read a specific CGP
 
 ```bash
-# Replace cgp-0232.md with any CGP number
+# Replace 0232 in the URL with any CGP number
 curl -s 'https://raw.githubusercontent.com/celo-org/governance/main/CGPs/cgp-0232.md' | head -40
 ```
 
