@@ -23,5 +23,7 @@
     "marketing",
     "web3",
     "minipay"
-  ]
+  ],
+  "privacyPolicyUrl": "https://celo.org/privacy-policy",
+  "supportUrl": "https://github.com/celo-org/celopedia-skills/issues"
 }
