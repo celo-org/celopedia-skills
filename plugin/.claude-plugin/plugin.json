@@ -11,5 +11,19 @@
   "homepage": "https://docs.celo.org",
   "repository": "https://github.com/celo-org/celopedia-skills",
   "documentationUrl": "https://github.com/celo-org/celopedia-skills#readme",
-  "icon": ".claude-plugin/icon.png"
+  "icon": ".claude-plugin/icon.png",
+  "keywords": [
+    "celo",
+    "blockchain",
+    "web3",
+    "stablecoins",
+    "minipay",
+    "defi",
+    "smart contracts",
+    "ai agents",
+    "x402",
+    "erc-8004",
+    "governance",
+    "grants"
+  ]
 }

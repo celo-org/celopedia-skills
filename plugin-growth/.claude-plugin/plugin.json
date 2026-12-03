@@ -11,5 +11,17 @@
   "homepage": "https://docs.celo.org",
   "repository": "https://github.com/celo-org/celopedia-skills",
   "documentationUrl": "https://github.com/celo-org/celopedia-skills#readme",
-  "icon": ".claude-plugin/icon.png"
+  "icon": ".claude-plugin/icon.png",
+  "keywords": [
+    "celo",
+    "growth",
+    "go-to-market",
+    "analytics",
+    "referrals",
+    "seo",
+    "ux",
+    "marketing",
+    "web3",
+    "minipay"
+  ]
 }
