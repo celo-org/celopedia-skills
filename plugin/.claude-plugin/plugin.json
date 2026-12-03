@@ -25,5 +25,7 @@
     "erc-8004",
     "governance",
     "grants"
-  ]
+  ],
+  "privacyPolicyUrl": "https://celo.org/privacy-policy",
+  "supportUrl": "https://github.com/celo-org/celopedia-skills/issues"
 }
