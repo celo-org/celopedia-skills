@@ -244,9 +244,9 @@ Key properties:
 
 Carbon DeFi exposes a full MCP server for AI-agent workflows. It covers strategy creation, management, trading, simulation, and discovery — all returning **unsigned transactions** the user signs.
 
-**Add it as a remote MCP server** at `https://mcp.carbondefi.xyz/mcp`. Claude Code:
-`claude mcp add --transport http carbon-defi https://mcp.carbondefi.xyz/mcp`. Claude Desktop needs
-a stdio-to-HTTP bridge such as `mcp-remote`; Carbon's docs show that config.
+It is a remote server. Carbon's AI Agents & MCP guide (linked in the resources table below)
+gives the server address, the Claude Code setup and the Claude Desktop bridge configuration;
+this skill does not repeat them.
 
 **Or call tools directly via REST:**
 
@@ -262,7 +262,6 @@ curl -X POST https://mcp.carbondefi.xyz/tools/carbon_get_trade_quote \
   -d '{"base_token": "CELO", "quote_token": "USDC", "amount": "10", "trade_direction": "buy", "chain": "celo"}'
 ```
 
-**MCP endpoint:** `https://mcp.carbondefi.xyz/mcp`  
 **OpenAPI spec:** `https://mcp.carbondefi.xyz/openapi.json`  
 **Rate limits:** 30 req/min per IP, burst of 10
 
