@@ -84,7 +84,11 @@ jobs:
           # Non-Verified organisations: no unpinned launchers, no @latest, no MCP configs that
           # launch a package, and no credential read from the user's machine (env var whose
           # name says key/secret/token/private). Docs use YOUR_..._KEY placeholders instead.
+          # No step that adds an MCP server the plugin does not declare: describe the server
+          # and link the vendor's setup page instead of the add command or client config.
           if grep -rnE -e '^\s*(npx|bunx|uvx|pipx run|pnpm dlx|yarn dlx)\s' \
+                        -e '\b(claude|codex) mcp add\b' \
+                        -e '"mcpServers"' \
                         -e '@latest\b' \
                         -e '"command":\s*"(npx|bunx|uvx|pipx)"' \
                         -e 'process\.env\.[A-Za-z_]*(KEY|SECRET|TOKEN|PRIVATE)' \
