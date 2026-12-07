@@ -8,14 +8,15 @@ For builders who want a minimal Next.js setup without Celo Composer's monorepo /
 > - Wallet connection: https://docs.minipay.xyz/getting-started/wallet-connection.html
 > - Test in MiniPay: https://docs.minipay.xyz/getting-started/test-in-minipay.html
 
-> **When to use this vs Celo Composer:** Use Composer (`npx @celo/celo-composer@latest create -t minipay`) if you want batteries-included (Hardhat, Foundry config, pre-wired wagmi/RainbowKit, monorepo layout). Use this guide if you want a clean single-app repo or are integrating MiniPay into an existing Next.js project.
+> **When to use this vs Celo Composer:** Use Composer (its `minipay` template; see the Celo Composer README) if you want batteries-included (Hardhat, Foundry config, pre-wired wagmi/RainbowKit, monorepo layout). Use this guide if you want a clean single-app repo or are integrating MiniPay into an existing Next.js project.
 
 ---
 
 ## 1. Create the Next.js app
 
 ```bash
-npx create-next-app@latest my-minipay-app --typescript --tailwind --app --no-src-dir
+# Create a Next.js app named my-minipay-app (TypeScript, Tailwind, App Router, no src dir)
+# as the Next.js docs describe, then:
 cd my-minipay-app
 ```
 
@@ -41,7 +42,8 @@ Drop the full starter from `minipay-templates.md` § 1 (_Next.js MiniPay Starter
 MiniPay requires HTTPS and a real device — emulators do **not** work. Expose localhost:
 
 ```bash
-npx ngrok http 3000
+# after installing ngrok as its docs describe
+ngrok http 3000
 ```
 
 Open the ngrok HTTPS URL on an Android or iOS device with MiniPay installed. The wallet injects `window.ethereum` automatically on any HTTPS origin.

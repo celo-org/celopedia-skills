@@ -1,0 +1,118 @@
+name: Plugin mirror
+
+# plugin/ and plugin-growth/ are what the Claude plugin directory reads: a manifest,
+# an icon, a listing README and a copy of one skill from skills/. Each copy must not
+# drift from its source, each listing version must follow its skill version, each
+# README is shown as the listing description, and each plugin's text must stay under
+# the directory's 500 KiB cap for non-Verified organisations.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - skill: celopedia-skill
+            plugin: plugin
+          - skill: celopedia-growth-skill
+            plugin: plugin-growth
+    name: ${{ matrix.plugin }}
+    env:
+      SKILL: ${{ matrix.skill }}
+      PLUGIN: ${{ matrix.plugin }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - name: plugin skills folder matches its source skill
+        run: |
+          if ! diff -r "skills/$SKILL" "$PLUGIN/skills/$SKILL"; then
+            echo "$PLUGIN/skills/$SKILL differs from skills/$SKILL. Run: rsync -a --delete skills/$SKILL/ $PLUGIN/skills/$SKILL/"
+            exit 1
+          fi
+          extra=$(find "$PLUGIN/skills" -mindepth 1 -maxdepth 1 ! -name "$SKILL")
+          if [ -n "$extra" ]; then
+            echo "$PLUGIN/skills must hold only $SKILL:"; echo "$extra"; exit 1
+          fi
+
+      - name: plugin folder holds only what the directory accepts
+        run: |
+          extra=$(find "$PLUGIN" -type f ! -name '*.md' ! -name '*.json' ! -name '*.png')
+          if [ -n "$extra" ]; then
+            echo "unexpected files in $PLUGIN/:"; echo "$extra"; exit 1
+          fi
+
+      - name: plugin.json version matches SKILL.md
+        run: |
+          SKILL_VERSION=$(grep -E '^[[:space:]]*version:' "skills/$SKILL/SKILL.md" | head -1 | sed -E 's/^[[:space:]]*version:[[:space:]]*//; s/^"(.*)"$/\1/; s/^'"'"'(.*)'"'"'$/\1/')
+          PLUGIN_VERSION=$(jq -r .version "$PLUGIN/.claude-plugin/plugin.json")
+          if [ -z "$SKILL_VERSION" ] || [ "$SKILL_VERSION" != "$PLUGIN_VERSION" ]; then
+            echo "$PLUGIN/.claude-plugin/plugin.json version ($PLUGIN_VERSION) must equal skills/$SKILL/SKILL.md version ($SKILL_VERSION)"
+            exit 1
+          fi
+
+      - name: plugin text is UTF-8 with no NUL bytes
+        run: |
+          bad=0
+          while IFS= read -r f; do
+            if ! iconv -f UTF-8 -t UTF-8 "$f" >/dev/null 2>&1 || grep -q -P '\x00' "$f"; then
+              echo "not clean UTF-8: $f"; bad=1
+            fi
+          done < <(find "$PLUGIN" -type f \( -name '*.md' -o -name '*.json' \))
+          exit $bad
+
+      - name: plugin text stays under the directory's 500 KiB cap
+        run: |
+          # Non-Verified organisations: files other than images must total at most 500 KiB.
+          BYTES=$(find "$PLUGIN" -type f ! -name '*.png' -print0 | xargs -0 cat | wc -c | tr -d ' ')
+          echo "$PLUGIN non-image bytes: $BYTES (cap 512000)"
+          if [ "$BYTES" -gt 512000 ]; then
+            echo "$PLUGIN text is over the directory's 500 KiB cap; shorten or move content to the other skill"
+            exit 1
+          fi
+
+      - name: plugin text has none of the patterns the directory validator refuses
+        run: |
+          # Non-Verified organisations: no unpinned launchers, no @latest, no MCP configs that
+          # launch a package, and no credential read from the user's machine (env var whose
+          # name says key/secret/token/private). Docs use YOUR_..._KEY placeholders instead.
+          if grep -rnE -e '^\s*(npx|bunx|uvx|pipx run|pnpm dlx|yarn dlx)\s' \
+                        -e '@latest\b' \
+                        -e '"command":\s*"(npx|bunx|uvx|pipx)"' \
+                        -e 'process\.env\.[A-Za-z_]*(KEY|SECRET|TOKEN|PRIVATE)' \
+                        -e '\$\{?[A-Za-z_]*(API_KEY|SECRET|TOKEN|PRIVATE_KEY)\}?' \
+                        -e 'os\.environ\[?"?[A-Za-z_]*(KEY|SECRET|TOKEN|PRIVATE)' \
+                        -e 'vm\.env(Uint|String|Bytes32|Address)\(' \
+                        "$PLUGIN/skills"; then
+            echo "pattern the plugin directory validator refuses; reword to point at the tool's docs or use a YOUR_..._KEY placeholder"
+            exit 1
+          fi
+
+      - name: no fenced line names a plugin file
+        run: |
+          # The validator reads a plugin file name inside a code block as a command that runs
+          # the file. Refer to sibling references in prose, not inside fences.
+          names_re=$(find "$PLUGIN" -type f \( -name '*.md' -o -name '*.json' \) -exec basename {} \; | sort -u | sed 's/\./\\./g' | paste -sd'|' -)
+          find "$PLUGIN/skills" -name '*.md' -exec awk '/^```/ { fence = !fence; next } fence { print FILENAME ":" FNR ": " $0 }' {} + > /tmp/fenced.txt
+          if grep -vE 'https?://' /tmp/fenced.txt | grep -E "(^[^:]+:[0-9]+: |[^A-Za-z0-9_./-])($names_re)([^A-Za-z0-9_]|$)" | grep -vE "^[^:]+:[0-9]+: *$"; then
+            echo "a fenced code block names a plugin file; move the reference into prose"
+            exit 1
+          fi
+
+      - name: README has at least 40 words outside code fences
+        run: |
+          # The directory shows this README as the listing description and
+          # requires 40 words; words inside code fences do not count.
+          WORDS=$(awk '/^```/ { fence = !fence; next } !fence' "$PLUGIN/README.md" | wc -w | tr -d ' ')
+          if [ "$WORDS" -lt 40 ]; then
+            echo "$PLUGIN/README.md has $WORDS words outside code fences; the directory needs at least 40"
+            exit 1
+          fi

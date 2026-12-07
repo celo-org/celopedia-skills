@@ -172,15 +172,16 @@ In `foundry.toml`:
 
 ```toml
 [etherscan]
-celo = { key = "${ETHERSCAN_API_KEY}", chain = 42220 }
-celoSepolia = { key = "${ETHERSCAN_API_KEY}", chain = 11142220 }
+# Placeholder: replace with your key at run time (Foundry also accepts an env reference here)
+celo = { key = "YOUR_ETHERSCAN_API_KEY", chain = 42220 }
+celoSepolia = { key = "YOUR_ETHERSCAN_API_KEY", chain = 11142220 }
 ```
 
 Then:
 
 ```bash
-# Hardhat
-npx hardhat verify --network celo <CONTRACT_ADDRESS> <CONSTRUCTOR_ARGS>
+# Hardhat (run through your package manager's binary runner, as the Hardhat docs show)
+hardhat verify --network celo <CONTRACT_ADDRESS> <CONSTRUCTOR_ARGS>
 
 # Foundry (no --verifier-url needed; foundry derives it from `chain`)
 forge verify-contract <CONTRACT_ADDRESS> <CONTRACT_NAME> \
@@ -208,10 +209,11 @@ Remix and never had a local build.
 ```bash
 curl -X POST "https://sourcify.dev/server/verify" \
   -F "address=0xYOUR_ADDRESS" \
-  -F "chain=42220" \
-  -F "files[0]=@MyContract.sol" \
-  -F "files[1]=@metadata.json"
+  -F "chain=42220"
 ```
+
+Attach two more multipart fields, `files[0]` and `files[1]`, as file uploads (curl's `-F` with an
+at-sign before the path): the contract source and the compiler's `metadata.json`.
 
 The `metadata.json` is the compiler output — Sourcify matches its hash against
 the deployed bytecode, so the match is exact rather than a recompile guess.

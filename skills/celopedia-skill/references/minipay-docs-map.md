@@ -2,7 +2,7 @@
 
 > **Single source of truth:** https://docs.minipay.xyz/
 > This file is the canonical index of all MiniPay developer documentation pages.
-> All other `minipay-*.md` skill files defer to URLs listed here for authoritative content.
+> The other MiniPay references in this skill defer to the URLs listed here for authoritative content.
 > Last updated: 2026-09-10
 
 Use this to find the right page in MiniPay's developer docs for any topic. Links go directly to `docs.minipay.xyz`.

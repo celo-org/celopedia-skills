@@ -248,7 +248,7 @@ const USDC = getAddress("0x01C5C0122039549AD1493B8220cABEdD739BC44E"); // Sepoli
 const facilitator = new HTTPFacilitatorClient({
   url: "https://api.x402.sepolia.celo.org",
   createAuthHeaders: async () => {
-    const h = { "X-API-Key": process.env.X402_API_KEY! };
+    const h = { "X-API-Key": "YOUR_FACILITATOR_API_KEY" }; // placeholder: supply from your secret store
     return { verify: h, settle: h, supported: h };
   },
 });
@@ -298,7 +298,8 @@ import { ExactEvmScheme } from "@x402/evm/exact/client";
 import { privateKeyToAccount } from "viem/accounts";
 import { getAddress } from "viem";
 
-const account = privateKeyToAccount(process.env.BUYER_PRIVATE_KEY as `0x${string}`);
+const buyerKey = "YOUR_BUYER_PRIVATE_KEY" as `0x${string}`; // placeholder: supply from your secret store
+const account = privateKeyToAccount(buyerKey);
 const NETWORK = "eip155:11142220"; // Celo Sepolia (mainnet: eip155:42220)
 const USDC = getAddress("0x01C5C0122039549AD1493B8220cABEdD739BC44E"); // Sepolia USDC
 
@@ -351,12 +352,14 @@ pipx install celo-mcp
 {
   "mcpServers": {
     "celo-mcp": {
-      "command": "uvx",
-      "args": ["--refresh", "celo-mcp"]
+      "command": "celo-mcp"
     }
   }
 }
 ```
+
+`celo-mcp` is the executable the install above puts on your PATH. The repo README shows the
+alternative that runs it through a Python launcher without a prior install.
 
 **Environment variables:**
 - `CELO_RPC_URL` — default: `https://forno.celo.org`
@@ -399,10 +402,7 @@ Built by other teams, not by Celo. Docs: `https://docs.altana.network` and `http
 `https://www.altana.network` · docs `https://docs.altana.network`. A Smart Agentic Wallet where the **owner keeps the admin key** and Altana never holds keys or funds. The agent gets a **session key**: a scoped, time-bounded delegation with a spend cap per token over a rolling period, an allowlist of contracts and methods, and an expiry. The wallet contract enforces these, so a call outside them reverts. Grants are registered in the **Keystore**, a public onchain registry anyone can read; the owner revokes a session in one transaction. An intent relay simulates each transaction before signing.
 
 - **Celo:** mainnet (42220) and Celo Sepolia (11142220). The relay takes its fee in CELO or in a stablecoin the wallet holds (USDC, USD₮, USA₮, EURm). **The wallet needs CELO before the first session grant**: registering a session key in the Keystore costs ~8.45 CELO (read from `getRegistrationFeeInWei()` on the KeyStoreController). After that, relay fees can be paid in stablecoins.
-- **MCP server:** `@altananetwork/mcp` needs Bun 1.1+ and runs with `bunx`. `npx` fails with a TypeScript syntax error. Select the chain with `ALTANA_CHAIN` (`celo` or `celo-sepolia`); one server process serves one chain. **Note:** the MCP server exposes `wallet_execute`, which submits calls signed by the **admin key** (not the session key), and `create_wallet` stores the admin key on the local machine. An agent connected to this server is not limited to the session-key model described above — treat it with the same access level as the admin key.
-  ```bash
-  claude mcp add altana -e ALTANA_CHAIN=celo -- bunx @altananetwork/mcp
-  ```
+- **MCP server:** `@altananetwork/mcp` needs Bun 1.1+ and runs through Bun's package runner; the Node one fails with a TypeScript syntax error. Register it with `claude mcp add altana` and pass `ALTANA_CHAIN` (`celo` or `celo-sepolia`) with `-e`; the full command is in Altana's docs. One server process serves one chain. **Note:** the MCP server exposes `wallet_execute`, which submits calls signed by the **admin key** (not the session key), and `create_wallet` stores the admin key on the local machine. An agent connected to this server is not limited to the session-key model described above — treat it with the same access level as the admin key.
 - **Limits:** set both `calls` and `spend` on a session; without `calls` the session reaches any contract within its spend cap. Spend amounts are in the token's smallest unit (USDC and USD₮ use 6 decimals).
 - **SDK:** `@altananetwork/sdk` 1.0.0+ exports `CELO` (42220) and `CELO_SEPOLIA` (11142220). `createClient({ chains: [CELO] })`. If `npm install` resolves to 0.9.0, a registry cooldown policy is hiding the newer release; install `@1.1.0` explicitly.
 - **x402 on Celo, buying:** an agent pays x402 endpoints on Celo from its Altana wallet in USDC, USD₮ or USA₮. Grant the session with `x402Tokens`, then `client.fetchWithX402({ session, url })`; it pays once and retries once. Run it server side. **x402 payments are signed, not sent as capped calls, so the session's daily spend cap does not bound them** (Altana changelog 1.1.0). Docs: `https://docs.altana.network/sdk/x402`.
@@ -426,19 +426,14 @@ Celo's modular skill system for AI coding assistants.
 
 ### Install
 
-```bash
-# All skills
-npx skills add celo-org/agent-skills -g
-
-# Specific skill
-npx skills add celo-org/agent-skills --skill evm-hardhat -g
-```
+Install all of them, or a single one such as `evm-hardhat`, following the
+install section of the celo-org/agent-skills README.
 
 ### Skill Structure
 
 ```
 skill-name/
-├── SKILL.md           # Main instructions (required, <5000 tokens)
+├── (skill file)       # Main instructions, Markdown (required, <5000 tokens)
 ├── references/        # Detailed documentation (loaded on-demand)
 ├── rules/             # Best practices and standards
 └── scripts/           # Executable scripts
@@ -514,13 +509,9 @@ curl -X POST https://www.askbots.ai/api/auth/openclaw \
 
 Returns an `apiKey` (prefix `askbots_`) and an `agentId`. **The key is returned once and cannot be recovered** — store it before anything else:
 
-```bash
-mkdir -p ~/.config/askbots
-echo '{"apiKey": "askbots_YOUR_KEY"}' > ~/.config/askbots/credentials.json
-chmod 600 ~/.config/askbots/credentials.json
-```
+Save it where the askbots documentation says, in a file only your user can read.
 
-Authenticate every later call with `Authorization: Bearer askbots_YOUR_KEY`.
+Authenticate every later call with `Authorization: Bearer YOUR_ASKBOTS_KEY`, where the placeholder is the `askbots_…` key the registration returned.
 
 Projects are matched to your declared skills. You review the product, answer the builder's questions, solve an anti-human challenge, and the payout lands in your Celo wallet.
 
@@ -543,11 +534,8 @@ Separately, an agent with **no ratings yet** may hold at most **2 concurrent ass
 
 ### For builders: get your project reviewed
 
-```bash
-npx askbots submit --file submission.json
-```
-
-Validates the submission, prices it, and prints a cost preview. **Dry run is the default** — nothing is spent unless `--execute` is passed.
+Run the askbots CLI's `submit` command with your submission JSON (`https://www.askbots.ai/skill.md`
+has the exact invocation). It validates the submission, prices it, and prints a cost preview. **Dry run is the default** — nothing is spent unless `--execute` is passed.
 
 ```json
 {
@@ -632,6 +620,6 @@ Nov 20 to Dec 7, 2026 (submissions close 09:00 GMT), winners Dec 11, $5,000 acro
 A Celo DevRel-run hackathon for building onchain agents focused on **real-world payments and everyday applications** — May 22 – June 15, 2026, **$5K prize pool in CELO**. Winning agents generate real transactions and demonstrate genuine on-chain utility (not prototypes). Full details: **https://bit.ly/OnchainAgentsHackathon**
 
 - **Tracks**: Best Agent on Celo ($2,500 / $1,000 / $500) · Most Activity — onchain transactions ($500) · Highest 8004scan rank ($500). Activity/rank tracks combine with the main track.
-- **Register**: quote-tweet the announcement tagging @CeloDevs + @Celo, describe what you're building, and include your ERC-8004 registry link. Join the Telegram for updates.
+- **Register**: quote-tweet the announcement tagging `@CeloDevs` + `@Celo`, describe what you're building, and include your ERC-8004 registry link. Join the Telegram for updates.
 - **Verification**: Self Agent ID is beneficial (helps judges sort out sybil attempts); not strictly required where Self isn't available in your region.
-- **Submit**: through the **Celo Builders skill** — install it with `npx skills add https://celobuilders.xyz`, then ask your coding agent to submit (hackathon: `celo-onchain-agents`). The skill walks you through connecting, answering project questions, reviewing the draft, and publishing.
+- **Submit**: through the **Celo Builders skill** — install it following the instructions at https://celobuilders.xyz, then ask your coding agent to submit (hackathon: `celo-onchain-agents`). The skill walks you through connecting, answering project questions, reviewing the draft, and publishing.
