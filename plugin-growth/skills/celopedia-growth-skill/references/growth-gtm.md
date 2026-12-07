@@ -213,15 +213,8 @@ module.exports = async (req, res) => {
 };
 ```
 
-Add to any MCP-compatible client by pointing to your endpoint:
-
-```json
-{
-  "mcpServers": {
-    "my-app": { "url": "https://your-app.vercel.app/api/mcp" }
-  }
-}
-```
+Any MCP client that supports streamable HTTP takes that URL as a remote server. Put the
+whole address and the list of tools in your README so your users can add it themselves.
 
 #### Step 4 — Fire-and-forget for cron efficiency
 
@@ -263,7 +256,7 @@ x402 turns your Vercel function into a monetized AI service. Claude agents, Lang
 
 1. **AI assistants discover your project organically.** Every time a builder asks Claude "how do I X on Celo," if your MCP server is registered/listed, it becomes the suggested integration.
 2. **Free tier of Vercel + free MCP SDK** = zero infra cost.
-3. **The README of your project doubles as marketing.** "Add `{ url: https://yourapp.com/api/mcp }` to your Claude Desktop config to interact with this protocol" is a clearer call to action than "view our docs."
+3. **The README of your project doubles as marketing.** "Point your MCP client at https://yourapp.com/api/mcp to interact with this protocol" is a clearer call to action than "view our docs."
 4. **Compounds with x402.** As more agents adopt x402, your endpoints become passive revenue sources.
 
 ### Promote the MCP server itself

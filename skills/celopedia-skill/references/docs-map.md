@@ -3,7 +3,7 @@
 > Source: https://docs.celo.org/llms.txt
 > OpenAPI Spec: https://docs.celo.org/api-reference/openapi.json — **404 as of 2026-10-19**
 > (pre-existing, not something this run's restructuring caused; flagged, not otherwise acted on).
-> Last updated: 2026-11-23
+> Last updated: 2026-12-07
 
 Use this to find the right documentation page for any topic. Links go directly to docs.celo.org.
 
@@ -21,8 +21,16 @@ Use this to find the right documentation page for any topic. Links go directly t
 > one page added — "x402: Add Celo to your endpoint" under
 > `build/agents/x402-add-celo` (see Build — Agents below). **New on 2026-11-23:** two pages
 > added — "buy: Pay for APIs from an agent" under `build/agents/buy` (see Build — Agents below)
-> and "Pinax" under `build/tools/indexers/pinax` (see Build — Tools: Infrastructure below). Every
-> URL below reflects the **2026-11-23** structure.
+> and "Pinax" under `build/tools/indexers/pinax` (see Build — Tools: Infrastructure below).
+> **New on 2026-12-07:** two more Build — Agents pages — "Agentic DeFi on Celo"
+> (`build/agents/defi`) and "Altana: Agent Wallets with Onchain Limits" (`build/agents/altana`),
+> both confirmed live (200) — see Build — Agents below. Also on 2026-12-07: two previously-tracked
+> standalone pages are gone from the live sitemap, each now 308-redirecting into an anchor on a
+> different existing page rather than 404ing — "Build with Farcaster" (`build/build-with-farcaster`
+> → `build/quickstart#farcaster-miniapp`) and "Introduction to SocialConnect"
+> (`build/build-on-socialconnect` → `build/build-with-self#self-connect`). Dropped as standalone
+> rows below; their content now lives inline on the pages they redirect to. Every URL below
+> reflects the **2026-12-07** structure.
 
 ---
 
@@ -116,12 +124,15 @@ Use this to find the right documentation page for any topic. Links go directly t
 | Scaling Your App | https://docs.celo.org/build/scaling-your-app |
 | Fund your Project | https://docs.celo.org/build/fund-your-project |
 | Nightfall Privacy Layer | https://docs.celo.org/build/nightfall |
-| Build with Farcaster | https://docs.celo.org/build/build-with-farcaster |
-| Build with Self (ZK Identity) | https://docs.celo.org/build/build-with-self |
+| Build with Self (ZK Identity, includes SocialConnect) | https://docs.celo.org/build/build-with-self |
 | Build with Local Stablecoins | https://docs.celo.org/build/build-with-local-stablecoin |
 | Build with USA₮ | https://docs.celo.org/build/build-with-usat |
-| Introduction to SocialConnect | https://docs.celo.org/build/build-on-socialconnect |
 | Build with DeFi | https://docs.celo.org/build/build-with-defi |
+
+> **Removed as standalone pages, 2026-12-07:** "Build with Farcaster" and "Introduction to
+> SocialConnect" no longer exist as their own URLs — both now 308-redirect into an anchor on
+> another page ("Build with Self" for SocialConnect, "Quickstart" for Farcaster — see those rows
+> for the current link). Content likely folded inline rather than removed outright.
 
 ## Build — Agents (formerly "Build with AI")
 
@@ -136,8 +147,10 @@ Use this to find the right documentation page for any topic. Links go directly t
 | ERC-8004: Agent Trust Protocol | https://docs.celo.org/build/agents/8004 |
 | Self Agent ID | https://docs.celo.org/build/agents/self-agent-id |
 | Agent Vault: Card Payments and Logins for Agents | https://docs.celo.org/build/agents/agent-vault |
+| Altana: Agent Wallets with Onchain Limits | https://docs.celo.org/build/agents/altana |
 | Give Your Agent a Wallet and Test Funds | https://docs.celo.org/build/agents/agent-wallet |
 | buy: Pay for APIs from an agent | https://docs.celo.org/build/agents/buy |
+| Agentic DeFi on Celo | https://docs.celo.org/build/agents/defi |
 | x402: Agent Payments | https://docs.celo.org/build/agents/x402 |
 | x402: Add Celo to your endpoint | https://docs.celo.org/build/agents/x402-add-celo |
 | x402: Get your endpoint discovered | https://docs.celo.org/build/agents/x402-get-discovered |
@@ -161,7 +174,11 @@ Use this to find the right documentation page for any topic. Links go directly t
 > facilitator alongside an already-supported network; distinct from the existing "x402: Get your
 > endpoint discovered" page. **New on 2026-11-23: "buy: Pay for APIs from an agent"** — a CLI/x402
 > payment client (`buy`) that lets an AI agent or CLI pay for HTTP APIs, data, and compute in
-> stablecoins on Celo. The standalone "Agent Skills" page remains removed.
+> stablecoins on Celo. The standalone "Agent Skills" page remains removed. **New on 2026-12-07:
+> "Altana: Agent Wallets with Onchain Limits"** — a self-custodial agent wallet on Celo with a
+> session key whose spend cap, contract allowlist, and expiry are enforced onchain; and
+> **"Agentic DeFi on Celo"** — lets an agent quote/settle FX between local stablecoins on Textile,
+> swap on Uniswap, and lend on Aave or Morpho on Celo, paying gas in whichever stablecoin it holds.
 
 ## Build — MiniPay
 
