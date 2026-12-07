@@ -335,34 +335,18 @@ Model Context Protocol server for querying Celo blockchain data from AI coding a
 
 **Repo**: https://github.com/celo-org/celo-mcp
 
-### Install
+### Setup
 
-```bash
-pip install celo-mcp
-# or
-pipx install celo-mcp
-```
+It is a local server, published on PyPI as `celo-mcp`. The repo README gives the install
+step and the client configuration for Cursor, Claude Desktop and Claude Code; this skill does
+not repeat them. Celo also runs a hosted, read-only instance of the same server (Celo mainnet,
+no faucet tools, no sign-in); the README gives its address.
 
-### IDE Configuration
-
-**Claude Desktop / Cursor / VS Code:**
-
-```json
-{
-  "mcpServers": {
-    "celo-mcp": {
-      "command": "celo-mcp"
-    }
-  }
-}
-```
-
-`celo-mcp` is the executable the install above puts on your PATH. The repo README shows the
-alternative that runs it through a Python launcher without a prior install.
-
-**Environment variables:**
-- `CELO_RPC_URL` — default: `https://forno.celo.org`
-- `CELO_TESTNET_RPC_URL` — default: `https://forno.celo-sepolia.celo-testnet.org/`
+**Environment variables the local server reads** (prefix `CELO_MCP_`):
+- `CELO_MCP_USE_TESTNET` — `true` selects Celo Sepolia; default is Celo mainnet
+- `CELO_MCP_RPC_URL` — replaces the RPC endpoint (default: Forno for the selected network) but
+  not the network; pointing it at a Sepolia node also needs `CELO_MCP_USE_TESTNET=true`
+- `CELO_MCP_FAUCET_API_KEY` — optional; without it the testnet faucet tools are not listed
 
 ### Available Tools
 
