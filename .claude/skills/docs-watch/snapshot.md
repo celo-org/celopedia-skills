@@ -52,7 +52,7 @@ the bare domain), `docs.minipay.xyz`, `minipay.to`, `developer.minipay.to`, `lin
    `0x` (no code) — both unchanged from 2026-11-23. Every third-party wFIAT/x402 API is still
    blocked (see above); liquidity/route/x402-asset facts in section 7 remain unverified, still
    dated 2026-10-22.
-`SKILL.md` bumped 2.16.5 → 2.16.7 for this data refresh (2.16.6 is taken by an earlier PR in the merge order) (it had moved to 2.16.5 via unrelated
+`SKILL.md` bumped 2.16.5 → 2.16.8 for this data refresh (2.16.6 and 2.16.7 go to PRs earlier in the merge order) (it had moved to 2.16.5 via unrelated
 feature PRs since the last docs-watch run); `plugin/` mirror (`plugin/skills/celopedia-skill/`,
 `plugin/.claude-plugin/plugin.json`) synced to match, since this run's edits touched
 `skills/celopedia-skill/`. See PR for this run, `docs-watch/2026-12-07` branch.
