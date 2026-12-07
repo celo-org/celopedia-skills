@@ -45,19 +45,10 @@ For card payments Agent Vault **moves no money**; the merchant and the card issu
 | **HTTP API** | Everything except driving the browser: token catalog, recipe lookup, signup requests | API key (recipe lookup needs none) | https://docs.agentvault.io/reference/http-api |
 | **Agent skill** | The agent should follow the rules without a long system prompt; use with one of the above | None | https://docs.agentvault.io/mcp/rules-of-engagement |
 
-Agent Vault documents 8 agents with their own setup pages (Meta Muse, Grok Bot, OpenClaw, Claude Code, Hermes, Claude Desktop, Antigravity, Codex): https://docs.agentvault.io/agents/overview. Any MCP client that supports streamable HTTP and OAuth can also connect. Hosted MCP server: `https://mcp.agentvault.io/mcp`.
-
-Commands taken verbatim from Agent Vault's docs:
-
-```bash
-# Claude Code — then run /mcp, choose agent-vault and sign in
-claude mcp add --transport http agent-vault https://mcp.agentvault.io/mcp
-
-# Codex — sign-in starts after the add
-codex mcp add agent-vault --url https://mcp.agentvault.io/mcp
-```
-
-The docs' one-line alternative for any agent: tell it `Read https://mcp.agentvault.io/skill.md and follow it to connect Agent Vault.`
+Agent Vault documents 8 agents with their own setup pages (Meta Muse, Grok Bot, OpenClaw, Claude Code, Hermes, Claude Desktop, Antigravity, Codex): https://docs.agentvault.io/agents/overview. Any MCP client that supports streamable HTTP and OAuth can also connect. The setup page
+(https://docs.agentvault.io/mcp/setup) gives the server address, the add command for each
+client and the sign-in step; it also offers a one-line prompt that any agent can follow.
+This skill does not repeat them.
 
 ## MCP tools (29, plus `get_pending_result` on the hosted server)
 
