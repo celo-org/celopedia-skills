@@ -1,7 +1,7 @@
 {
   "name": "celopedia",
   "displayName": "Celopedia",
-  "version": "2.16.9",
+  "version": "2.16.6",
   "description": "Build on Celo with verified contract addresses, ecosystem and protocol data, MiniPay, AI agent infrastructure, governance, grants and chain migration.",
   "author": {
     "name": "Celo Core Co.",
