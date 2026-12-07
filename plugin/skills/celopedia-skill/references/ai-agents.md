@@ -338,12 +338,15 @@ Model Context Protocol server for querying Celo blockchain data from AI coding a
 ### Setup
 
 It is a local server, published on PyPI as `celo-mcp`. The repo README gives the install
-step and the client configuration for Claude Desktop, Cursor and VS Code; this skill does not
-repeat them.
+step and the client configuration for Cursor, Claude Desktop and Claude Code; this skill does
+not repeat them. Celo also runs a hosted, read-only instance of the same server (Celo mainnet,
+no faucet tools, no sign-in); the README gives its address.
 
-**Environment variables it reads:**
-- `CELO_RPC_URL` — default: `https://forno.celo.org`
-- `CELO_TESTNET_RPC_URL` — default: `https://forno.celo-sepolia.celo-testnet.org/`
+**Environment variables the local server reads** (prefix `CELO_MCP_`):
+- `CELO_MCP_USE_TESTNET` — `true` selects Celo Sepolia; default is Celo mainnet
+- `CELO_MCP_RPC_URL` — replaces the RPC endpoint (default: Forno for the selected network) but
+  not the network; pointing it at a Sepolia node also needs `CELO_MCP_USE_TESTNET=true`
+- `CELO_MCP_FAUCET_API_KEY` — optional; without it the testnet faucet tools are not listed
 
 ### Available Tools
 
@@ -382,7 +385,7 @@ Built by other teams, not by Celo. Docs: `https://docs.altana.network` and `http
 `https://www.altana.network` · docs `https://docs.altana.network`. A Smart Agentic Wallet where the **owner keeps the admin key** and Altana never holds keys or funds. The agent gets a **session key**: a scoped, time-bounded delegation with a spend cap per token over a rolling period, an allowlist of contracts and methods, and an expiry. The wallet contract enforces these, so a call outside them reverts. Grants are registered in the **Keystore**, a public onchain registry anyone can read; the owner revokes a session in one transaction. An intent relay simulates each transaction before signing.
 
 - **Celo:** mainnet (42220) and Celo Sepolia (11142220). The relay takes its fee in CELO or in a stablecoin the wallet holds (USDC, USD₮, USA₮, EURm). **The wallet needs CELO before the first session grant**: registering a session key in the Keystore costs ~8.45 CELO (read from `getRegistrationFeeInWei()` on the KeyStoreController). After that, relay fees can be paid in stablecoins.
-- **MCP server:** `@altananetwork/mcp` needs Bun 1.1+ and runs through Bun's package runner; the Node one fails with a TypeScript syntax error. Altana's docs give the registration command and the `ALTANA_CHAIN` setting (`celo` or `celo-sepolia`). One server process serves one chain. **Note:** the MCP server exposes `wallet_execute`, which submits calls signed by the **admin key** (not the session key), and `create_wallet` stores the admin key on the local machine. An agent connected to this server is not limited to the session-key model described above — treat it with the same access level as the admin key.
+- **MCP server:** `@altananetwork/mcp` needs Bun 1.1+ and runs through Bun's package runner; the Node one fails with a TypeScript syntax error. Altana's install page (`https://docs.altana.network/mcp/install`) gives the registration command. Select the chain with `ALTANA_CHAIN` (`celo` or `celo-sepolia`); without it the server runs on BNB Smart Chain. One server process serves one chain. **Note:** the MCP server exposes `wallet_execute`, which submits calls signed by the **admin key** (not the session key), and `create_wallet` stores the admin key on the local machine. An agent connected to this server is not limited to the session-key model described above — treat it with the same access level as the admin key.
 - **Limits:** set both `calls` and `spend` on a session; without `calls` the session reaches any contract within its spend cap. Spend amounts are in the token's smallest unit (USDC and USD₮ use 6 decimals).
 - **SDK:** `@altananetwork/sdk` 1.0.0+ exports `CELO` (42220) and `CELO_SEPOLIA` (11142220). `createClient({ chains: [CELO] })`. If `npm install` resolves to 0.9.0, a registry cooldown policy is hiding the newer release; install `@1.1.0` explicitly.
 - **x402 on Celo, buying:** an agent pays x402 endpoints on Celo from its Altana wallet in USDC, USD₮ or USA₮. Grant the session with `x402Tokens`, then `client.fetchWithX402({ session, url })`; it pays once and retries once. Run it server side. **x402 payments are signed, not sent as capped calls, so the session's daily spend cap does not bound them** (Altana changelog 1.1.0). Docs: `https://docs.altana.network/sdk/x402`.
