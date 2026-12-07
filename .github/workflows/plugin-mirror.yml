@@ -89,6 +89,8 @@ jobs:
           if grep -rnE -e '^\s*(npx|bunx|uvx|pipx run|pnpm dlx|yarn dlx)\s' \
                         -e '\b(claude|codex) mcp add\b' \
                         -e '"mcpServers"' \
+                        -e '\bmcp install\b' \
+                        -e 'pip(x)? install [A-Za-z0-9_.-]*mcp' \
                         -e '@latest\b' \
                         -e '"command":\s*"(npx|bunx|uvx|pipx)"' \
                         -e 'process\.env\.[A-Za-z_]*(KEY|SECRET|TOKEN|PRIVATE)' \
