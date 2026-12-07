@@ -52,7 +52,7 @@ curl -X POST https://app.ai.self.xyz/api/agent/register \
 # 2. Open scanUrl / deepLink and scan your passport in the Self app.
 
 # 3. Poll until registered (NOTE the Bearer header)
-curl -H "Authorization: Bearer <sessionToken>" \
+curl -H "Authorization: Bearer YOUR_SESSION_TOKEN" \
   https://app.ai.self.xyz/api/agent/register/status
 ```
 

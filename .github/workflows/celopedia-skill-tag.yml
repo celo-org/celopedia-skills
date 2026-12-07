@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - 'skills/celopedia-skill/SKILL.md'
+      - 'skills/celopedia-growth-skill/SKILL.md'
 
 jobs:
   tag:
@@ -16,19 +17,21 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Extract version and create tag
+      - name: Extract each skill's version and create its tag
         run: |
-          VERSION=$(grep -E '^[[:space:]]*version:' skills/celopedia-skill/SKILL.md | head -1 | sed -E 's/^[[:space:]]*version:[[:space:]]*//; s/^"(.*)"$/\1/; s/^'"'"'(.*)'"'"'$/\1/')
-          if [ -z "${VERSION}" ]; then
-            echo "Could not extract version from skills/celopedia-skill/SKILL.md"
-            exit 1
-          fi
-          TAG="celopedia-skill-v${VERSION}"
-          echo "Detected version: ${VERSION}, tag: ${TAG}"
-          if git rev-parse "${TAG}" >/dev/null 2>&1; then
-            echo "Tag ${TAG} already exists, skipping."
-          else
-            git tag "${TAG}"
-            git push origin "${TAG}"
-            echo "Created and pushed tag ${TAG}"
-          fi
+          for SKILL in celopedia-skill celopedia-growth-skill; do
+            VERSION=$(grep -E '^[[:space:]]*version:' "skills/$SKILL/SKILL.md" | head -1 | sed -E 's/^[[:space:]]*version:[[:space:]]*//; s/^"(.*)"$/\1/; s/^'"'"'(.*)'"'"'$/\1/')
+            if [ -z "${VERSION}" ]; then
+              echo "Could not extract version from skills/$SKILL/SKILL.md"
+              exit 1
+            fi
+            TAG="${SKILL}-v${VERSION}"
+            echo "Detected version: ${VERSION}, tag: ${TAG}"
+            if git rev-parse "${TAG}" >/dev/null 2>&1; then
+              echo "Tag ${TAG} already exists, skipping."
+            else
+              git tag "${TAG}"
+              git push origin "${TAG}"
+              echo "Created and pushed tag ${TAG}"
+            fi
+          done

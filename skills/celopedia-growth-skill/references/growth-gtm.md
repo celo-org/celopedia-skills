@@ -128,13 +128,13 @@ Style:
 - Vertical 9:16 (1080×1920) — for Reels/Shorts/TikTok
 - Also export horizontal 16:9 (1920×1080) for Twitter/Farcaster
 - Captions ON by default, large readable Inter Tight or similar
-- Color palette: {paste hex codes from growth-ux-design.md}
+- Color palette: {paste hex codes from the UX design reference}
 - Font: {your project font}
 - Music: silent (so it autoplays on muted feeds — most consumption is
   silent)
 - Pacing: cuts every 2-3 seconds, no static shots longer than 3s
 
-Output: a complete Remotion project I can `npx remotion render` from.
+Output: a complete Remotion project I can render with Remotion's CLI.
 ```
 
 ---
@@ -156,7 +156,8 @@ const { ethers } = require("ethers");
 const provider = new ethers.JsonRpcProvider(
   process.env.CELO_RPC || "https://forno.celo.org"
 );
-const agent = new ethers.Wallet(process.env.AGENT_PRIVATE_KEY, provider);
+const agentKey = "YOUR_AGENT_PRIVATE_KEY"; // placeholder: supply from your secret store at run time
+const agent = new ethers.Wallet(agentKey, provider);
 
 module.exports = async (req, res) => {
   // Agent logic: deposit, feed, withdraw — whatever your contract needs

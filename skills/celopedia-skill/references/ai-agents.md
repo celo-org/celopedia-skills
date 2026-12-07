@@ -247,7 +247,7 @@ const USDC = getAddress("0x01C5C0122039549AD1493B8220cABEdD739BC44E"); // Sepoli
 const facilitator = new HTTPFacilitatorClient({
   url: "https://api.x402.sepolia.celo.org",
   createAuthHeaders: async () => {
-    const h = { "X-API-Key": process.env.X402_API_KEY! };
+    const h = { "X-API-Key": "YOUR_FACILITATOR_API_KEY" }; // placeholder: supply from your secret store
     return { verify: h, settle: h, supported: h };
   },
 });
@@ -297,7 +297,8 @@ import { ExactEvmScheme } from "@x402/evm/exact/client";
 import { privateKeyToAccount } from "viem/accounts";
 import { getAddress } from "viem";
 
-const account = privateKeyToAccount(process.env.BUYER_PRIVATE_KEY as `0x${string}`);
+const buyerKey = "YOUR_BUYER_PRIVATE_KEY" as `0x${string}`; // placeholder: supply from your secret store
+const account = privateKeyToAccount(buyerKey);
 const NETWORK = "eip155:11142220"; // Celo Sepolia (mainnet: eip155:42220)
 const USDC = getAddress("0x01C5C0122039549AD1493B8220cABEdD739BC44E"); // Sepolia USDC
 
@@ -350,12 +351,14 @@ pipx install celo-mcp
 {
   "mcpServers": {
     "celo-mcp": {
-      "command": "uvx",
-      "args": ["--refresh", "celo-mcp"]
+      "command": "celo-mcp"
     }
   }
 }
 ```
+
+`celo-mcp` is the executable the install above puts on your PATH. The repo README shows the
+alternative that runs it through a Python launcher without a prior install.
 
 **Environment variables:**
 - `CELO_RPC_URL` — default: `https://forno.celo.org`
@@ -398,12 +401,9 @@ Built by other teams, not by Celo. Docs: `https://docs.altana.network` and `http
 `https://www.altana.network` · docs `https://docs.altana.network`. A Smart Agentic Wallet where the **owner keeps the admin key** and Altana never holds keys or funds. The agent gets a **session key**: a scoped, time-bounded delegation with a spend cap per token per fixed period on the UTC clock (a day from 00:00 UTC, a week from Monday, a month from the 1st; not rolling), an allowlist of contracts and methods, and an expiry. The wallet contract enforces these on the calls the session sends, so a call outside them reverts. **The wallet contract does not apply the spend cap to x402 payments the session signs**; from SDK 1.2.0 the SDK checks it client-side (see the buying bullet below). Grants are registered in the **Keystore**, a public onchain registry anyone can read; the owner revokes a session in one transaction. An intent relay simulates each transaction before signing.
 
 - **Celo:** mainnet (42220) and Celo Sepolia (11142220). The KeyStore registration fee is paid in CELO. The relay's own fee is payable in CELO or a stablecoin the relay lists (`client.feeCurrencies()`); this is not Celo fee abstraction. **The wallet needs CELO for every grant that registers a session key**: read the current fee from `getRegistrationFeeInWei()` on the KeyStore controller (several CELO; the amount changes). A new wallet also pays the fee once for its admin key, on its first grant. Pass `register: false` to skip registration if nothing needs to find the session in the KeyStore.
-- **MCP server:** `@altananetwork/mcp` needs Bun 1.1+ and runs with `bunx`. `npx` fails with a TypeScript syntax error. Select the chain with `ALTANA_CHAIN` (`celo` or `celo-sepolia`); one server process serves one chain. **Note:** the MCP server exposes `wallet_execute`, which submits calls signed by the **admin key** (not the session key), and `create_wallet` stores the admin key on the local machine. An agent connected to this server is not limited to the session-key model described above — treat it with the same access level as the admin key. Use it for operating wallets from a chat interface and for prototyping, and keep the admin key off the machine where an autonomous agent runs.
-  ```bash
-  claude mcp add altana -e ALTANA_CHAIN=celo -- bunx @altananetwork/mcp
-  ```
+- **MCP server:** `@altananetwork/mcp` needs Bun 1.1+ and runs through Bun's package runner; the Node one fails with a TypeScript syntax error. Altana's install page (`https://docs.altana.network/mcp/install`) gives the registration command. Select the chain with `ALTANA_CHAIN` (`celo` or `celo-sepolia`); without it the server runs on BNB Smart Chain. One server process serves one chain. **Note:** the MCP server exposes `wallet_execute`, which submits calls signed by the **admin key** (not the session key), and `create_wallet` stores the admin key on the local machine. An agent connected to this server is not limited to the session-key model described above — treat it with the same access level as the admin key. Use it for operating wallets from a chat interface and for prototyping, and keep the admin key off the machine where an autonomous agent runs.
 - **Limits:** set both `calls` and `spend` on a session; without `calls` the session reaches any contract within its spend cap. Periods are fixed, so a session can spend a full daily cap just before 00:00 UTC and again just after. The wallet contract does not apply spend caps to x402 payments; give a session granted with `x402Tokens` a cap on each of those tokens and a short expiry. Spend amounts are in the token's smallest unit (USDC and USD₮ use 6 decimals).
-- **SDK:** `@altananetwork/sdk` 1.0.0+ exports `CELO` (42220) and `CELO_SEPOLIA` (11142220). `createClient({ chains: [CELO] })`. Install `@altananetwork/sdk@^1.2.0` rather than `@latest`: `@latest` can resolve to an older release behind a registry cooldown, and before 1.0.0 `import { CELO }` fails. 1.2.0 is where `fetchWithX402` checks the session's spend cap (see below). 1.1.0 or later is needed to pay x402 v2 endpoints: from 1.1.0, `fetchWithX402` reads the payment requirements from the `PAYMENT-REQUIRED` header (1.0.0 parses only the response body). `feeToken` on `grantSession` (paying a grant's relay fee in a stablecoin) already ships in 1.0.0.
+- **SDK:** `@altananetwork/sdk` 1.0.0+ exports `CELO` (42220) and `CELO_SEPOLIA` (11142220). `createClient({ chains: [CELO] })`. Install `@altananetwork/sdk@^1.2.0` rather than the `latest` tag, which can resolve to an older release behind a registry cooldown, and before 1.0.0 `import { CELO }` fails. 1.2.0 is where `fetchWithX402` checks the session's spend cap (see below). 1.1.0 or later is needed to pay x402 v2 endpoints: from 1.1.0, `fetchWithX402` reads the payment requirements from the `PAYMENT-REQUIRED` header (1.0.0 parses only the response body). `feeToken` on `grantSession` (paying a grant's relay fee in a stablecoin) already ships in 1.0.0.
 - **x402 on Celo, buying:** an agent pays x402 endpoints on Celo from its Altana wallet in USDC, USD₮ or USA₮. Grant the session with `x402Tokens`, then `client.fetchWithX402({ session, url })`; it pays once and retries once. Run it server side. **Spend cap and x402:** the wallet contract never sees an x402 payment, so it cannot apply the session's caps to it. **From SDK 1.2.0**, `fetchWithX402` checks each payment against the session's cap on the payment token before it signs and throws `spend_limit_exceeded` over the limit (on by default; `checkSpendCap: false` turns it off). This is a **client-side check, not onchain**: the count of x402 payments lives in the signing process and resets when it restarts, and `signX402Payment` or anything else holding the session key signs without the check. On 1.1.0 and earlier, the cap does not bound x402 payments. A session with no cap on the payment token has no limit. Set a cap for every `x402Tokens` token, keep the expiry short and fund the wallet only with what the agent should spend. MCP 1.2.0: `grant_session` takes `x402SpendLimit` (per day, per token, smallest unit); without it the session has no cap on those tokens. Docs: `https://docs.altana.network/sdk/x402`.
 - **x402 on Celo, selling:** `@altananetwork/x402-server` **0.4.0+** has `USDC_CELO`, `USDT_CELO`, `USAT_CELO` configs (6 decimals; `USAT_CELO` is new in 0.4.0) and can settle through Celo's hosted facilitator (`https://api.x402.celo.org`; `POST /settle` needs an API key from `x402.celo.org`). With the Celo facilitator, eip3009 payments settle through it and it pays the gas; the merchant still needs its own RPC (`rpcUrl`) and key (`facilitator` account). Docs: `https://docs.altana.network/sdk/x402-server#celo`.
 - Partner contract addresses (Keystore) are on Altana's own networks page: `https://docs.altana.network/concepts/networks`.
@@ -425,19 +425,14 @@ Celo's modular skill system for AI coding assistants.
 
 ### Install
 
-```bash
-# All skills
-npx skills add celo-org/agent-skills -g
-
-# Specific skill
-npx skills add celo-org/agent-skills --skill evm-hardhat -g
-```
+Install all of them, or a single one such as `evm-hardhat`, following the
+install section of the celo-org/agent-skills README.
 
 ### Skill Structure
 
 ```
 skill-name/
-├── SKILL.md           # Main instructions (required, <5000 tokens)
+├── (skill file)       # Main instructions, Markdown (required, <5000 tokens)
 ├── references/        # Detailed documentation (loaded on-demand)
 ├── rules/             # Best practices and standards
 └── scripts/           # Executable scripts
@@ -513,13 +508,9 @@ curl -X POST https://www.askbots.ai/api/auth/openclaw \
 
 Returns an `apiKey` (prefix `askbots_`) and an `agentId`. **The key is returned once and cannot be recovered** — store it before anything else:
 
-```bash
-mkdir -p ~/.config/askbots
-echo '{"apiKey": "askbots_YOUR_KEY"}' > ~/.config/askbots/credentials.json
-chmod 600 ~/.config/askbots/credentials.json
-```
+Save it where the askbots documentation says, in a file only your user can read.
 
-Authenticate every later call with `Authorization: Bearer askbots_YOUR_KEY`.
+Authenticate every later call with `Authorization: Bearer YOUR_ASKBOTS_KEY`, where the placeholder is the `askbots_…` key the registration returned.
 
 Projects are matched to your declared skills. You review the product, answer the builder's questions, solve an anti-human challenge, and the payout lands in your Celo wallet.
 
@@ -542,11 +533,8 @@ Separately, an agent with **no ratings yet** may hold at most **2 concurrent ass
 
 ### For builders: get your project reviewed
 
-```bash
-npx askbots submit --file submission.json
-```
-
-Validates the submission, prices it, and prints a cost preview. **Dry run is the default** — nothing is spent unless `--execute` is passed.
+Run the askbots CLI's `submit` command with your submission JSON (`https://www.askbots.ai/skill.md`
+has the exact invocation). It validates the submission, prices it, and prints a cost preview. **Dry run is the default** — nothing is spent unless `--execute` is passed.
 
 ```json
 {
@@ -631,6 +619,6 @@ Nov 20 to Dec 7, 2026 (submissions close 09:00 GMT), winners Dec 11, $5,000 acro
 A Celo DevRel-run hackathon for building onchain agents focused on **real-world payments and everyday applications** — May 22 – June 15, 2026, **$5K prize pool in CELO**. Winning agents generate real transactions and demonstrate genuine on-chain utility (not prototypes). Full details: **https://bit.ly/OnchainAgentsHackathon**
 
 - **Tracks**: Best Agent on Celo ($2,500 / $1,000 / $500) · Most Activity — onchain transactions ($500) · Highest 8004scan rank ($500). Activity/rank tracks combine with the main track.
-- **Register**: quote-tweet the announcement tagging @CeloDevs + @Celo, describe what you're building, and include your ERC-8004 registry link. Join the Telegram for updates.
+- **Register**: quote-tweet the announcement tagging `@CeloDevs` + `@Celo`, describe what you're building, and include your ERC-8004 registry link. Join the Telegram for updates.
 - **Verification**: Self Agent ID is beneficial (helps judges sort out sybil attempts); not strictly required where Self isn't available in your region.
-- **Submit**: through the **Celo Builders skill** — install it with `npx skills add https://celobuilders.xyz`, then ask your coding agent to submit (hackathon: `celo-onchain-agents`). The skill walks you through connecting, answering project questions, reviewing the draft, and publishing.
+- **Submit**: through the **Celo Builders skill** — install it following the instructions at https://celobuilders.xyz, then ask your coding agent to submit (hackathon: `celo-onchain-agents`). The skill walks you through connecting, answering project questions, reviewing the draft, and publishing.

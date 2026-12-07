@@ -2,7 +2,7 @@
 
 > Docs: https://docs.minipay.xyz/getting-started/best-practices.html (Performance) · https://pagespeed.web.dev · https://web.dev/articles/vitals · https://posthog.com/docs/web-analytics/web-vitals
 >
-> **Companion files:** `minipay-requirements.md` §4 (the listing requirement) · `growth-analytics.md` §6 (PostHog setup) · `defi-protocols.md` (the wallet SDKs whose weight this file helps you defer).
+> **Companion files:** `minipay-requirements.md` §4 (the listing requirement) · `growth-analytics.md` §6 in the Celopedia Growth skill (PostHog setup) · `defi-protocols.md` (the wallet SDKs whose weight this file helps you defer).
 
 ## Why this matters (it's an entry barrier, not a nice-to-have)
 
@@ -23,7 +23,7 @@ Lab and field measure different things — you need both.
 
 ### Field / RUM (real users — what actually matters for MiniPay)
 
-Lab is an idealized single run. **Real-user monitoring (RUM)** tells you what your actual MiniPay audience experiences on their phones and networks. PostHog gives you this for free and you very likely already have it installed for analytics (`growth-analytics.md`).
+Lab is an idealized single run. **Real-user monitoring (RUM)** tells you what your actual MiniPay audience experiences on their phones and networks. PostHog gives you this for free and you very likely already have it installed for analytics (`growth-analytics.md`, Celopedia Growth skill).
 
 **Enable Web Vitals capture** — this is off by default. Add `capture_performance` to your `posthog.init`:
 
@@ -40,7 +40,7 @@ PostHog then emits a `$web_vitals` event per pageview with `$web_vitals_LCP_valu
 
 ### Read the p75 (Google's grading percentile) server-side
 
-Core Web Vitals are graded at the **75th percentile** of real users — not the average — so the number reflects the experience of most users *including* the slower ones. Query it with HogQL (keep your PostHog API key server-side; see `growth-analytics.md`):
+Core Web Vitals are graded at the **75th percentile** of real users — not the average — so the number reflects the experience of most users *including* the slower ones. Query it with HogQL (keep your PostHog API key server-side; see `growth-analytics.md` in the Celopedia Growth skill):
 
 ```sql
 SELECT
