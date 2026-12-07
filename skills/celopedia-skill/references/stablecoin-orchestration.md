@@ -69,7 +69,7 @@ Bridge deposit address can result in permanent loss.
 ```bash
 # 1. Onboard a customer with a KYC link
 curl -X POST https://api.bridge.xyz/v0/kyc_links \
-  -H "Api-Key: $BRIDGE_API_KEY" \
+  -H "Api-Key: YOUR_BRIDGE_API_KEY" \
   -H "Idempotency-Key: $(uuidgen)" \
   -H "Content-Type: application/json" \
   -d '{
@@ -80,7 +80,7 @@ curl -X POST https://api.bridge.xyz/v0/kyc_links \
 
 # 2. Create a USD virtual account for that customer, destination = Celo USDT
 curl -X POST https://api.bridge.xyz/v0/customers/<customer_id>/virtual_accounts \
-  -H "Api-Key: $BRIDGE_API_KEY" \
+  -H "Api-Key: YOUR_BRIDGE_API_KEY" \
   -H "Idempotency-Key: $(uuidgen)" \
   -H "Content-Type: application/json" \
   -d '{

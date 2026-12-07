@@ -37,7 +37,7 @@ import { bazaarResourceServerExtension, declareDiscoveryExtension } from "@x402/
 const facilitator = new HTTPFacilitatorClient({
   url: "https://api.x402.celo.org",
   createAuthHeaders: async () => {
-    const h = { "X-API-Key": process.env.X402_API_KEY! };
+    const h = { "X-API-Key": "YOUR_FACILITATOR_API_KEY" }; // placeholder: supply from your secret store
     return { verify: h, settle: h, supported: h };
   },
 });
