@@ -589,7 +589,7 @@ Many of these benefit from **Self Agent ID** (one-human-one-spot) to prevent syb
 
 > **Submissions closed Dec 7, 2026 at 09:00 GMT. Winners announced Dec 11, 2026.** See `grants-funding.md` → _Agents Open for Business_ for tracks and prizes.
 
-Nov 20 to Dec 7, 2026 on Loops House — $5,000 across four tracks. The ERC-8004 and x402 integration requirements below are kept as a reference for future hackathons:
+Nov 20 to Dec 7, 2026 on Loops House — $5,000 across four tracks. **157 projects from 388 builders across 117 locations worldwide** — up 50% on the previous agent hackathon. The ERC-8004 and x402 integration requirements below are kept as a reference for future hackathons:
 
 - **ERC-8004 was required in every track.** Register the agent from the wallet added to the entry, before the deadline. Self Agent ID is recommended, and required in the Self Agent ID track.
 - **Tag every transaction you want counted** with an ERC-8021 attribution tag (https://github.com/celo-org/attribution-tags). Only Celo mainnet counts. The tag cannot be added later.
