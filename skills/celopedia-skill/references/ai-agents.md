@@ -585,11 +585,13 @@ Many of these benefit from **Self Agent ID** (one-human-one-spot) to prevent syb
 
 ---
 
-## Agents Open for Business Hackathon (live)
+## Agents Open for Business Hackathon (closed — results Dec 11)
 
-Nov 20 to Dec 7, 2026 (submissions close 09:00 GMT), winners Dec 11, $5,000 across four tracks. Register at https://www.loops.house/agents-open-for-business. Tracks, prizes, rules, judging and livestream dates are in `grants-funding.md` → _Agents Open for Business_. What matters for agent builders:
+> **Submissions closed Dec 7, 2026 at 09:00 GMT. Winners announced Dec 11, 2026.** See `grants-funding.md` → _Agents Open for Business_ for tracks and prizes.
 
-- **ERC-8004 is required in every track.** Register the agent from the wallet added to the entry, before the deadline. Self Agent ID is recommended, and required in the Self Agent ID track.
+Nov 20 to Dec 7, 2026 on Loops House — $5,000 across four tracks. **157 projects from 388 builders across 117 locations worldwide** — up 50% on the previous agent hackathon. The ERC-8004 and x402 integration requirements below are kept as a reference for future hackathons:
+
+- **ERC-8004 was required in every track.** Register the agent from the wallet added to the entry, before the deadline. Self Agent ID is recommended, and required in the Self Agent ID track.
 - **Tag every transaction you want counted** with an ERC-8021 attribution tag (https://github.com/celo-org/attribution-tags). Only Celo mainnet counts. The tag cannot be added later.
 - **x402 payments carry no tag yet.** x402 sellers register their PayTo address at sign-up instead.
 - **Textile FX quotes**: request them with your wallet and append your tag to `transactions.swap.data` before sending. With a Textile API key, leave `includeAttribution` off so your tag is the only one.
@@ -600,7 +602,7 @@ Nov 20 to Dec 7, 2026 (submissions close 09:00 GMT), winners Dec 11, $5,000 acro
 
 > **Ended June 15, 2026.** Kept as a reference for how Celo hackathons are run; for past hackathons see `grants-funding.md` → _Past Programs_.
 
-A Celo DevRel-run hackathon for building onchain agents focused on **real-world payments and everyday applications** — May 22 – June 15, 2026, **$5K prize pool in CELO**. Winning agents generate real transactions and demonstrate genuine on-chain utility (not prototypes). Full details: **https://bit.ly/OnchainAgentsHackathon**
+A Celo DevRel-run hackathon for building onchain agents focused on **real-world payments and everyday applications** — May 22 – June 15, 2026, **$5K prize pool in CELO**. Attracted **305 builders from 34 countries**. Winning agents generate real transactions and demonstrate genuine on-chain utility (not prototypes). Full details: **https://bit.ly/OnchainAgentsHackathon**
 
 - **Tracks**: Best Agent on Celo ($2,500 / $1,000 / $500) · Most Activity — onchain transactions ($500) · Highest 8004scan rank ($500). Activity/rank tracks combine with the main track.
 - **Register**: quote-tweet the announcement tagging `@CeloDevs` + `@Celo`, describe what you're building, and include your ERC-8004 registry link. Join the Telegram for updates.
