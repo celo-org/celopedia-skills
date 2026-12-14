@@ -3,7 +3,7 @@
 > Source: https://docs.celo.org/llms.txt
 > OpenAPI Spec: https://docs.celo.org/api-reference/openapi.json — **404 as of 2026-10-19**
 > (pre-existing, not something this run's restructuring caused; flagged, not otherwise acted on).
-> Last updated: 2026-12-07
+> Last updated: 2026-12-14
 
 Use this to find the right documentation page for any topic. Links go directly to docs.celo.org.
 
@@ -29,8 +29,16 @@ Use this to find the right documentation page for any topic. Links go directly t
 > different existing page rather than 404ing — "Build with Farcaster" (`build/build-with-farcaster`
 > → `build/quickstart#farcaster-miniapp`) and "Introduction to SocialConnect"
 > (`build/build-on-socialconnect` → `build/build-with-self#self-connect`). Dropped as standalone
-> rows below; their content now lives inline on the pages they redirect to. Every URL below
-> reflects the **2026-12-07** structure.
+> rows below; their content now lives inline on the pages they redirect to. **New on 2026-12-14:**
+> two pages for the upcoming **Kulfi hardfork** (which moves CELO to the OP Stack's Custom Gas
+> Token v2) — "Kulfi Hardfork" (`operate/notices/kulfi-upgrade`, operator-facing: what bridges,
+> relayers, indexers, node operators and anyone with a CELO withdrawal to Ethereum in progress
+> must do, and by when) added to Operate — Notices & Hardforks, and "Kulfi Upgrade"
+> (`operate/specification/upgrades/kulfi`, integrator-facing: bridge contracts, flows, errors and
+> events) added to Operate — L2 Specification. Both confirmed live (200); neither is archived yet,
+> so both sit above the archive rows in Notices & Hardforks. No other sitemap additions, removals,
+> or renames beyond the already-out-of-scope Celo CLI 19 per-subcommand pages. Every URL below
+> reflects the **2026-12-14** structure.
 
 ---
 
@@ -363,6 +371,7 @@ Use this to find the right documentation page for any topic. Links go directly t
 | Notices Overview | https://docs.celo.org/operate/notices/overview |
 | End of Support for op-geth | https://docs.celo.org/operate/notices/op-geth-deprecation |
 | Deprecation of Req/Res CL P2P Sync | https://docs.celo.org/operate/notices/req-resp-cl-sync-deprecation |
+| Kulfi Hardfork | https://docs.celo.org/operate/notices/kulfi-upgrade |
 | L2 Migration (archive) | https://docs.celo.org/operate/notices/archive/l2-migration |
 | Jello Hardfork — ZK (archive) | https://docs.celo.org/operate/notices/archive/jello-upgrade |
 | Jovian Hardfork (archive) | https://docs.celo.org/operate/notices/archive/jovian-upgrade |
@@ -391,6 +400,7 @@ Use this to find the right documentation page for any topic. Links go directly t
 | Jello Upgrade | https://docs.celo.org/operate/specification/upgrades/jello |
 | Ice Cream Upgrade | https://docs.celo.org/operate/specification/upgrades/ice-cream |
 | Isthmus Upgrade | https://docs.celo.org/operate/specification/upgrades/isthmus |
+| Kulfi Upgrade | https://docs.celo.org/operate/specification/upgrades/kulfi |
 
 ---
 
