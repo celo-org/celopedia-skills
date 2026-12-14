@@ -12,7 +12,7 @@ Once installed, the skill activates on its own whenever you work on something Ce
 - **AI agent infrastructure**: x402 pay-per-use payments, ERC-8004 agent identity, Self agent IDs, Agent Vault and other agent-ready tools on Celo
 - **Governance, grants and funding**: how proposals work and where builders can get support
 - **Migrating from another chain**: an audit checklist for moving an existing dApp onto Celo
-- **Growth playbooks**: analytics, go-to-market, referrals, SEO and UX guidance for Celo products
+- **Celo brand**: where to get the official wordmark, symbol, colors and type, and how to say "Build on Celo"
 
 ## Who it is for
 
