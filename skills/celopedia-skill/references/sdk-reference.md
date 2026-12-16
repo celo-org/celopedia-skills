@@ -248,7 +248,7 @@ createAppKit({
     name: "My Celo App",
     description: "Celo dApp",
     url: "https://myapp.com",
-    icons: ["https://myapp.com/logo-512.png"],
+    icons: ["YOUR_APP_ICON_URL"],
   },
 });
 ```

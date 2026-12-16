@@ -137,7 +137,7 @@ Layout shift comes from elements that appear *after* first paint and push conten
 - **Headers/banners injected by JS** (a deferred script that mounts a nav) — give the placeholder a `min-height` equal to the final element so nothing jumps when it mounts.
 
 ```html
-<img src="logo.webp" alt="Logo" width="168" height="168">
+<img src="YOUR_LOGO_URL" alt="Logo" width="168" height="168">
 <div id="app-header" style="min-height:64px"></div> <!-- reserved before JS injects the header -->
 ```
 
@@ -146,9 +146,9 @@ Layout shift comes from elements that appear *after* first paint and push conten
 Identify your Largest Contentful Paint element (usually the hero image or a large heading) in the Lighthouse report, then:
 
 ```html
-<link rel="preload" as="image" href="hero.webp" fetchpriority="high">
+<link rel="preload" as="image" href="YOUR_HERO_IMAGE_URL" fetchpriority="high">
 <!-- and on the element itself -->
-<img src="hero.webp" width="320" height="320" fetchpriority="high" alt="...">
+<img src="YOUR_HERO_IMAGE_URL" width="320" height="320" fetchpriority="high" alt="...">
 ```
 
 ### Preconnect to the origins you hit early

@@ -130,7 +130,7 @@ Registering an agent runs metadata through a validator (e.g. 8004scan). The four
   "type": "https://eips.ethereum.org/EIPS/eip-8004#registration-v1",
   "name": "MyAgent",
   "description": "An AI agent that executes USDT payments on Celo.",
-  "image": "ipfs://bafybeib.../logo.png",
+  "image": "ipfs://YOUR_IMAGE_CID",
   "services": [
     { "name": "A2A", "endpoint": "https://myagent.xyz/.well-known/agent.json", "version": "1.0" },
     { "name": "MCP", "endpoint": "https://myagent.xyz/api/mcp" },
