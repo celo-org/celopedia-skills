@@ -78,17 +78,17 @@ Loading a web font with `@import url(...)` **inside your CSS** is one of the mos
 
 ```css
 /* ❌ in styles.css — chained, blocks render */
-@import url('https://fonts.googleapis.com/css2?family=YourFont&display=swap');
+@import url('YOUR_FONT_CSS_URL');
 ```
 
 ```html
 <!-- ✅ in <head> — parallel with your stylesheet, preconnect warms the font host -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=YourFont&display=swap">
+<link rel="preconnect" href="YOUR_FONT_CSS_HOST">
+<link rel="preconnect" href="YOUR_FONT_FILE_HOST" crossorigin>
+<link rel="stylesheet" href="YOUR_FONT_CSS_URL">
 ```
 
-Always keep `&display=swap` so text renders immediately in a fallback font and swaps when the web font arrives. For the absolute fastest path, **self-host** the font files and `preload` the one weight you use above the fold. Even better for a webview: prefer a **system font stack** and skip web fonts entirely.
+Keep `display=swap` in the font request (or `font-display: swap`) so text renders immediately in a fallback font and swaps when the web font arrives. For the absolute fastest path, **self-host** the font files and `preload` the one weight you use above the fold. Even better for a webview: prefer a **system font stack** and skip web fonts entirely.
 
 ### 🥈 Lazy-load the wallet SDK (huge MiniPay win)
 
