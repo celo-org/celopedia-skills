@@ -119,6 +119,20 @@ jobs:
             exit 1
           fi
 
+      - name: no text names an image or font file
+        run: |
+          # A new (never live) plugin may hold only its icon. The directory counts the icon
+          # as an unchecked image too if any skill text names an image or font file (or a
+          # web-font host), so
+          # examples use YOUR_..._URL placeholders. The manifest's "icon" field is required
+          # and is the one allowed reference.
+          if grep -rnoiE -e '[A-Za-z0-9_./:-]+\.(png|jpe?g|gif|svg|webp|ico|bmp|avif|woff2?|ttf|otf|eot)\b' \
+                          -e 'fonts\.(googleapis|gstatic)\.com|use\.typekit\.net|fonts\.bunny\.net' \
+               "$PLUGIN/skills" "$PLUGIN/README.md"; then
+            echo "text names an image or font file; use a YOUR_..._URL placeholder"
+            exit 1
+          fi
+
       - name: README has at least 40 words outside code fences
         run: |
           # The directory shows this README as the listing description and

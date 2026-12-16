@@ -78,17 +78,17 @@ Loading a web font with `@import url(...)` **inside your CSS** is one of the mos
 
 ```css
 /* ❌ in styles.css — chained, blocks render */
-@import url('https://fonts.googleapis.com/css2?family=YourFont&display=swap');
+@import url('YOUR_FONT_CSS_URL');
 ```
 
 ```html
 <!-- ✅ in <head> — parallel with your stylesheet, preconnect warms the font host -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=YourFont&display=swap">
+<link rel="preconnect" href="YOUR_FONT_CSS_HOST">
+<link rel="preconnect" href="YOUR_FONT_FILE_HOST" crossorigin>
+<link rel="stylesheet" href="YOUR_FONT_CSS_URL">
 ```
 
-Always keep `&display=swap` so text renders immediately in a fallback font and swaps when the web font arrives. For the absolute fastest path, **self-host** the font files and `preload` the one weight you use above the fold. Even better for a webview: prefer a **system font stack** and skip web fonts entirely.
+Keep `display=swap` in the font request (or `font-display: swap`) so text renders immediately in a fallback font and swaps when the web font arrives. For the absolute fastest path, **self-host** the font files and `preload` the one weight you use above the fold. Even better for a webview: prefer a **system font stack** and skip web fonts entirely.
 
 ### 🥈 Lazy-load the wallet SDK (huge MiniPay win)
 
@@ -137,7 +137,7 @@ Layout shift comes from elements that appear *after* first paint and push conten
 - **Headers/banners injected by JS** (a deferred script that mounts a nav) — give the placeholder a `min-height` equal to the final element so nothing jumps when it mounts.
 
 ```html
-<img src="logo.webp" alt="Logo" width="168" height="168">
+<img src="YOUR_LOGO_URL" alt="Logo" width="168" height="168">
 <div id="app-header" style="min-height:64px"></div> <!-- reserved before JS injects the header -->
 ```
 
@@ -146,9 +146,9 @@ Layout shift comes from elements that appear *after* first paint and push conten
 Identify your Largest Contentful Paint element (usually the hero image or a large heading) in the Lighthouse report, then:
 
 ```html
-<link rel="preload" as="image" href="hero.webp" fetchpriority="high">
+<link rel="preload" as="image" href="YOUR_HERO_IMAGE_URL" fetchpriority="high">
 <!-- and on the element itself -->
-<img src="hero.webp" width="320" height="320" fetchpriority="high" alt="...">
+<img src="YOUR_HERO_IMAGE_URL" width="320" height="320" fetchpriority="high" alt="...">
 ```
 
 ### Preconnect to the origins you hit early
