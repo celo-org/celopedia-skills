@@ -219,7 +219,7 @@ All Celo Governance Proposals (CGPs) are stored as markdown in `celo-org/governa
 ### List all CGPs
 
 ```bash
-gh api repos/celo-org/governance/contents/CGPs | jq -r '.[].name' | sort -V | tail -10
+curl -s https://api.github.com/repos/celo-org/governance/contents/CGPs | jq -r '.[].name' | sort -V | tail -10
 ```
 
 ### Read a specific CGP

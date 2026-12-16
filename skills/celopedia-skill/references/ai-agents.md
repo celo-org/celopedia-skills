@@ -21,8 +21,6 @@ A trust framework for AI agents with three on-chain registries: Identity, Reputa
 
 **Validation Registry**: part of the ERC-8004 spec, but the official contracts repo (https://github.com/erc-8004/erc-8004-contracts) lists only the Identity and Reputation registries for Celo and marks the Validation section as still being revised. Do not give a Celo Validation Registry address. Check the repo before building on it.
 
-**SDK**: `npm install @chaoschain/sdk` / `pip install chaoschain-sdk`
-
 ### Protocol Stack
 
 ```
@@ -187,7 +185,7 @@ Celo runs an official hosted x402 facilitator, so builders don't need to run the
 | **Full integration guide (agent-readable skill)** | https://x402.celo.org/SKILL.md |
 | Live config (treasury, price, tokens, free credits) | https://x402.celo.org/api/config |
 
-**Always fetch `https://x402.celo.org/SKILL.md` before writing integration code** — it carries the current, settlement-verified seller (`@x402/hono` / `@x402/express`) and buyer (`@x402/fetch`) code for this facilitator.
+**Point the developer at `https://x402.celo.org/SKILL.md` before they write integration code.** It carries the current, settlement-verified seller (`@x402/hono` / `@x402/express`) and buyer (`@x402/fetch`) code for this facilitator.
 
 **Getting found:** a working 402 is invisible until it describes itself and is listed. Baseline for any Celo endpoint: the `bazaar` extension in the 402, an agent402.tools registration, an ERC-8004 identity, and a Buy catalog listing request. Coinbase's index and x402scan need an offer on a network they support. Full entry rules and a verified snippet: `x402-seller-discoverability.md`.
 

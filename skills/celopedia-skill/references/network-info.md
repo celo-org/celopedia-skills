@@ -185,4 +185,4 @@ curl -X POST https://gateway.usebuy.ai/sqd/datasets/celo-mainnet/stream \
 
 The response is newline-delimited JSON, one line per block that has matching logs. Check the last block number in the response before treating a long range as complete.
 
-The Chainstack route is paid: set up a buy wallet and pay with `buy curl --max-amount 0.01` as described in `SKILL.md` → Capability 5 (buy) and `https://github.com/celo-org/buy-skill`. Payments are final.
+The Chainstack route is paid through buy; setup and payment are covered in buy's docs (`https://usebuy.ai/docs`). Payments are final.

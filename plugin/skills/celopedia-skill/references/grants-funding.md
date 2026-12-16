@@ -3,7 +3,7 @@
 > Sources: https://www.prezenti.xyz (grant pools), https://celo-devs.beehiiv.com/subscribe (program announcements), https://docs.celo.org/build/fund-your-project
 > Last updated: 2026-11-23. Prezenti entries were checked against prezenti.xyz and its Anchor and Frontier forms on 2026-11-03. The hackathon entry was checked against its Loops House page on 2026-11-23. `celopg.eco/programs` no longer lists programs (it returns 404), so it is not a source.
 
-> ⚠️ **Live data required.** Dates, amounts and eligibility change. **Check `https://www.prezenti.xyz` and the application forms it links before answering a Prezenti question**, and point builders to the Celo Devs newsletter for hackathons and new programs. The tables below are a cached reference. See `live-data-sources.md` §2 for the fetch command.
+> ⚠️ **Live data required.** Dates, amounts and eligibility change. **Send the user to `https://www.prezenti.xyz` and the application forms it links to confirm current status**, and point builders to the Celo Devs newsletter for hackathons and new programs. The tables below are a cached reference.
 
 ---
 

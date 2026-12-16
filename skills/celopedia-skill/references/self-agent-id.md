@@ -1,6 +1,6 @@
 # Self Agent ID
 
-> Source of truth: `https://app.ai.self.xyz/api/agent/bootstrap` returns a live OpenAPI spec of the registration-relevant endpoints. Always check it for the current contract / shape.
+> Source of truth: `https://app.ai.self.xyz/api/agent/bootstrap` returns a live OpenAPI spec of the registration-relevant endpoints. The developer should check it for the current contract / shape before building.
 
 Self Agent ID is Self Protocol's **proof-of-human extension on top of ERC-8004**. It binds an AI agent's keypair to a real human via a zero-knowledge passport proof and mints a **soulbound ERC-721 NFT on Celo**. This is the Sybil-resistance layer some programs require (e.g. the Onchain Agents hackathon's *Verification* criterion).
 

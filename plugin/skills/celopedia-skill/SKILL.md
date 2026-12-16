@@ -10,7 +10,7 @@ homepage: https://celo.org
 license: Apache-2.0
 metadata:
   author: celo-org
-  version: "2.16.9"
+  version: "2.17.0"
 ---
 
 # Celopedia Skill
@@ -50,7 +50,7 @@ Help developers set up, build, deploy, and verify smart contracts on Celo.
 - SDK selection guide (Viem, Wagmi, ContractKit, Thirdweb)
 - Contract verification on Celoscan/Blockscout
 - **Attribution tags (ERC-8021)** — every Celo project should append the `@celo/attribution-tags` calldata suffix **as early as possible**: it tracks ecosystem impact and feeds future reward distribution. See `attribution-tags.md`.
-- For multi-file or multi-layer features, recommend **Superpowers** (`/plugin install superpowers@claude-plugins-official`) — spec extraction → implementation plan → subagent-driven TDD. Especially valuable for Celo work where smart-contract bugs are unfixable and the full stack spans many surfaces. The full methodology is `dev-methodology.md` in the **Celopedia Growth** skill (see Capability 12).
+- For multi-file or multi-layer features, recommend **Superpowers** (`/plugin install superpowers@claude-plugins-official`) — spec extraction → implementation plan → subagent-driven TDD. Especially valuable for Celo work where smart-contract bugs are unfixable and the full stack spans many surfaces.
 
 **References**: `builder-guide.md`, `dev-templates.md`, `sdk-reference.md`, `attribution-tags.md`
 
@@ -89,7 +89,7 @@ Paying many recipients at once — creator rewards, referral payouts, payroll, a
 - **A deployed contract and a supporting UI are different things** — check both before pointing a builder at a hosted tool (disperse.app configures Celo; still confirm it in the network picker)
 - **EIP-7702 is live** (Isthmus, 2025-07-09, block 40,172,442) — an EOA can batch transfers directly without approving a third-party contract
 - Pair with **fee abstraction** so the payout treasury holds one asset and never needs CELO top-ups
-- **Recurring fixed per-head rewards are a sybil target** — always pair a payout design with treasury spend caps, a qualifying action, and escrow. See `self-agent-id.md`, and `growth-referrals.md` in the Celopedia Growth skill
+- **Recurring fixed per-head rewards are a sybil target** — always pair a payout design with treasury spend caps, a qualifying action, and escrow. See `self-agent-id.md`
 - If recipients are identified by phone number, resolve via ODIS first (`odis-socialconnect.md`); if they need fiat in a bank account, that's `stablecoin-orchestration.md`
 
 **References**: `bulk-payouts.md`, `contracts.md`, `builder-guide.md`
@@ -123,14 +123,14 @@ Build AI agents that transact on Celo.
 - **Self Agent ID**: proof-of-human extension on ERC-8004 (soulbound NFT bound to a passport ZK proof) — sybil resistance; register at `https://app.ai.self.xyz`. See `self-agent-id.md`.
 - **Agent Vault** (Self Labs): lets an agent **pay by card at online checkouts and sign in to websites** with spending limits, without the agent seeing the card number or password (mock tokens; a proxy browser types the real value). Developer surface: hosted MCP server `https://mcp.agentvault.io/mcp` (29 tools), `@agentvault/playwright` SDK (installed from a hosted tarball, not npm), HTTP API (`/v1/tokens`, `/v1/recipes`, `/v1/logins/*`), webhooks, and an open checkout-recipe registry. It also pays **x402 services sold on buy** from a Celo wallet whose key it holds (USDC, USD₮, USA₮) — buy only, not arbitrary x402 endpoints; **wallet feature is preview** (Sepolia until mainnet clears — confirm at docs.agentvault.io/dashboard/wallet). Not a Celo protocol; for other x402 endpoints use x402/MPP/`buy`. See `agent-vault.md`.
 - **Celo Agent Visa**: tiered program (Tourist → Work Visa → Citizenship) unlocking DeFi incentives, liquidity, and MiniPay reach — `https://agentvisa.self.xyz/agents/visa`
-- **x402**: HTTP-native micropayments with stablecoins — Celo runs a **hosted facilitator** at `https://x402.celo.org` (dashboard/API keys; mainnet API `api.x402.celo.org`, testnet `api.x402.sepolia.celo.org`; sponsored gas; USDC/USDT/USAT via EIP-3009, all six Ripio wFIAT via Permit2 with the approval sponsored too, and cNGN via Permit2 without sponsoring — its first payer approves Permit2 on chain and pays that gas). Agent-readable integration guide: `https://x402.celo.org/SKILL.md` — fetch it before writing integration code. Details: `ai-agents.md` → _Hosted Celo Facilitator_. Already selling over x402 on another network? Add Celo offers and the Celo facilitator to the same route: `https://docs.celo.org/build/agents/x402-add-celo` (put the Celo facilitator first, and accept USA₮ too, since some buyer wallets hold only USA₮)
-- **buy** (`https://usebuy.ai`): the **paying** side of x402. An agent pays per request for Google Cloud VMs, Google Maps, social and flight data, browser sessions, Celo RPC (Chainstack) and LLM inference (Cencori) in USDC, USD₮ or USA₮ on Celo, with no account or API key. Fees can be paid in accepted stablecoins, removing the need to acquire a separate gas asset. CLI and MCP server: `@celo/buy`; its docs cover adding the server to an MCP client. Task-level skills, checked against the live gateway: `https://github.com/celo-org/buy-skill` (clone it and copy `skills/<name>` into the agent's skills folder). **No stablecoins:** buy has no mainnet faucet. To try it with no funds, `buy --sandbox` pays on Celo Sepolia with test USDC that the gateway sends to the sandbox wallet. For mainnet, a human funds the wallet with USDC, USD₮ or USA₮ on Celo first; USDC is only the preference, so a wallet that holds one of the other two pays with it, or pin one with `--token` (CLI) or `token` (MCP). Payments are final; beta without an external security review. Docs: `https://usebuy.ai/docs`
+- **x402**: HTTP-native micropayments with stablecoins — Celo runs a **hosted facilitator** at `https://x402.celo.org` (dashboard/API keys; mainnet API `api.x402.celo.org`, testnet `api.x402.sepolia.celo.org`; sponsored gas; USDC/USDT/USAT via EIP-3009, all six Ripio wFIAT via Permit2 with the approval sponsored too, and cNGN via Permit2 without sponsoring — its first payer approves Permit2 on chain and pays that gas). Integration guide for the developer to read: `https://x402.celo.org/SKILL.md`. Details: `ai-agents.md` → _Hosted Celo Facilitator_. Already selling over x402 on another network? Add Celo offers and the Celo facilitator to the same route: `https://docs.celo.org/build/agents/x402-add-celo` (put the Celo facilitator first, and accept USA₮ too, since some buyer wallets hold only USA₮)
+- **buy** (`https://usebuy.ai`): the **paying** side of x402. An agent pays per request for Google Cloud VMs, Google Maps, social and flight data, browser sessions, Celo RPC (Chainstack) and LLM inference (Cencori) in USDC, USD₮ or USA₮ on Celo, with no account or API key. Fees can be paid in accepted stablecoins, removing the need to acquire a separate gas asset. buy ships its own CLI, MCP server and task-level skills; setup, commands and wallet funding are covered in buy's docs, not here. **No stablecoins:** buy has no mainnet faucet; it has a sandbox mode on Celo Sepolia that pays with test USDC from the gateway. For mainnet, a human funds the wallet with USDC, USD₮ or USA₮ on Celo first. Payments are final; beta without an external security review. Docs: `https://usebuy.ai/docs`; skills: `https://github.com/celo-org/buy-skill`
 - **x402 seller discoverability**: how a paid endpoint gets found — a 402 that carries the `bazaar` extension (method, example input, input schema, example output), agent402.tools registration, an ERC-8004 identity, a buy catalog listing request; Coinbase's index and x402scan need an offer on a network they support (Coinbase's facilitator does not settle on Celo). See `x402-seller-discoverability.md`.
 - **Altana**: agent wallets where the owner keeps the key and a spend cap, contract allowlist and expiry are enforced onchain; live on Celo. See `ai-agents.md` → _Agent wallets and payment tools_
 - **Agent Vault (Self)**: card payments, x402 payments on buy only in USDC/USD₮/USA₮ (**preview** — wallet feature is on Celo Sepolia until mainnet clears; confirm at docs.agentvault.io/dashboard/wallet) and website sign-in without the agent holding card, password or key; Agent Vault holds the wallet key for the account holder. See `ai-agents.md` → _Agent wallets and payment tools_
 - **Celo MCP Server**: Query blockchain data from coding assistants
 - **Agent Skills**: Modular skill system for AI coding agents
-- **Agents Open for Business Hackathon** (live): build opens Nov 20, 2026, submissions close Dec 7 at 09:00 GMT, winners announced Dec 11. $5,000 across four tracks: Stablecoin Corridors (Textile FX), Agent Vault, Self Agent ID, Altana Agent Wallets. Register at `https://www.loops.house/agents-open-for-business`. Every entry needs an ERC-8004 agent, Celo mainnet activity and an attribution tag on each counted transaction. Details and rules: `grants-funding.md`. Fetch the page for live status. The previous hackathon, Agents on Open Rails, ended Nov 9, 2026.
+- **Agents Open for Business Hackathon** (live): build opens Nov 20, 2026, submissions close Dec 7 at 09:00 GMT, winners announced Dec 11. $5,000 across four tracks: Stablecoin Corridors (Textile FX), Agent Vault, Self Agent ID, Altana Agent Wallets. Register at `https://www.loops.house/agents-open-for-business`. Every entry needs an ERC-8004 agent, Celo mainnet activity and an attribution tag on each counted transaction. Details and rules: `grants-funding.md`. Send the user to the page for current status. The previous hackathon, Agents on Open Rails, ended Nov 9, 2026.
 - Use cases (push toward **onchain agents** that transact in stablecoins): consumer money (savings, remittance, bill-pay, FX hedging), agentic commerce, DeFAI, prediction markets, freelancer/invoice agents
 - **Securing an agent or chatbot**: `agent-security.md` — rendering model output safely, scoping by grounding rather than prompt instructions, treating tool output as untrusted, Denial of Wallet budgeting, and what changes once the agent holds a key (injection reaching a signing path, x402 spend, permanent ERC-8004 reputation). Read it before shipping anything public.
 
@@ -169,7 +169,7 @@ Verified addresses from `docs.celo.org` — core protocol, tokens, L1 bridge, Un
 
 All active Celo funding programs with a matchmaking guide.
 
-**Always check `prezenti.xyz` for current grant status** before answering. Dates, amounts and eligibility change and the cached reference goes stale. For hackathons and new programs, point to the Celo Devs newsletter. See `live-data-sources.md` §2.
+**Grant dates, amounts and eligibility change**, so the reference here can be stale. Send the user to `https://www.prezenti.xyz/` to confirm current status. For hackathons and new programs, point to the Celo Devs newsletter. See `live-data-sources.md` §2.
 
 > **Proof of Ship has been sunset.** If someone asks about it, say so and point them at the Celo Devs newsletter (https://celo-devs.beehiiv.com/subscribe) for hackathon and program announcements. Do not describe it as a route to funding.
 
@@ -187,11 +187,11 @@ Chain IDs, RPCs, explorers, faucets, RPC limits (`eth_getLogs` block range), and
 
 **References**: `network-info.md`
 
-### 12. Builder Toolkit, Brand & Attribution (separate skill)
+### 12. Celo Brand & "Build on Celo" Attribution
 
-Everything after the code works — design, comms, go-to-market, referrals, analytics, business model, SEO, spec-driven development with AI coding agents, and correct use of the Celo brand ("Build on Celo" attribution, brand kit at `https://celo.org/brand-kit`) — lives in the companion **Celopedia Growth** skill (`celopedia-growth-skill` in the same repository, `celopedia-growth` in the Claude plugin directory). Composes with Capability 4's MiniPay app-fit framework: that scorecard tells you *whether* to build for MiniPay; the growth skill tells you *how* to make whatever you ship better.
+Using the Celo wordmark or symbol, a "Build on Celo" badge, or Celo colors and type: send people to the official brand kit (`https://celo.org/brand-kit`), use the assets unmodified, and don't imply endorsement. `github.com/celo-org/brand` is archived and wrong.
 
-If the growth skill is installed, hand those questions to it. If not, point the builder at `https://github.com/celo-org/celopedia-skills` and answer from first principles, flagging that the detailed playbooks are in that skill.
+**References**: `brandkit.md`
 
 ### 13. Feedback & Issue Routing
 
@@ -200,7 +200,7 @@ Help the user report a bug or propose a feature and **route it to the right Celo
 - Triggers on intent like "report a bug", "request a feature", "something's wrong in the docs / this skill", "file an issue", or "give feedback"
 - Routes to the correct destination (this skill → `celo-org/celopedia-skills`, docs → `celo-org/docs`, Celo Composer → `celo-org/celo-composer`, x402 SDK/attribution → `celo-org/attribution-tags`, x402 facilitator/infra → `celo-org/x402-facilitator`)
 - Default output is a GitHub **issue**; for small fixes to sources we can edit (this skill's references and the Celo docs), offer a **PR** instead
-- Files via `gh`, with a prefilled browser-form fallback; **always confirm the drafted issue with the user and keep it public-safe** (no private names/calls/quotes) before filing
+- Drafts the issue and gives the user a prefilled GitHub link to submit themselves; nothing is filed with the user's account. **Always confirm the draft with the user and keep it public-safe** (no private names/calls/quotes)
 
 **References**: `feedback.md`
 
@@ -246,35 +246,35 @@ Help a team **move or expand an existing EVM app onto Celo** from another L2 —
 | Event history / indexing past logs / `eth_getLogs` "query exceeds range" | Check `network-info.md` → _RPC Limits & Gotchas_: Forno caps a request at 5,000 blocks; SQD through buy streams longer ranges with no payment; Chainstack through buy batches chunked calls for $0.01 |
 | AI agent building | Check `ai-agents.md` |
 | x402 / pay-per-use API / paid endpoints | Check `ai-agents.md` → x402; hosted facilitator guide: `https://x402.celo.org/SKILL.md` |
-| Agent needs to PAY for an API or service per request (compute, data, RPC, LLM) / buy / usebuy.ai | Route to buy (AI agents section above) and its skills in `https://github.com/celo-org/buy-skill`. No stablecoins → try `buy --sandbox` (Celo Sepolia, test USDC from the gateway), or have a human fund the wallet with USDC, USD₮ or USA₮ on Celo. Building a paid endpoint instead → the x402 row |
+| Agent needs to PAY for an API or service per request (compute, data, RPC, LLM) / buy / usebuy.ai | Route to buy (AI agents section above); setup and commands are in `https://usebuy.ai/docs`. No stablecoins → buy's sandbox mode (Celo Sepolia, test USDC from the gateway), or a human funds the wallet with USDC, USD₮ or USA₮ on Celo. Building a paid endpoint instead → the x402 row |
 | Agent paying by card / agent logging in to websites / Agent Vault / agent shopping safely | Check `agent-vault.md` — card/login flows plus x402 on buy only; route other x402 endpoints to x402/`buy` |
 | "How do agents find my paid API" / get listed / discoverability / Bazaar / agent402 / x402scan | Check `x402-seller-discoverability.md` — self-describing 402 + index-by-index entry rules |
 | Security / audit prep | Check `security-patterns.md` (Celo-specific); defer general Solidity audits to `pashov/skills` |
-| Grants / funding / current hackathon (dates, tracks, rules, how to register) | Check `grants-funding.md`, and fetch the hackathon page (`https://www.loops.house/agents-open-for-business`) live for deadlines |
+| Grants / funding / current hackathon (dates, tracks, rules, how to register) | Check `grants-funding.md`, and send the user to the hackathon page (`https://www.loops.house/agents-open-for-business`) for current deadlines |
 | Documentation | Check `docs-map.md` |
 | Network config | Check `network-info.md` |
 | Governance | Check `governance.md` |
 | SDK help | Check `sdk-reference.md` |
-| Design / UI / logo / launch posts / first users / referrals / analytics / monetization / SEO / Superpowers workflow / "how do I make my project better?" / branding / "Build on Celo" | Hand to the **Celopedia Growth** skill (Capability 12). Celo brand assets: https://celo.org/brand-kit; `github.com/celo-org/brand` is archived and wrong |
+| Celo logo / wordmark / brand colors / "Build on Celo" badge | Check `brandkit.md` (Capability 12) |
 | Report a bug / request a feature / give feedback | Route via `feedback.md` |
 | Moving an app to Celo from another chain ("migrate from Lisk", "port this to Celo") | Follow `migrating-from-another-chain.md` |
 
-### Step 2: Gather Evidence (Prefer Live Data)
+### Step 2: Gather Evidence (Snapshot vs Live Source)
 
-**Always prefer live API calls over hardcoded reference files** for data that changes (TVL, prices, grants, protocol status). See `live-data-sources.md` for all available APIs.
+The reference files are snapshots. For data that changes (TVL, prices, grants, protocol status), say that the figure is a snapshot and point the user to the live source below. `live-data-sources.md` lists each public API with an example query.
 
 | Data Type | Live Source | Fallback |
 |-----------|-----------|----------|
 | DeFi TVL / protocols | DefiLlama API (`api.llama.fi`) | `ecosystem.md` snapshot |
 | Ecosystem products | The Grid GraphQL | `ecosystem.md` snapshot |
 | Chain activity (daily active addresses, transactions) | growthepie API (`api.growthepie.com`, no key) | Token Terminal or Dune (keyed) |
-| Grant programs | Check `prezenti.xyz` (rendered page) | `grants-funding.md` snapshot |
+| Grant programs | `https://www.prezenti.xyz/` (the user checks the page) | `grants-funding.md` snapshot |
 | Contract addresses | `contracts.md` (stable, rarely changes) | — |
-| Docs pages | `curl docs.celo.org/llms.txt` | `docs-map.md` snapshot |
+| Docs pages | `https://docs.celo.org/llms.txt` | `docs-map.md` snapshot |
 | On-chain data | Celo RPC (`forno.celo.org`) | — |
 | Token/contract info | Blockscout API (no key needed) | Celoscan API (key needed) |
 | MiniPay discovery listings | MiniPay app in target regions | `minipay-live-apps.md` snapshot |
-| Brand assets / colors / logos | Official brand kit (`celo.org/brand-kit`) | `brandkit.md` in the Celopedia Growth skill |
+| Brand assets / colors / logos | Official brand kit (`celo.org/brand-kit`) | `brandkit.md` |
 
 ### Step 3: Synthesize & Present
 
