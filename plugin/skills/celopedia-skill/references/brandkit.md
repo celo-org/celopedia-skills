@@ -79,20 +79,6 @@ For the common partner ask ("how do I say I'm built on Celo?"):
 
 ## Colors & typography
 
-Do **not** hardcode these — they live in the kit and can change. Point users to:
-
-- **Color** — via the Overview hub (`https://celo.org/brand-kit`). Exact hex/RGB values
-  and usage rules are on the live Color section.
-- **Typography** — `https://celo.org/brand-kit-typography`. Font families and type rules
-  (with downloadable specimens) are there.
-
-If someone needs the actual values or asset files, send them to the relevant section
-above rather than quoting numbers here.
-
----
-
-## Freshness
-
-Brand assets, colors, fonts, and policy terms are maintained by Celo Core Co. and
-change over time. This file is a pointer and policy summary only — **always defer to the
-live brand kit** at `https://celo.org/brand-kit`.
+Do **not** hardcode hex values or font names; they live in the kit and change. Send
+people to the Color section (via the Overview hub) and
+`https://celo.org/brand-kit-typography`.

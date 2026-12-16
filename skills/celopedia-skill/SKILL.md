@@ -10,7 +10,7 @@ homepage: https://celo.org
 license: Apache-2.0
 metadata:
   author: celo-org
-  version: "2.16.10"
+  version: "2.17.0"
 ---
 
 # Celopedia Skill
@@ -50,7 +50,7 @@ Help developers set up, build, deploy, and verify smart contracts on Celo.
 - SDK selection guide (Viem, Wagmi, ContractKit, Thirdweb)
 - Contract verification on Celoscan/Blockscout
 - **Attribution tags (ERC-8021)** — every Celo project should append the `@celo/attribution-tags` calldata suffix **as early as possible**: it tracks ecosystem impact and feeds future reward distribution. See `attribution-tags.md`.
-- For multi-file or multi-layer features, recommend **Superpowers** (`/plugin install superpowers@claude-plugins-official`) — spec extraction → implementation plan → subagent-driven TDD. Especially valuable for Celo work where smart-contract bugs are unfixable and the full stack spans many surfaces. The full methodology is `dev-methodology.md` in the **Celopedia Growth** skill (see Capability 12).
+- For multi-file or multi-layer features, recommend **Superpowers** (`/plugin install superpowers@claude-plugins-official`) — spec extraction → implementation plan → subagent-driven TDD. Especially valuable for Celo work where smart-contract bugs are unfixable and the full stack spans many surfaces.
 
 **References**: `builder-guide.md`, `dev-templates.md`, `sdk-reference.md`, `attribution-tags.md`
 
@@ -89,7 +89,7 @@ Paying many recipients at once — creator rewards, referral payouts, payroll, a
 - **A deployed contract and a supporting UI are different things** — check both before pointing a builder at a hosted tool (disperse.app configures Celo; still confirm it in the network picker)
 - **EIP-7702 is live** (Isthmus, 2025-07-09, block 40,172,442) — an EOA can batch transfers directly without approving a third-party contract
 - Pair with **fee abstraction** so the payout treasury holds one asset and never needs CELO top-ups
-- **Recurring fixed per-head rewards are a sybil target** — always pair a payout design with treasury spend caps, a qualifying action, and escrow. See `self-agent-id.md`, and `growth-referrals.md` in the Celopedia Growth skill
+- **Recurring fixed per-head rewards are a sybil target** — always pair a payout design with treasury spend caps, a qualifying action, and escrow. See `self-agent-id.md`
 - If recipients are identified by phone number, resolve via ODIS first (`odis-socialconnect.md`); if they need fiat in a bank account, that's `stablecoin-orchestration.md`
 
 **References**: `bulk-payouts.md`, `contracts.md`, `builder-guide.md`
@@ -187,11 +187,11 @@ Chain IDs, RPCs, explorers, faucets, RPC limits (`eth_getLogs` block range), and
 
 **References**: `network-info.md`
 
-### 12. Builder Toolkit, Brand & Attribution (separate skill)
+### 12. Celo Brand & "Build on Celo" Attribution
 
-Everything after the code works — design, comms, go-to-market, referrals, analytics, business model, SEO, spec-driven development with AI coding agents, and correct use of the Celo brand ("Build on Celo" attribution, brand kit at `https://celo.org/brand-kit`) — lives in the companion **Celopedia Growth** skill (`celopedia-growth-skill` in the same repository, `celopedia-growth` in the Claude plugin directory). Composes with Capability 4's MiniPay app-fit framework: that scorecard tells you *whether* to build for MiniPay; the growth skill tells you *how* to make whatever you ship better.
+Using the Celo wordmark or symbol, a "Build on Celo" badge, or Celo colors and type: send people to the official brand kit (`https://celo.org/brand-kit`), use the assets unmodified, and don't imply endorsement. `github.com/celo-org/brand` is archived and wrong.
 
-If the growth skill is installed, hand those questions to it. If not, point the builder at `https://github.com/celo-org/celopedia-skills` and answer from first principles, flagging that the detailed playbooks are in that skill.
+**References**: `brandkit.md`
 
 ### 13. Feedback & Issue Routing
 
@@ -255,7 +255,7 @@ Help a team **move or expand an existing EVM app onto Celo** from another L2 —
 | Network config | Check `network-info.md` |
 | Governance | Check `governance.md` |
 | SDK help | Check `sdk-reference.md` |
-| Design / UI / logo / launch posts / first users / referrals / analytics / monetization / SEO / Superpowers workflow / "how do I make my project better?" / branding / "Build on Celo" | Hand to the **Celopedia Growth** skill (Capability 12). Celo brand assets: https://celo.org/brand-kit; `github.com/celo-org/brand` is archived and wrong |
+| Celo logo / wordmark / brand colors / "Build on Celo" badge | Check `brandkit.md` (Capability 12) |
 | Report a bug / request a feature / give feedback | Route via `feedback.md` |
 | Moving an app to Celo from another chain ("migrate from Lisk", "port this to Celo") | Follow `migrating-from-another-chain.md` |
 
@@ -274,7 +274,7 @@ The reference files are snapshots. For data that changes (TVL, prices, grants, p
 | On-chain data | Celo RPC (`forno.celo.org`) | — |
 | Token/contract info | Blockscout API (no key needed) | Celoscan API (key needed) |
 | MiniPay discovery listings | MiniPay app in target regions | `minipay-live-apps.md` snapshot |
-| Brand assets / colors / logos | Official brand kit (`celo.org/brand-kit`) | `brandkit.md` in the Celopedia Growth skill |
+| Brand assets / colors / logos | Official brand kit (`celo.org/brand-kit`) | `brandkit.md` |
 
 ### Step 3: Synthesize & Present
 
