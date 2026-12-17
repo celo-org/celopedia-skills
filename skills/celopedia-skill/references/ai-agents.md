@@ -583,9 +583,11 @@ Many of these benefit from **Self Agent ID** (one-human-one-spot) to prevent syb
 
 ---
 
-## Agents Open for Business Hackathon (live)
+## Agents Open for Business Hackathon (past)
 
-Nov 20 to Dec 7, 2026 (submissions close 09:00 GMT), winners Dec 11, $5,000 across four tracks. Register at https://www.loops.house/agents-open-for-business. Tracks, prizes, rules, judging and livestream dates are in `grants-funding.md` → _Agents Open for Business_. What matters for agent builders:
+> **Ended Dec 7, 2026.** Kept as a reference for how Celo hackathons are run; for past hackathons see `grants-funding.md` → _Past Programs_.
+
+Nov 20 to Dec 7, 2026 (submissions closed 09:00 GMT), winners announced Dec 11, $5,000 across four tracks. The rules for agent builders:
 
 - **ERC-8004 is required in every track.** Register the agent from the wallet added to the entry, before the deadline. Self Agent ID is recommended, and required in the Self Agent ID track.
 - **Tag every transaction you want counted** with an ERC-8021 attribution tag (https://github.com/celo-org/attribution-tags). Only Celo mainnet counts. The tag cannot be added later.
