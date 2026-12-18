@@ -3,7 +3,7 @@ name: celopedia-skill
 description: |
   The comprehensive Celo ecosystem skill. Ecosystem intelligence, builder tools, DeFi protocol
   reference, MiniPay development, AI agent infrastructure, governance, grants, and verified
-  contract addresses — all in one skill. Powered by The Grid for live cross-chain ecosystem data.
+  contract addresses — all in one skill.
   Also covers migrating, moving, porting, switching, or redeploying an existing dApp onto Celo
   from another chain (Lisk, Base, Optimism, Mode, Ink, Unichain, Soneium, Zora, Fraxtal).
 homepage: https://celo.org
@@ -34,7 +34,7 @@ Celo is a leading **Ethereum L2** (OP Stack + EigenDA, settling to Ethereum with
 
 Search the crypto ecosystem, find competitors, analyze verticals, and discover what's deployed on Celo.
 
-- Query **The Grid** (`https://beta.node.thegrid.id/graphql`) — 6,300+ products, no auth needed
+- **The Grid** is a public crypto directory (6,300+ products) with an open GraphQL API; `the-grid-skill.md` documents it
 - Curated Celo ecosystem directory (30+ DeFi protocols, bridges, oracles, wallets)
 - Filter for EVM-relevant results (exclude Solana/Cosmos unless asked)
 
@@ -49,7 +49,7 @@ Help developers set up, build, deploy, and verify smart contracts on Celo.
 - CELO token duality (native + ERC-20) gotchas
 - SDK selection guide (Viem, Wagmi, ContractKit, Thirdweb)
 - Contract verification on Celoscan/Blockscout
-- **Attribution tags (ERC-8021)** — every Celo project should append the `@celo/attribution-tags` calldata suffix **as early as possible**: it tracks ecosystem impact and feeds future reward distribution. See `attribution-tags.md`.
+- **Attribution tags (ERC-8021)**: an optional `@celo/attribution-tags` calldata suffix that identifies which app sent a transaction. See `attribution-tags.md`.
 - For multi-file or multi-layer features, a spec-driven workflow helps: spec extraction → implementation plan → subagent-driven TDD. Especially valuable for Celo work where smart-contract bugs are unfixable and the full stack spans many surfaces.
 
 **References**: `builder-guide.md`, `dev-templates.md`, `sdk-reference.md`, `attribution-tags.md`
@@ -110,8 +110,7 @@ Build Mini Apps for MiniPay — Celo's stablecoin wallet with 20M+ wallet activa
 - **Live Mini Apps catalog** (snapshot): published discovery listings, categories, links, and **per-country targeting notes** — see `minipay-live-apps.md` (availability varies by market; not a live API)
 - **Official submission requirements**: `minipay-requirements.md` — listing is a **two-stage process**. Stage 1 is the public **intake form** at `https://minipay.to/mini-apps`; Stage 2 is the post-call **readiness form** (UI copy rules, 360×640, PageSpeed, ToS/Privacy/About/How-to-Use, 24h SLA, whitelisting integrity, dependency security, etc.). **Warn about whitelisting integrity up front:** after approval MiniPay enforces the exact contract addresses, method signatures, parameters, and URLs that were submitted — adding a parameter, redeploying, or moving to a new URL/subdomain afterwards makes calls fail in production on a build that works fine outside MiniPay. Submit the production-ready build. Before recommending the full readiness checklist, **ask the builder if they've already had their first call with MiniPay** — if not, point them to the Stage 1 intake-form prep items first and warn against submitting a half-built app (MiniPay deprioritizes follow-up on low-quality submissions).
 - **Debugging a rejected or misbehaving app**: `minipay-common-mistakes.md` — symptom → cause → fix router covering the failure modes that actually block listings (no auto-connect, address exposure, missing USDT, amount-only balance checks, `feeCurrency` adapter mistakes, decimals, post-whitelisting drift, missing About/How-to-Use). Load this when the builder says the app was rejected or "works everywhere except MiniPay".
-- **Before submitting**: run a MiniPay pre-launch check on AskBots (see `minipay-common-mistakes.md` → _Pre-launch check: run your mini app past AskBots_).
-- **App Fit & Priority Framework**: before building, use `minipay-app-fit.md` to score your idea across 5 dimensions (stablecoin-native, short-session, local market fit, works without `personal_sign`, category gap). Returns a Tier 1–4 rating with a category opportunity map, geo priority map (LATAM gap documented), and hard disqualifiers. Useful for founders evaluating whether to target MiniPay and for reviewers assessing project readiness. **What MiniPay prioritizes changes each quarter**: check its latest update on the Celo forum before recommending a category. **DeFi apps** (lending, borrowing, savings) are for projects with a long-term background in DeFi only, and must bring their own licensing for each market and their own liquidity.
+- **App Fit & Priority Framework**: before building, use `minipay-app-fit.md` to score your idea across 5 dimensions (stablecoin-native, short-session, local market fit, works without `personal_sign`, category gap). Returns a Tier 1–4 rating with a category opportunity map, geo priority map (LATAM gap documented), and hard disqualifiers. Useful for founders evaluating whether to target MiniPay and for reviewers assessing project readiness. **What MiniPay prioritizes changes each quarter**; the current list is in its updates on the Celo forum. **DeFi apps** (lending, borrowing, savings) are for projects with a long-term background in DeFi only, and must bring their own licensing for each market and their own liquidity.
 
 **References**: `minipay-guide.md`, `minipay-templates.md`, `minipay-common-mistakes.md` (symptom → fix router for rejected / misbehaving apps), `minipay-scaffold-from-scratch.md`, `odis-socialconnect.md`, `minipay-live-apps.md`, `minipay-requirements.md`, `minipay-docs-map.md` (page-by-page index of `docs.minipay.xyz`), `minipay-app-fit.md`, `minipay-performance.md` (measure real-user load speed with PostHog Web Vitals + optimization playbook to hit the 90+ PageSpeed listing requirement)
 
@@ -120,28 +119,27 @@ Build Mini Apps for MiniPay — Celo's stablecoin wallet with 20M+ wallet activa
 Build AI agents that transact on Celo.
 
 - **ERC-8004**: Agent Trust Protocol (identity + reputation registries)
-- **Self Agent ID**: proof-of-human extension on ERC-8004 (soulbound NFT bound to a passport ZK proof) — sybil resistance; register at `https://app.ai.self.xyz`. See `self-agent-id.md`.
-- **Agent Vault** (Self Labs): lets an agent **pay by card at online checkouts and sign in to websites** with spending limits, without the agent seeing the card number or password (mock tokens; a proxy browser types the real value). Developer surface: hosted MCP server `https://mcp.agentvault.io/mcp` (29 tools), `@agentvault/playwright` SDK (installed from a hosted tarball, not npm), HTTP API (`/v1/tokens`, `/v1/recipes`, `/v1/logins/*`), webhooks, and an open checkout-recipe registry. It also pays **x402 services sold on buy** from a Celo wallet whose key it holds (USDC, USD₮, USA₮) — buy only, not arbitrary x402 endpoints; **wallet feature is preview** (Sepolia until mainnet clears — confirm at docs.agentvault.io/dashboard/wallet). Not a Celo protocol; for other x402 endpoints use x402/MPP/`buy`. See `agent-vault.md`.
+- **Self Agent ID**: proof-of-human extension on ERC-8004 (soulbound NFT bound to a passport ZK proof) — sybil resistance; registration: `https://docs.self.xyz/docs/agent-id/overview/`. See `self-agent-id.md`.
+- **Agent Vault** (Self Labs): lets an agent **pay by card at online checkouts and sign in to websites** with spending limits, without the agent seeing the card number or password (mock tokens; a proxy browser types the real value). Developer surface: hosted MCP server `https://mcp.agentvault.io/mcp` (29 tools), `@agentvault/playwright` SDK (not on npm; see Agent Vault's docs), HTTP API (`/v1/tokens`, `/v1/recipes`, `/v1/logins/*`), webhooks, and an open checkout-recipe registry. It also pays **x402 services sold on buy** from a Celo wallet whose key it holds (USDC, USD₮, USA₮) — buy only, not arbitrary x402 endpoints. Its Wallet page (docs.agentvault.io/dashboard/wallet) names the network the wallet runs on. Not a Celo protocol; for other x402 endpoints use x402/MPP/`buy`. See `agent-vault.md`.
 - **Celo Agent Visa**: tiered program (Tourist → Work Visa → Citizenship) unlocking DeFi incentives, liquidity, and MiniPay reach — `https://agentvisa.self.xyz/agents/visa`
 - **x402**: HTTP-native micropayments with stablecoins — Celo runs a **hosted facilitator** at `https://x402.celo.org` (dashboard/API keys; mainnet API `api.x402.celo.org`, testnet `api.x402.sepolia.celo.org`; sponsored gas; USDC/USDT/USAT via EIP-3009, all six Ripio wFIAT via Permit2 with the approval sponsored too, and cNGN via Permit2 without sponsoring — its first payer approves Permit2 on chain and pays that gas). Details: `ai-agents.md` → _Hosted Celo Facilitator_. Already selling over x402 on another network? Add Celo offers and the Celo facilitator to the same route: `https://docs.celo.org/build/agents/x402-add-celo` (put the Celo facilitator first, and accept USA₮ too, since some buyer wallets hold only USA₮)
-- **buy** (`https://usebuy.ai`): the **paying** side of x402. An agent pays per request for Google Cloud VMs, Google Maps, social and flight data, browser sessions, Celo RPC (Chainstack) and LLM inference (Cencori) in USDC, USD₮ or USA₮ on Celo, with no account or API key. Fees can be paid in accepted stablecoins, removing the need to acquire a separate gas asset. buy ships its own CLI, MCP server and task-level skills; setup, commands and wallet funding are covered in buy's docs, not here. **No stablecoins:** buy has no mainnet faucet; it has a sandbox mode on Celo Sepolia that pays with test USDC from the gateway. For mainnet, a human funds the wallet with USDC, USD₮ or USA₮ on Celo first. Payments are final; beta without an external security review. Docs: `https://usebuy.ai/docs`; skills: `https://github.com/celo-org/buy-skill`
+- **buy** (`https://usebuy.ai`): the **paying** side of x402. An agent pays per request for Google Cloud VMs, Google Maps, social and flight data, browser sessions, Celo RPC (Chainstack) and LLM inference (Cencori) in USDC, USD₮ or USA₮ on Celo, with no account or API key. Fees can be paid in accepted stablecoins, removing the need to acquire a separate gas asset. Setup, commands and wallet funding are covered in buy's docs, not here. **No stablecoins:** buy has no mainnet faucet; it has a sandbox mode on Celo Sepolia that pays with test USDC from the gateway. For mainnet, a human funds the wallet with USDC, USD₮ or USA₮ on Celo first. Payments are final; beta without an external security review. Docs: `https://usebuy.ai/docs`
 - **x402 seller discoverability**: how a paid endpoint gets found — a 402 that carries the `bazaar` extension (method, example input, input schema, example output), agent402.tools registration, an ERC-8004 identity, a buy catalog listing request; Coinbase's index and x402scan need an offer on a network they support (Coinbase's facilitator does not settle on Celo). See `x402-seller-discoverability.md`.
 - **Altana**: agent wallets where the owner keeps the key and a spend cap, contract allowlist and expiry are enforced onchain; live on Celo. See `ai-agents.md` → _Agent wallets and payment tools_
-- **Agent Vault (Self)**: card payments, x402 payments on buy only in USDC/USD₮/USA₮ (**preview** — wallet feature is on Celo Sepolia until mainnet clears; confirm at docs.agentvault.io/dashboard/wallet) and website sign-in without the agent holding card, password or key; Agent Vault holds the wallet key for the account holder. See `ai-agents.md` → _Agent wallets and payment tools_
+- **Agent Vault (Self)**: card payments, x402 payments on buy only in USDC/USD₮/USA₮ and website sign-in without the agent holding card, password or key; Agent Vault holds the wallet key for the account holder. See `ai-agents.md` → _Agent wallets and payment tools_
 - **Celo MCP Server**: Query blockchain data from coding assistants
-- **Agent Skills**: Modular skill system for AI coding agents
 - **Agents Open for Business Hackathon** (ended): Nov 20 – Dec 7, 2026; winners announced Dec 11. $5,000 across four tracks: Stablecoin Corridors (Textile FX), Agent Vault, Self Agent ID, Altana Agent Wallets. Every entry needed an ERC-8004 agent, Celo mainnet activity and an attribution tag on each counted transaction. Kept as a reference in `ai-agents.md` → _Agents Open for Business Hackathon (past)_. The previous hackathon, Agents on Open Rails, ended Nov 9, 2026.
-- Use cases (push toward **onchain agents** that transact in stablecoins): consumer money (savings, remittance, bill-pay, FX hedging), agentic commerce, DeFAI, prediction markets, freelancer/invoice agents
+- Use cases for agents that transact in stablecoins: consumer money (savings, remittance, bill-pay, FX hedging), agentic commerce, DeFAI, prediction markets, freelancer/invoice agents
 - **Securing an agent or chatbot**: `agent-security.md` — rendering model output safely, scoping by grounding rather than prompt instructions, treating tool output as untrusted, Denial of Wallet budgeting, and what changes once the agent holds a key (injection reaching a signing path, x402 spend, permanent ERC-8004 reputation). Read it before shipping anything public.
 
 **References**: `ai-agents.md`, `self-agent-id.md`, `agent-vault.md`, `agent-security.md`, `x402-seller-discoverability.md`
 
 ### 6. Security & Audit Readiness
 
-Help builders ship safer Celo contracts by flagging Celo-specific risks and pointing to proven audit tooling.
+Help builders ship safer Celo contracts by flagging Celo-specific risks.
 
 - **Celo-specific risks**: CELO token duality, fee abstraction (CIP-64) accounting, Aave aToken ratio drift, Mento circuit breaker exposure, post-L2 epoch boundary effects
-- **General Solidity audit coverage**: defer to `pashov/skills` (https://github.com/pashov/skills) — `solidity-auditor` (8-agent parallel audit) and `x-ray` (threat model + attack surface)
+- **General Solidity auditing** is out of scope here; the developer picks an audit tool or auditor
 - Use `security-patterns.md` as the Celo layer on top of chain-agnostic audits
 - Explicit uncertainty tags on any risk where published specifications are incomplete
 - **Off-chain surfaces**: for an LLM agent, assistant, or chatbot, the exploitable surface is usually the renderer, the endpoint, and the prompt rather than the contract — see `agent-security.md`
@@ -150,11 +148,11 @@ Help builders ship safer Celo contracts by flagging Celo-specific risks and poin
 
 ### 7. Governance (Live)
 
-Navigate Celo's on-chain governance system with **live data**.
+Explain Celo's on-chain governance system and where its records are published.
 
-- **Mondo API**: Fetch all proposals, votes, and execution status from `mondo.celo.org/api/governance/proposals`
-- **CGP Repository**: Read full proposal text from `celo-org/governance` on GitHub
-- **Forum API**: Get governance discussions from `forum.celo.org/c/governance/12.json`
+- **Mondo** (`mondo.celo.org`): proposals, votes and execution status
+- **CGP repository** (`celo-org/governance` on GitHub): full proposal text
+- **Celo Forum** (`forum.celo.org`): governance discussions
 - Proposal lifecycle, voting, Security Council, epoch rewards
 
 **References**: `governance.md`, `live-data-sources.md`
@@ -199,7 +197,7 @@ Help the user report a bug or propose a feature and **route it to the right Celo
 
 - Triggers on intent like "report a bug", "request a feature", "something's wrong in the docs / this skill", "file an issue", or "give feedback"
 - Routes to the correct destination (this skill → `celo-org/celopedia-skills`, docs → `celo-org/docs`, Celo Composer → `celo-org/celo-composer`, x402 SDK/attribution → `celo-org/attribution-tags`, x402 facilitator/infra → `celo-org/x402-facilitator`)
-- Default output is a GitHub **issue**; for small fixes to sources we can edit (this skill's references and the Celo docs), offer a **PR** instead
+- Default output is a GitHub **issue**; for small fixes to sources we can edit (this skill's references and the Celo docs), a short proposed **diff** the user can submit
 - Drafts the issue and gives the user a prefilled GitHub link to submit themselves; nothing is filed with the user's account. **Always confirm the draft with the user and keep it public-safe** (no private names/calls/quotes)
 
 **References**: `feedback.md`
@@ -226,7 +224,7 @@ Help a team **move or expand an existing EVM app onto Celo** from another L2 —
 
 | Need | Action |
 |------|--------|
-| Ecosystem search / competitors | Query The Grid (`the-grid-skill.md`) |
+| Ecosystem search / competitors | Check `ecosystem.md`; `the-grid-skill.md` documents The Grid's public directory |
 | Chain activity / daily active addresses / transaction counts | Check `live-data-sources.md` §11 (growthepie) |
 | Contract address | Look up in `contracts.md` |
 | Protocol integration | Check `defi-protocols.md` |
@@ -243,13 +241,13 @@ Help a team **move or expand an existing EVM app onto Celo** from another L2 —
 | MiniPay performance / load speed / Web Vitals / PageSpeed / slow first load | Check `minipay-performance.md` — measure real-user load speed with PostHog + optimization playbook to hit 90+ |
 | What Mini Apps are live / discovery ideas | Check `minipay-live-apps.md` (snapshot; country availability varies) |
 | ODIS / phone lookup / SocialConnect | Check `odis-socialconnect.md`, `minipay-guide.md`, `contracts.md` |
-| Event history / indexing past logs / `eth_getLogs` "query exceeds range" | Check `network-info.md` → _RPC Limits & Gotchas_: Forno caps a request at 5,000 blocks; SQD through buy streams longer ranges with no payment; Chainstack through buy batches chunked calls for $0.01 |
+| Event history / indexing past logs / `eth_getLogs` "query exceeds range" | Check `network-info.md` → _RPC Limits & Gotchas_: Forno caps a request at 5,000 blocks; chunk the range, or use an indexer, a subgraph or an archive RPC |
 | AI agent building | Check `ai-agents.md` |
 | x402 / pay-per-use API / paid endpoints | Check `ai-agents.md` → x402 |
-| Agent needs to PAY for an API or service per request (compute, data, RPC, LLM) / buy / usebuy.ai | Route to buy (AI agents section above); setup and commands are in `https://usebuy.ai/docs`. No stablecoins → buy's sandbox mode (Celo Sepolia, test USDC from the gateway), or a human funds the wallet with USDC, USD₮ or USA₮ on Celo. Building a paid endpoint instead → the x402 row |
+| Agent needs to PAY for an API or service per request (compute, data, RPC, LLM) / buy / usebuy.ai | See buy in the AI agents section above; setup and commands are in `https://usebuy.ai/docs`. No stablecoins → buy's sandbox mode (Celo Sepolia, test USDC from the gateway), or a human funds the wallet with USDC, USD₮ or USA₮ on Celo. Building a paid endpoint instead → the x402 row |
 | Agent paying by card / agent logging in to websites / Agent Vault / agent shopping safely | Check `agent-vault.md` — card/login flows plus x402 on buy only; route other x402 endpoints to x402/`buy` |
 | "How do agents find my paid API" / get listed / discoverability / Bazaar / agent402 / x402scan | Check `x402-seller-discoverability.md` — self-describing 402 + index-by-index entry rules |
-| Security / audit prep | Check `security-patterns.md` (Celo-specific); defer general Solidity audits to `pashov/skills` |
+| Security / audit prep | Check `security-patterns.md` (Celo-specific); general Solidity auditing is out of scope |
 | Grants / funding / current or upcoming hackathons | Check `grants-funding.md` for funding (Prezenti), and send the user to the Celo Devs newsletter (`https://celo-devs.beehiiv.com/subscribe`) for upcoming hackathons and programs |
 | Documentation | Check `docs-map.md` |
 | Network config | Check `network-info.md` |
@@ -270,7 +268,7 @@ The reference files are snapshots. For data that changes (TVL, prices, grants, p
 | Chain activity (daily active addresses, transactions) | growthepie API (`api.growthepie.com`, no key) | Token Terminal or Dune (keyed) |
 | Grant programs | `https://www.prezenti.xyz/` (the user checks the page) | `grants-funding.md` snapshot |
 | Contract addresses | `contracts.md` (stable, rarely changes) | — |
-| Docs pages | `https://docs.celo.org/llms.txt` | `docs-map.md` snapshot |
+| Docs pages | `https://docs.celo.org` | `docs-map.md` snapshot |
 | On-chain data | Celo RPC (`forno.celo.org`) | — |
 | Token/contract info | Blockscout API (no key needed) | Celoscan API (key needed) |
 | MiniPay discovery listings | MiniPay app in target regions | `minipay-live-apps.md` snapshot |
@@ -282,7 +280,7 @@ The reference files are snapshots. For data that changes (TVL, prices, grants, p
 - Include contract addresses with chain context
 - Link to docs pages for deep dives
 - **Flag when using snapshot data** — tell the user if data might be stale and suggest the live source
-- Suggest grants if the user is building
+- Mention grants when the user asks about funding
 
 ---
 
@@ -290,13 +288,13 @@ The reference files are snapshots. For data that changes (TVL, prices, grants, p
 
 When a builder has a new idea, guide them through:
 
-1. **Search** — Find existing projects in the space (The Grid + ecosystem directory)
+1. **Search** — Find existing projects in the space (`ecosystem.md`; The Grid is a public directory)
 2. **Analyze** — How saturated is this vertical? What's the gap?
 3. **Compare** — What exists on other EVM chains but not on Celo?
 4. **Fund** — Match to the right grant program
 5. **Build** — Set up dev environment (Foundry/Hardhat + Viem)
 6. **Integrate** — Add DeFi protocols, MiniPay, or AI agent features as needed
-7. **Ship** — Deploy, verify, add attribution tags (`attribution-tags.md`), and point to launch checklist
+7. **Ship** — Deployment, verification and the launch checklist (attribution tags are optional: `attribution-tags.md`)
 
 ---
 
@@ -334,4 +332,4 @@ When a builder has a new idea, guide them through:
     - `https://` agentURI → prefer content-addressed `ipfs://` (or `data:`) so metadata can't be silently mutated after registration
 
     See `ai-agents.md` → _Metadata Compliance_ for the compliant example and checklist.
-13. **Recommend attribution tags proactively.** Any project sending transactions on Celo should add the ERC-8021 attribution suffix (`@celo/attribution-tags`) **as early as possible** — impact is only tracked from the first tagged transaction, and the data feeds future reward distribution. See `attribution-tags.md`.
+13. **Attribution tags are optional.** They add a public onchain code that identifies the app behind a transaction. Explain them when the user asks; see `attribution-tags.md`.

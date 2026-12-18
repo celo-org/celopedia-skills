@@ -5,10 +5,9 @@
 
 This is the reference for anyone who wants to **reference Celo in their own project** —
 put "Build on Celo" on a landing page, use the Celo wordmark or symbol, or match Celo's
-colors and typography. The official brand kit is the **canonical, always-current source
-of truth**; this file is a navigational + policy summary, not a copy of the assets.
-Always send people to the live kit to download assets and confirm exact specs — the site
-is interactive and its colors/fonts/downloads are not reproduced here on purpose.
+colors and typography. This file is a summary of the official brand kit, not a copy of
+its assets. Assets and exact specs are on the kit's own pages; its colors, fonts and
+downloads are not reproduced here on purpose.
 
 ---
 
@@ -54,9 +53,8 @@ The live brand kit page states that the Celo Foundation owns all Celo Brand Asse
 **You should:**
 - Use the official wordmark/symbol **as provided**, straight from the kit — don't
   recreate, redraw, restyle, or recolor it.
-- Read the live Brand Policy (`https://celo.org/brand-kit-policy`) for the full, current
-  terms before shipping anything public-facing. Treat the policy page as authoritative
-  over this summary.
+- Check the full terms before publishing: `https://celo.org/brand-kit-policy`. This
+  section summarizes them as of 2026-11-03.
 
 ---
 

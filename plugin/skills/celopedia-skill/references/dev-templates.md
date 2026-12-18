@@ -10,7 +10,7 @@ Ready-to-use configuration and code snippets for building on Celo.
 > - `minipay-templates.md` — copy-paste code for 6 common patterns (payments, balances, deeplinks)
 > - `minipay-app-fit.md` — scorecard to check if your idea is a good fit before you start building
 >
-> Or scaffold immediately with Celo Composer's `minipay` template (the create command is in the Celo Composer README)
+> Celo Composer also has a `minipay` template (https://github.com/celo-org/celo-composer)
 
 ---
 
@@ -66,18 +66,13 @@ contract DeployScript is Script {
 script nor the shell history.
 
 ```bash
-# Deploy to Celo Sepolia
+# Deploy to Celo Sepolia (testnet)
 forge script <your deploy script> --rpc-url celo_sepolia --broadcast --account <keystore-name>
-
-# Deploy to Celo Mainnet
-forge script <your deploy script> --rpc-url celo --broadcast --account <keystore-name>
-
-# Verify on Celoscan
-forge verify-contract <ADDRESS> MyContract \
-  --chain-id 42220 \
-  --etherscan-api-key YOUR_CELOSCAN_API_KEY \
-  --verifier-url https://api.celoscan.io/api
 ```
+
+A mainnet deployment spends real CELO and cannot be undone. The developer runs it themselves with
+`--rpc-url celo` once the testnet deployment has been checked. Verification: `builder-guide.md` →
+_Contract Verification_.
 
 ### Fork Testing
 
@@ -188,10 +183,7 @@ const walletClient = createWalletClient({
   transport: custom(window.ethereum),
 });
 
-// Server-side wallet client
-import { privateKeyToAccount } from "viem/accounts";
-
-const account = privateKeyToAccount("0x...");
+// Server-side wallet client. `account` is a viem account from the developer's own key management.
 const serverWalletClient = createWalletClient({
   account,
   chain: celo,
@@ -307,15 +299,14 @@ typo scaffolds the wrong project silently — check what you got before building
 | `farcaster-miniapp` | monorepo (`apps/web` only) | `@farcaster/frame-sdk`, `frame-core`, `miniapp-wagmi-connector`, `quick-auth`, plus a `FARCASTER_SETUP.md` | `none` / `none` |
 | `ai-chat` | **single app at the repo root — not a monorepo** | Vercel AI SDK chat app: `@ai-sdk/{anthropic,google,mistral,openai,perplexity,react}`, artifacts, Drizzle + Postgres, auth, Playwright tests | `none` / `none` |
 
-Run Celo Composer's `create` command (the invocation is in the Celo Composer README) with:
+Celo Composer's `create` command takes one of these templates:
 
 - `-t ai-chat` — agent / chatbot: the AI SDK starter (no contracts, no wallet, needs a Postgres URL)
 - `-t minipay` — MiniPay Mini App: `basic` plus MiniPay detection and auto-connect
 - `-t farcaster-miniapp` — Farcaster Mini App
 - `-t basic` — plain Celo dApp
 
-With Thirdweb instead of Composer: the thirdweb CLI's `create app --evm` command (invocation in the
-thirdweb docs: https://portal.thirdweb.com/cli).
+Thirdweb has its own scaffolder: https://portal.thirdweb.com/cli.
 
 **Compose the pieces independently of the template:**
 
@@ -351,8 +342,8 @@ thirdweb docs: https://portal.thirdweb.com/cli).
 
 ```bash
 # .env
-PRIVATE_KEY=0x...                           # Deployer private key
-CELOSCAN_API_KEY=YOUR_CELOSCAN_API_KEY      # From celoscan.io/myapikey
+# Keep the deployer key in an encrypted keystore (`cast wallet import`), not in this file
+CELOSCAN_API_KEY=YOUR_CELOSCAN_API_KEY      # An Etherscan key; it covers Celoscan
 WALLETCONNECT_PROJECT_ID=...                # From cloud.walletconnect.com
 CELO_RPC_URL=https://forno.celo.org         # Or your Alchemy/QuickNode URL
 ```

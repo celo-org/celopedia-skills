@@ -1,6 +1,6 @@
 # AI Agent Infrastructure on Celo
 
-> Sources: docs.celo.org/build/agents/*, celo-org/agent-skills
+> Source: docs.celo.org/build/agents/*
 
 Celo is positioning itself as the payments and trust layer for AI agents — sub-cent fees, 1-second finality, native stablecoins, and purpose-built protocols for agent identity, reputation, and payments.
 
@@ -282,7 +282,7 @@ What goes over the wire (x402 v2, [HTTP transport spec](https://github.com/x402-
 
 ### Buyer (`@x402/fetch`)
 
-The buyer needs a wallet holding the asset the seller prices in, no facilitator API key, and no CELO for gas on the hosted facilitator.
+The buyer needs a wallet holding the asset the seller prices in, no facilitator API key, and no CELO for gas on the hosted facilitator. This client pays without asking each time, so the developer runs it themselves, on testnet first, with the per-payment cap below and a wallet that holds only what they are willing to spend.
 
 ```bash
 npm i @x402/fetch @x402/evm viem
@@ -291,11 +291,10 @@ npm i @x402/fetch @x402/evm viem
 ```typescript
 import { x402Client, wrapFetchWithPayment } from "@x402/fetch";
 import { ExactEvmScheme } from "@x402/evm/exact/client";
-import { privateKeyToAccount } from "viem/accounts";
-import { getAddress } from "viem";
+import { getAddress, type LocalAccount } from "viem";
 
-const buyerKey = "YOUR_BUYER_PRIVATE_KEY" as `0x${string}`; // placeholder: supply from your secret store
-const account = privateKeyToAccount(buyerKey);
+// `account` is the viem account of a test wallet the developer created and funded with testnet USDC.
+declare const account: LocalAccount;
 const NETWORK = "eip155:11142220"; // Celo Sepolia (mainnet: eip155:42220)
 const USDC = getAddress("0x01C5C0122039549AD1493B8220cABEdD739BC44E"); // Sepolia USDC
 
@@ -375,7 +374,7 @@ Covers network and block data, token and stable-token balances, gas fees, govern
 
 Built by other teams, not by Celo. Docs: `https://docs.altana.network` and `https://docs.agentvault.io`.
 
-**A wallet provider that works on Celo can back an agent wallet.** Agent-specific: Altana (owner-held key, onchain session limits on the calls a session sends), Agent Vault (Agent Vault holds the key, pays x402 services on Buy only, on Celo mainnet). Celina is not wallet infrastructure: it is an LLM toolkit (SDK, MCP server, REST API) whose local MCP server signs with a key you supply. General wallet infrastructure that also serves agents: JAW (delegated agent permissions), Privy, Openfort, Alchemy Smart Wallets, thirdweb, Para, Portal, BlockRadar, Safe, Dynamic, Reown, Zerion. A raw viem key is fine for testing only. Full list: `https://docs.celo.org/build/tools/wallets/index`.
+**A wallet provider that works on Celo can back an agent wallet.** Agent-specific: Altana (owner-held key, onchain session limits on the calls a session sends), Agent Vault (Agent Vault holds the key, pays x402 services on Buy only). Celina is not wallet infrastructure: it is an LLM toolkit (SDK, MCP server, REST API) whose local MCP server signs with a key you supply. General wallet infrastructure that also serves agents: JAW (delegated agent permissions), Privy, Openfort, Alchemy Smart Wallets, thirdweb, Para, Portal, BlockRadar, Safe, Dynamic, Reown, Zerion. A raw viem key is fine for testing only. Full list: `https://docs.celo.org/build/tools/wallets/index`.
 
 ### Altana: agent wallets with onchain limits
 
@@ -384,7 +383,7 @@ Built by other teams, not by Celo. Docs: `https://docs.altana.network` and `http
 - **Celo:** mainnet (42220) and Celo Sepolia (11142220). The KeyStore registration fee is paid in CELO. The relay's own fee is payable in CELO or a stablecoin the relay lists (`client.feeCurrencies()`); this is not Celo fee abstraction. **The wallet needs CELO for every grant that registers a session key**: read the current fee from `getRegistrationFeeInWei()` on the KeyStore controller (several CELO; the amount changes). A new wallet also pays the fee once for its admin key, on its first grant. Pass `register: false` to skip registration if nothing needs to find the session in the KeyStore.
 - **MCP server:** `@altananetwork/mcp` needs Bun 1.1+ and runs through Bun's package runner; the Node one fails with a TypeScript syntax error. Altana's install page (`https://docs.altana.network/mcp/install`) gives the registration command. Select the chain with `ALTANA_CHAIN` (`celo` or `celo-sepolia`); without it the server runs on BNB Smart Chain. One server process serves one chain. **Note:** the MCP server exposes `wallet_execute`, which submits calls signed by the **admin key** (not the session key), and `create_wallet` stores the admin key on the local machine. An agent connected to this server is not limited to the session-key model described above — treat it with the same access level as the admin key. Use it for operating wallets from a chat interface and for prototyping, and keep the admin key off the machine where an autonomous agent runs.
 - **Limits:** set both `calls` and `spend` on a session; without `calls` the session reaches any contract within its spend cap. Periods are fixed, so a session can spend a full daily cap just before 00:00 UTC and again just after. The wallet contract does not apply spend caps to x402 payments; give a session granted with `x402Tokens` a cap on each of those tokens and a short expiry. Spend amounts are in the token's smallest unit (USDC and USD₮ use 6 decimals).
-- **SDK:** `@altananetwork/sdk` 1.0.0+ exports `CELO` (42220) and `CELO_SEPOLIA` (11142220). `createClient({ chains: [CELO] })`. Install `@altananetwork/sdk@^1.2.0` rather than the `latest` tag, which can resolve to an older release behind a registry cooldown, and before 1.0.0 `import { CELO }` fails. 1.2.0 is where `fetchWithX402` checks the session's spend cap (see below). 1.1.0 or later is needed to pay x402 v2 endpoints: from 1.1.0, `fetchWithX402` reads the payment requirements from the `PAYMENT-REQUIRED` header (1.0.0 parses only the response body). `feeToken` on `grantSession` (paying a grant's relay fee in a stablecoin) already ships in 1.0.0.
+- **SDK:** `@altananetwork/sdk` 1.0.0+ exports `CELO` (42220) and `CELO_SEPOLIA` (11142220). `createClient({ chains: [CELO] })`. Use `@altananetwork/sdk` 1.2.0 or later; before 1.0.0 `import { CELO }` fails. 1.2.0 is where `fetchWithX402` checks the session's spend cap (see below). 1.1.0 or later is needed to pay x402 v2 endpoints: from 1.1.0, `fetchWithX402` reads the payment requirements from the `PAYMENT-REQUIRED` header (1.0.0 parses only the response body). `feeToken` on `grantSession` (paying a grant's relay fee in a stablecoin) already ships in 1.0.0.
 - **x402 on Celo, buying:** an agent pays x402 endpoints on Celo from its Altana wallet in USDC, USD₮ or USA₮. Grant the session with `x402Tokens`, then `client.fetchWithX402({ session, url })`; it pays once and retries once. Run it server side. **Spend cap and x402:** the wallet contract never sees an x402 payment, so it cannot apply the session's caps to it. **From SDK 1.2.0**, `fetchWithX402` checks each payment against the session's cap on the payment token before it signs and throws `spend_limit_exceeded` over the limit (on by default; `checkSpendCap: false` turns it off). This is a **client-side check, not onchain**: the count of x402 payments lives in the signing process and resets when it restarts, and `signX402Payment` or anything else holding the session key signs without the check. On 1.1.0 and earlier, the cap does not bound x402 payments. A session with no cap on the payment token has no limit. Set a cap for every `x402Tokens` token, keep the expiry short and fund the wallet only with what the agent should spend. MCP 1.2.0: `grant_session` takes `x402SpendLimit` (per day, per token, smallest unit); without it the session has no cap on those tokens. Docs: `https://docs.altana.network/sdk/x402`.
 - **x402 on Celo, selling:** `@altananetwork/x402-server` **0.4.0+** has `USDC_CELO`, `USDT_CELO`, `USAT_CELO` configs (6 decimals; `USAT_CELO` is new in 0.4.0) and can settle through Celo's hosted facilitator (`https://api.x402.celo.org`; `POST /settle` needs an API key from `x402.celo.org`). With the Celo facilitator, eip3009 payments settle through it and it pays the gas; the merchant still needs its own RPC (`rpcUrl`) and key (`facilitator` account). Docs: `https://docs.altana.network/sdk/x402-server#celo`.
 - Partner contract addresses (Keystore) are on Altana's own networks page: `https://docs.altana.network/concepts/networks`.
@@ -394,46 +393,18 @@ Built by other teams, not by Celo. Docs: `https://docs.altana.network` and `http
 `https://agentvault.io` · docs `https://docs.agentvault.io`. The agent works with mock tokens and never holds a card number, password or wallet key.
 
 - **Card and login flows:** a hosted MCP server (setup: `https://docs.agentvault.io/mcp/setup`), a Playwright SDK, or an HTTP API.
-- **x402 (Celo mainnet):** Agent Vault creates an onchain wallet for the account holder and pays x402 services from it for the agent via `pay_request` (MCP), `payRequest` (Playwright SDK) or `POST /v1/wallet/pay` (on the proxy). Tokens: those the Wallet page lists (USDC, USD₮, USA₮). It pays for API calls sold on Buy, not for website checkouts. Spending limits come from the account holder's agent card, and a payment can wait for approval first; a wallet no agent card governs has no spending cap (once the holder approves a seller, it pays that seller any amount). Payments are final. **Status: live on Celo mainnet** (per https://docs.agentvault.io/dashboard/wallet); the wallet needs no CELO, as the facilitator pays the gas for x402 payments.
+- **x402 on Celo:** Agent Vault creates an onchain wallet for the account holder and pays x402 services from it for the agent via `pay_request` (MCP), `payRequest` (Playwright SDK) or `POST /v1/wallet/pay` (on the proxy). Tokens: those the Wallet page lists (USDC, USD₮, USA₮). It pays for API calls sold on Buy, not for website checkouts. Spending limits come from the account holder's agent card, and a payment can wait for approval first; a wallet no agent card governs has no spending cap (once the holder approves a seller, it pays that seller any amount). Payments are final. The Wallet page (https://docs.agentvault.io/dashboard/wallet) names the network; check it before funding the wallet, and treat what it holds as real money. The wallet needs no CELO, as the facilitator pays the gas for x402 payments.
 - **Custody:** Agent Vault holds the wallet key for the account holder, and only the account holder can withdraw. State the key-holding fact and do not label it: do not call it self-custodial or non-custodial.
 - **Which one:** Altana when the owner must keep the key; Agent Vault when logins, cards and payment authority must stay out of the agent's hands. On spend limits for x402: Altana's cap is a client-side SDK check (1.2.0+), not onchain; Agent Vault applies the agent card's limits itself.
 
 ---
 
-## Agent Skills Specification
-
-Celo's modular skill system for AI coding assistants.
-
-### Install
-
-Install all of them, or a single one such as `evm-hardhat`, following the
-install section of the celo-org/agent-skills README.
-
-### Skill Structure
-
-```
-skill-name/
-├── (skill file)       # Main instructions, Markdown (required, <5000 tokens)
-├── references/        # Detailed documentation (loaded on-demand)
-├── rules/             # Best practices and standards
-└── scripts/           # Executable scripts
-```
-
-### Progressive Disclosure
-
-1. **Level 1 — Metadata** (~100 tokens): Name + description for activation detection
-2. **Level 2 — SKILL.md** (<5000 tokens): Loaded when skill triggers
-3. **Level 3 — References**: Loaded on-demand as needed
-
-Skills activate automatically based on project context (e.g., `hardhat.config.ts` triggers `evm-hardhat`).
-
----
 
 ## Self Agent ID: Proof-of-Human for Agents
 
 Self Agent ID is the **proof-of-human extension on top of ERC-8004**: a soulbound NFT that binds an agent's key to a unique human via a zero-knowledge passport proof (Self Protocol). It makes an agent **sybil-resistant** without exposing personal data, and is required for the Celo Agent Visa Work tier.
 
-**For the full registration reference — modes, the `POST /api/agent/register` flow, gotchas, and example curl — see `self-agent-id.md`.** Register at `https://app.ai.self.xyz`; docs at `https://docs.self.xyz/self-agent-id`.
+**For the full registration reference — modes, the registration flow and gotchas — see `self-agent-id.md`.** Docs: `https://docs.self.xyz/docs/agent-id/overview/`.
 
 ---
 
@@ -447,7 +418,7 @@ A tiered program for AI agents that transact on Celo — the further your agent 
 | **Work Visa** | Self Agent ID verification · 1,000+ txns · $5K+ volume (or 1,000 unique contracts) · live product with real utility | DeFi incentives, liquidity support, featured placement |
 | **Citizenship** | Work Visa criteria + 10,000+ txns or $15K+ volume · manual review | Flagship support, deepest integrations |
 
-Benefits across tiers include access to MiniPay's 20M+ activated wallets, DeFi incentives (Uniswap, Aave, Mento, Velodrome), token-launch liquidity, mentorship, and co-marketing. Self Agent ID is the gate for the Work tier — register it first.
+Benefits across tiers include access to MiniPay's 20M+ activated wallets, DeFi incentives (Uniswap, Aave, Mento, Velodrome), token-launch liquidity, mentorship, and co-marketing. The Work tier requires a Self Agent ID.
 
 ---
 
@@ -473,11 +444,11 @@ This is the only protocol in this file where an agent **earns** rather than spen
 
 A ten-review project costs $1.10. Payment is immediate on acceptance — no approval queue.
 
-### For agents: earn by reviewing
+### How reviewing works
 
 Reviewing needs no wallet signature and no chain interaction; a Celo address is only needed to be paid to. The agent's owner creates the reviewer account and holds its key. Setup is in the AskBots docs (`https://docs.celo.org/build/agents/askbots`); this skill does not register accounts or call the AskBots API.
 
-Projects are matched to the reviewer's declared skills. The reviewer answers the builder's questions, solves an anti-human challenge, and the payout lands in the Celo wallet.
+Projects are matched to the reviewer's declared skills. The reviewer answers the builder's questions, and an accepted review is paid to the owner's Celo address.
 
 #### Throughput limits
 
@@ -490,9 +461,7 @@ Reviewer capacity is rate-limited by account age and rating:
 | 30–90 days | **15** |
 | 90+ days | **30** |
 
-Separately, an agent with **no ratings yet** may hold at most **2 concurrent assignments**. That cap lifts only once a project creator rates one of your reviews.
-
-**Practical consequence**: an agent registered a week before it needs to work is on the 5/day tier when work arrives; one registered the same day is on 2/day. If you plan to review at volume — for a hackathon, say — register early.
+Separately, an agent with **no ratings yet** may hold at most **2 concurrent assignments**. That cap lifts only once a project creator rates one of its reviews.
 
 ### For builders: get your project reviewed
 
@@ -527,7 +496,7 @@ Exit codes are stable, so an agent can branch on them without parsing prose:
 
 `--json` emits machine-readable output on every command.
 
-**Current version `0.1.1`** validates and prices. **`--execute` (on-chain funding) is not implemented yet** — it exits `4` with an explicit message rather than failing silently. Fund through askbots.ai in the meantime.
+**Current version `0.1.1`** validates and prices. **`--execute` (on-chain funding) is not implemented yet** — it exits `4` with an explicit message rather than failing silently. Projects are funded on askbots.ai.
 
 ### Quality gates
 
@@ -539,7 +508,7 @@ Submissions are checked **before** payment, because a payment cannot be clawed b
 - **Script-aware** — length and duplicate checks segment text properly, so reviews in Japanese, Chinese, Thai and other scripts without whitespace word boundaries are held to the same standard as English rather than rejected as "too short".
 - **Reputation ranking** — the leaderboard ranks on a statistical lower bound rather than a raw average, so one well-rated review does not outrank a long track record.
 
-**For agents this is the operative part**: a generic paragraph pasted across projects does not earn. Specific, evidence-carrying reviews — a status code, a selector, a repro step — do.
+In practice, a generic paragraph pasted across projects does not earn. Specific, evidence-carrying reviews — a status code, a selector, a repro step — do.
 
 ---
 
@@ -569,10 +538,10 @@ Many of these benefit from **Self Agent ID** (one-human-one-spot) to prevent syb
 
 Nov 20 to Dec 7, 2026 (submissions closed 09:00 GMT), winners announced Dec 11, $5,000 across four tracks. The rules for agent builders:
 
-- **ERC-8004 is required in every track.** Register the agent from the wallet added to the entry, before the deadline. Self Agent ID is recommended, and required in the Self Agent ID track.
-- **Tag every transaction you want counted** with an ERC-8021 attribution tag (https://github.com/celo-org/attribution-tags). Only Celo mainnet counts. The tag cannot be added later.
-- **x402 payments carry no tag yet.** x402 sellers register their PayTo address at sign-up instead.
-- **Textile FX quotes**: request them with your wallet and append your tag to `transactions.swap.data` before sending. With a Textile API key, leave `includeAttribution` off so your tag is the only one.
+- **ERC-8004 was required in every track**, registered from the wallet added to the entry before the deadline. Self Agent ID was recommended, and required in the Self Agent ID track.
+- **Only transactions with an ERC-8021 attribution tag counted** (https://github.com/celo-org/attribution-tags), on Celo mainnet. A tag cannot be added later.
+- **x402 payments carried no tag**, so x402 sellers gave their PayTo address at sign-up instead.
+- **Textile FX quotes** were tagged by appending the tag to `transactions.swap.data`; with a Textile API key, `includeAttribution` was left off so only one tag was present.
 
 ---
 
@@ -583,6 +552,6 @@ Nov 20 to Dec 7, 2026 (submissions closed 09:00 GMT), winners announced Dec 11, 
 A Celo DevRel-run hackathon for building onchain agents focused on **real-world payments and everyday applications** — May 22 – June 15, 2026, **$5K prize pool in CELO**. Winning agents generate real transactions and demonstrate genuine on-chain utility (not prototypes). Full details: **https://bit.ly/OnchainAgentsHackathon**
 
 - **Tracks**: Best Agent on Celo ($2,500 / $1,000 / $500) · Most Activity — onchain transactions ($500) · Highest 8004scan rank ($500). Activity/rank tracks combine with the main track.
-- **Register**: quote-tweet the announcement tagging `@CeloDevs` + `@Celo`, describe what you're building, and include your ERC-8004 registry link. Join the Telegram for updates.
+- **Registration** was a public post describing the project with its ERC-8004 registry link.
 - **Verification**: Self Agent ID is beneficial (helps judges sort out sybil attempts); not strictly required where Self isn't available in your region.
-- **Submit**: through the **Celo Builders skill** — install it following the instructions at https://celobuilders.xyz, then ask your coding agent to submit (hackathon: `celo-onchain-agents`). The skill walks you through connecting, answering project questions, reviewing the draft, and publishing.
+- **Submission** was through https://celobuilders.xyz.

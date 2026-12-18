@@ -66,36 +66,14 @@ Bridge deposit address can result in permanent loss.
 
 ### Minimal end-to-end flow (USD → USDT on Celo)
 
-```bash
-# 1. Onboard a customer with a KYC link
-curl -X POST https://api.bridge.xyz/v0/kyc_links \
-  -H "Api-Key: YOUR_BRIDGE_API_KEY" \
-  -H "Idempotency-Key: $(uuidgen)" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "full_name": "Ada Lovelace",
-    "email": "ada@example.com",
-    "type": "individual"
-  }'
+1. The developer's backend creates a hosted KYC link for the customer, and the customer completes it with Bridge.
+2. The backend creates a USD virtual account for that customer with Celo USDT as the destination (payment rail
+   `celo`, currency `usdt`, plus the customer's Celo address).
+3. The customer gets the deposit instructions. When they wire USD in, Bridge converts it and sends USDT to the
+   Celo address.
 
-# 2. Create a USD virtual account for that customer, destination = Celo USDT
-curl -X POST https://api.bridge.xyz/v0/customers/<customer_id>/virtual_accounts \
-  -H "Api-Key: YOUR_BRIDGE_API_KEY" \
-  -H "Idempotency-Key: $(uuidgen)" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "source": { "currency": "usd" },
-    "destination": {
-      "payment_rail": "celo",
-      "currency": "usdt",
-      "address": "0xYourCeloAddress"
-    },
-    "developer_fee_percent": "1.0"
-  }'
-
-# 3. Share the source_deposit_instructions with the user
-# When they wire USD in, Bridge converts and sends USDT to the Celo address
-```
+This handles customers' personal data and money, so it runs in the developer's own backend with their Bridge
+account. Request formats: https://apidocs.bridge.xyz.
 
 For the inverse direction (USDT on Celo → fiat), use the Transfers endpoint with an external
 account as the destination.
@@ -105,29 +83,21 @@ account as the destination.
 * You need to issue fiat bank accounts to users in multiple countries
 * You need to send fiat payouts at scale (payroll, supplier payments, creator payouts, remittances)
 * You need to ship a card product backed by stablecoins
-* You want to remain unregulated as a money transmitter
 
 ### When it isn't
 
 * You only need a one-time consumer on-ramp — use a widget like Banxa, Transak, or MoonPay.
   Current provider lists: <https://docs.celo.org/learn/ramps> and
-  <https://celo.org/ecosystem?category=Ramps> (coverage is per-country and changes often —
-  always check live rather than relying on a cached list)
+  <https://celo.org/ecosystem?category=Ramps> (coverage is per-country and changes often)
 * You're moving funds between users entirely on-chain — use the Celo SDKs directly
 * You're paying many recipients who already hold wallets — batch on-chain instead; see
   `bulk-payouts.md` (1,000 stablecoin payouts cost roughly $1.10 in network fees)
 * You serve only EEA consumers and need USDT specifically — Bridge can't serve that route
 
-### Useful Bridge endpoints
+### What the API covers
 
-| Endpoint | Purpose |
-| --- | --- |
-| `POST /v0/kyc_links` | Onboard a customer with hosted KYC |
-| `POST /v0/customers/<id>/virtual_accounts` | Issue a fiat deposit account |
-| `POST /v0/customers/<id>/external_accounts` | Register a payout bank account |
-| `POST /v0/transfers` | Move money fiat ↔ stablecoin or stablecoin ↔ stablecoin |
-| `POST /v0/customers/<id>/liquidation_addresses` | Auto-forward incoming crypto to a destination |
-| `POST /v0/customers/<id>/wallets` | Create a Bridge-custodied wallet |
+Hosted KYC links, fiat deposit accounts, payout bank accounts, transfers between fiat and stablecoins,
+addresses that forward incoming crypto, and Bridge-custodied wallets.
 
 ### Authentication & sandbox
 

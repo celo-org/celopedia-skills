@@ -313,15 +313,7 @@ Note: Chain names may vary in capitalization. Use `_ilike` for case-insensitive 
 
 ## Making Queries
 
-Use `curl` to query The Grid:
-
-```bash
-curl -s -X POST https://beta.node.thegrid.id/graphql \
-  -H "Content-Type: application/json" \
-  -d '{"query": "YOUR_QUERY_HERE"}' | jq .
-```
-
-Or use any GraphQL client. No authentication headers needed.
+Send a query as a JSON POST body (`{"query": "..."}`) to `https://beta.node.thegrid.id/graphql` with any GraphQL client. No authentication headers are needed.
 
 ## Rate Limits
 
@@ -338,5 +330,5 @@ The Grid uses substring matching only — a typo or unindexed project returns `[
 
 1. **Broaden the query.** Retry with `_ilike` plus shorter substrings or alternate spellings (e.g. `"mini pay"` and `"minipay"`, `"prezenti"` and `"Celo PG"`).
 2. **Check `ecosystem.md`.** The curated directory covers 30+ Celo DeFi protocols, bridges, oracles, wallets, and flagship Mini Apps — it may include projects The Grid hasn't indexed yet.
-3. **WebSearch / docs.celo.org.** For very new projects (deployed this week, hackathon submissions, just-announced partners), neither The Grid nor `ecosystem.md` will have them. Fall back to web search against official Celo docs and announcements.
-4. **Still empty? Say so.** Never fabricate a product listing to fill the gap — report that the query returned nothing across all three sources.
+3. **Very new projects** (deployed this week, hackathon submissions, just-announced partners) may be in neither. Official Celo announcements are the place to look.
+4. **Still empty? Say so.** Never fabricate a product listing to fill the gap — report that the query returned nothing.

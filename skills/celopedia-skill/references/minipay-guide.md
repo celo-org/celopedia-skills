@@ -1,6 +1,6 @@
 # MiniPay Development Guide
 
-> **Single source of truth:** https://docs.minipay.xyz/ — all implementation details in this file are derived from and cross-checked against the official MiniPay developer docs.
+> Source: https://docs.minipay.xyz/ — all implementation details in this file are derived from and cross-checked against the official MiniPay developer docs.
 > - docs.celo.org mirror: https://docs.celo.org/build/mini-apps/overview*
 >
 > For the full page-by-page index of `docs.minipay.xyz`, see `minipay-docs-map.md`.
@@ -9,7 +9,7 @@ MiniPay is a non-custodial stablecoin wallet integrated into Opera Mini and avai
 
 > Stats sourced from the official MiniPay Q3 2026 report: https://forum.celo.org/t/minipay-update-q3-2026/13926
 
-> Wallet counts are updated by the MiniPay team via the MiniPay site and Celo blog. If a precise current number is needed, prefer fetching from those sources over the number above.
+> These figures are from that report and will have changed since.
 
 - Android: https://play.google.com/store/apps/details?id=com.opera.minipay
 - iOS: https://apps.apple.com/de/app/minipay-easy-global-wallet/id6504087257
@@ -24,18 +24,17 @@ To see **what is already shipping** in MiniPay (categories, publishers, deep lin
 
 ### Scaffold a Mini App
 
-```bash
-# Scaffold with Celo Composer's minipay template; the create command is in the Celo Composer README
-```
+Celo Composer has a `minipay` template: https://github.com/celo-org/celo-composer.
 
-> **Prefer a raw Next.js setup without Composer?** See `minipay-scaffold-from-scratch.md` for a minimal `create-next-app` + viem + ngrok path — useful for integrating MiniPay into an existing Next.js project or skipping Composer's monorepo/Hardhat scaffolding.
+
+> **Prefer a raw Next.js setup without Composer?** See `minipay-scaffold-from-scratch.md` for a minimal `create-next-app` + viem path — useful for integrating MiniPay into an existing Next.js project or skipping Composer's monorepo/Hardhat scaffolding.
 
 ### Requirements
 
 - TypeScript v5+
 - Viem v2+
 - Physical Android or iOS device (emulators do NOT work)
-- ngrok for local testing
+- An HTTPS URL for testing: a preview deployment, or the developer's own tunnel such as ngrok
 
 ### Install Dependencies
 
@@ -305,52 +304,9 @@ function messageFor(err: unknown): string {
 
 Resolve **E.164** numbers (e.g. `+14155552671`) to wallet addresses using **ODIS (PnP)** + **FederatedAttestations**. MiniPay mappings are attested under issuer **`0x7888612486844Bb9BE598668081c59A9f7367FBc`** (pass this as a **trusted issuer**, not as the ODIS quota account).
 
-- **Quota**: Mainnet PnP queries need **non-zero `remainingQuota`**. A **USDm/cUSD balance alone is not enough** — you usually must **`payInCUSD`** on **OdisPayments** after **`increaseAllowance`** on the stable token. See **`odis-socialconnect.md`** for the full quota flow and contract addresses (`contracts.md`).
+A lookup reveals whether a phone number is linked to a wallet, so only look up numbers whose owner has agreed to it, and do not store the results without need. Queries use a paid ODIS quota held by the developer's own account.
 
-**Pattern** (ContractKit + `@celo/identity`; typical for **backend** signers — use **DEK / wallet signing** appropriately in Mini Apps):
-
-```typescript
-import { newKit } from "@celo/contractkit";
-import { OdisUtils } from "@celo/identity";
-import type { AuthSigner } from "@celo/identity/lib/odis/query";
-
-const MINIPAY_ISSUER = "0x7888612486844Bb9BE598668081c59A9f7367FBc";
-
-const kit = newKit("https://forno.celo.org");
-kit.addAccount(walletPrivateKey); // 0x-prefixed hex
-const locals = kit.connection.getLocalAccounts();
-kit.defaultAccount = locals[0];
-const quotaAccount = locals[0];
-
-const serviceContext = OdisUtils.Query.getServiceContext(
-  OdisUtils.Query.OdisContextName.MAINNET,
-  OdisUtils.Query.OdisAPI.PNP,
-);
-
-const authSigner: AuthSigner = {
-  authenticationMethod: OdisUtils.Query.AuthenticationMethod.WALLET_KEY,
-  contractKit: kit,
-};
-
-const { obfuscatedIdentifier } =
-  await OdisUtils.Identifier.getObfuscatedIdentifier(
-    phoneE164,
-    OdisUtils.Identifier.IdentifierPrefix.PHONE_NUMBER,
-    quotaAccount,
-    authSigner,
-    serviceContext,
-  );
-
-const federated = await kit.contracts.getFederatedAttestations();
-const { accounts } = await federated.lookupAttestations(obfuscatedIdentifier, [
-  MINIPAY_ISSUER,
-]);
-// accounts[0] is the resolved address when an attestation exists
-```
-
-**Install**: `npm install @celo/contractkit @celo/identity`
-
-See **`references/odis-socialconnect.md`** for troubleshooting, **DEK (`ENCRYPTION_KEY`)** auth, viem alternatives, and doc links.
+The quota rules, the code pattern and troubleshooting are in **`odis-socialconnect.md`**; addresses are in `contracts.md`.
 
 ### UI rule: never expose wallet addresses
 
@@ -551,7 +507,7 @@ Host: `link.minipay.xyz`. Full table with all current deeplinks is in `minipay-d
 | MiniApps tab | `https://link.minipay.xyz/discover` | Jump to the discovery tab |
 | Transaction receipt | `https://link.minipay.xyz/receipt?tx=xxx[&celebrate]` | Show a receipt screen for a tx hash |
 
-> **Canonical list:** https://docs.minipay.xyz/technical-references/deeplinks.html — fetch before shipping; MiniPay publishes new deeplinks periodically.
+> Source: https://docs.minipay.xyz/technical-references/deeplinks.html. MiniPay adds deeplinks from time to time.
 >
 > **UI copy:** label this action **Deposit** in buttons/messages — not "Add Cash", "Onramp", or "Buy". See `minipay-requirements.md` §3.
 >
@@ -636,15 +592,7 @@ clear can find it again.
 
 ## Testing with ngrok
 
-MiniPay cannot access localhost. Use ngrok to expose your dev server:
-
-```bash
-# Start your dev server
-npm run dev  # e.g., port 3000
-
-# In another terminal
-ngrok http 3000
-```
+MiniPay cannot access localhost; it needs an HTTPS URL. A preview deployment works, and so does a tunnel such as ngrok that the developer starts. A tunnel makes the dev server reachable by anyone with the URL, so stop it after testing.
 
 ### Configure dev server for ngrok
 
@@ -664,7 +612,7 @@ export default defineConfig({
 1. Open MiniPay on your device
 2. Go to Settings > About > tap Version 7+ times to enable Developer Settings
 3. Enable Developer Mode + Use Testnet
-4. Enter your ngrok HTTPS URL in "Load Test Page"
+4. Enter your HTTPS test URL in "Load Test Page"
 
 ### Remote Debugging
 

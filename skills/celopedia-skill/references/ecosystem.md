@@ -32,10 +32,8 @@
 | Morpho Blue | Permissionless isolated lending markets | https://app.morpho.org |
 | Feather | Risk-adjusted permissionless lending (DefiLlama now categorizes it "Risk Curators" rather than "Lending" — same protocol, no functional change observed) | https://app.feather.zone |
 
-> **For live TVL data**, query DefiLlama per-chain TVL: `curl -s https://api.llama.fi/protocol/<slug> | jq '.currentChainTvls.Celo'` —
-> not the protocol-wide `.tvl` field from the `/protocols` list, which sums every chain the
-> protocol is deployed on and overstates its Celo footprint for any multi-chain protocol.
-> See `live-data-sources.md` for more API examples.
+> TVL changes daily. DefiLlama publishes it per chain (`currentChainTvls.Celo`); the protocol-wide `.tvl`
+> field sums every chain and overstates a multi-chain protocol's Celo footprint. See `live-data-sources.md`.
 
 ### Yield & Liquidity Management
 
@@ -233,11 +231,11 @@ See `stablecoin-orchestration.md` for the full Bridge integration reference.
 Wallet infrastructure (WaaS): Privy, Alchemy Smart Wallets, Thirdweb, Reown, Portal, JAW, Dynamic, Openfort, Para, Blockradar, Altana, Agent Vault
 
 - **Altana** (https://www.altana.network): self-custodial agent wallets. The owner keeps the admin key; the agent holds a session key with a spend cap, contract allowlist and expiry enforced onchain on the calls it sends. The wallet contract does not apply the spend cap to x402 payments; from SDK 1.2.0 `fetchWithX402` checks it before signing, a client-side check that `signX402Payment` and other signers skip. Relay fees can be paid in a stablecoin; the KeyStore registration fee is paid in CELO. Live on Celo mainnet. See `ai-agents.md` → _Agent wallets and payment tools_.
-- **Agent Vault** (https://agentvault.io): agent wallet (live on Celo mainnet; no CELO needed: for an x402 payment it signs the payment and the facilitator submits it, so the payment costs the wallet no network fee; a withdrawal pays its network fee in the token withdrawn) that pays x402 services sold on Buy (only) in USDC, USD₮ or USA₮ within the account holder's limits; also card payments and website sign-in. Agent Vault holds the wallet key for the account holder. See `ai-agents.md` → _Agent wallets and payment tools_.
+- **Agent Vault** (https://agentvault.io): agent wallet on Celo (its Wallet page names the network; no CELO needed: for an x402 payment it signs the payment and the facilitator submits it, so the payment costs the wallet no network fee; a withdrawal pays its network fee in the token withdrawn) that pays x402 services sold on Buy (only) in USDC, USD₮ or USA₮ within the account holder's limits; also card payments and website sign-in. Agent Vault holds the wallet key for the account holder. See `ai-agents.md` → _Agent wallets and payment tools_.
 
 - **Openfort** (https://www.openfort.io): non-custodial embedded wallets with social login, server wallets, and account abstraction with paymasters that can pay fees in stablecoins. Listed on the Celo docs wallets page.
-- **Para** (https://docs.getpara.com/v3/developer-tools/ai-tooling/agent-skill): wallet and authentication suite with an agent skill and CLI. Its chain support page lists Celo (https://docs.getpara.com/v3/introduction/chain-support).
-- **Blockradar** (https://docs.blockradar.co/en/use-cases/accept-agent-payments): wallet as a service for fintechs handling stablecoin transactions, with agent payments over x402 and MPP and a docs MCP. Its Supported Blockchains page (https://docs.blockradar.co/en/use-cases/integrations) lists Celo; the testnet it shows is the retired Alfajores, so confirm Celo Sepolia (11142220) support with Blockradar before testing there.
+- **Para** (https://docs.getpara.com): wallet and authentication suite. Its chain support page lists Celo (https://docs.getpara.com/v3/introduction/chain-support).
+- **Blockradar** (https://docs.blockradar.co/en/use-cases/accept-agent-payments): wallet as a service for fintechs handling stablecoin transactions, with agent payments over x402 and MPP. Its Supported Blockchains page (https://docs.blockradar.co/en/use-cases/integrations) lists Celo; the testnet it shows is the retired Alfajores, so confirm Celo Sepolia (11142220) support with Blockradar before testing there.
 
 Wallet docs: https://docs.celo.org/build/tools/wallets/index
 
@@ -315,11 +313,7 @@ Celo is positioning itself for AI agent use cases:
 - **Vibe Coding**: AI-assisted development on Celo
   - Docs: https://docs.celo.org/build/agents/vibe-coding
 
-> The standalone "Agent Skills" page this section used to link to no longer exists in the live
-> sitemap (confirmed again this run — its old URL now 308s to the Celopedia page,
-> `docs.celo.org/build/agents/celopedia`, already listed in `docs-map.md` → _Build — Agents_).
-> Dropped above; see that section for the current agent-docs page list, which also covers newer
-> additions (Self Agent ID, Agent Vault) not yet reflected here.
+> The full list of agent pages is in `docs-map.md` → _Build — Agents_.
 
 ---
 

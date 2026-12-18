@@ -34,7 +34,7 @@ Users can pay gas fees with these ERC-20 tokens instead of native CELO. The addr
 | WETH (Celo native bridge) | `0xD221812de1BD094f35587EE8E174B07B6167D9Af` | 18 decimals — token == adapter |
 | XAUt0 (Tether Gold) | `0x857BF24e29da0773687E804a743c2E421a394C16` | **adapter** — token is `0xaf37E8B6C9ED7f6318979f56Fc287d76c30847ff` |
 
-The full Mainnet allowlist also includes all 14 Mento local-currency stablecoins (AUDm, BRLm, CADm, CHFm, COPm, EURm, GBPm, GHSm, JPYm, KESm, NGNm, PHPm, XOFm, ZARm) — for these, `feeCurrency` == the token address (see `contracts.md`). Live, governable allowlist: `docs.celo.org/build/tools/contracts/fee-currencies` (also queryable via `celocli network:whitelist`). Canonical table with full mechanics: `builder-guide.md` → _Allowed Fee Currencies (Mainnet)_ — **note**: as of this run, `builder-guide.md` documents only USDC/USDT/USDm/EURm and hasn't been updated for WETH/XAUt0/USAT/the full Mento set; it is out of this skill's tracked-file scope, so it isn't edited here — flagged for a follow-up.
+The full Mainnet allowlist also includes all 14 Mento local-currency stablecoins (AUDm, BRLm, CADm, CHFm, COPm, EURm, GBPm, GHSm, JPYm, KESm, NGNm, PHPm, XOFm, ZARm) — for these, `feeCurrency` == the token address (see `contracts.md`). Live, governable allowlist: `docs.celo.org/build/tools/contracts/fee-currencies` (also queryable via `celocli network:whitelist`). Canonical table with full mechanics: `builder-guide.md` → _Allowed Fee Currencies (Mainnet)_ (USDC, USDT, USDm and EURm only).
 
 The `FeeCurrencyDirectory` contract at `0x15F344b9E6c3Cb6F0376A36A64928b13F62C6276` governs the allowlist.
 
@@ -168,21 +168,4 @@ async function getLogsChunked(params: {
 
 For very deep history, prefer a subgraph or Blockscout's `/api?module=logs` endpoint (see comparison above) over chunked `eth_getLogs`.
 
-**Two routes through buy** (`https://usebuy.ai`), measured 2026-11-23 against the gateway at `https://gateway.usebuy.ai`:
-
-| Route | How it handles history | Price | Measured |
-|---|---|---|---|
-| SQD Portal: `POST /sqd/datasets/celo-mainnet/stream` | Streams every matching log in a block range from one request, with no `eth_getLogs` range limit | No payment, no account; 120 requests a minute per IP | A 50,000-block USDC `Transfer` query (blocks 83,400,000 to 83,450,000) returned 2,349 logs in one request. Over blocks 83,400,000 to 83,405,000 it returned 219 logs, the same count as Forno. The upstream answered `529` ("Service is overloaded") on 4 of 5 calls that day: honour `Retry-After` and retry. |
-| Chainstack archive RPC: `POST /chainstack/celo` | Standard JSON-RPC. One payment covers a batch of up to 2,000 calls (per the gateway's 402), so a chunked `eth_getLogs` scan fits in one paid request | $0.01 per batch, in USDC, USD₮ or USA₮ | A 5,001-block `eth_getLogs` succeeded; 50,000 and 500,000 blocks returned `-32602 Block range limit exceeded` ([Chainstack range limits](https://docs.chainstack.com/docs/limits#evm-range-limits)). Keep each call at 5,000 blocks. |
-
-SQD request, no payment needed:
-
-```bash
-curl -X POST https://gateway.usebuy.ai/sqd/datasets/celo-mainnet/stream \
-  -H 'Content-Type: application/json' \
-  --data '{"type":"evm","fromBlock":83400000,"toBlock":83450000,"fields":{"block":{"number":true},"log":{"transactionHash":true,"topics":true,"data":true}},"logs":[{"address":["0xceba9300f2b948710d2653dd7b07f33a8b32118c"],"topic0":["0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef"]}]}'
-```
-
-The response is newline-delimited JSON, one line per block that has matching logs. Check the last block number in the response before treating a long range as complete.
-
-The Chainstack route is paid through buy; setup and payment are covered in buy's docs (`https://usebuy.ai/docs`). Payments are final.
+An indexer (https://docs.celo.org/build/tools/indexers) or an archive RPC from a node provider also covers long ranges; providers set their own `eth_getLogs` range limits.

@@ -79,8 +79,8 @@ def main() -> None:
         "(Android vs iOS), and Opera rollout."
     )
     lines.append(
-        "- **This is not a live API.** The discovery list changes frequently. Re-import the CSV and re-run this script, "
-        "or check MiniPay in target markets for ground truth."
+        "- **This is not a live API.** The discovery list changes frequently. Check MiniPay in target markets"
+        " for the current list."
     )
     lines.append("- **`isPublished`** reflects the export flag at snapshot time.")
     lines.append("")

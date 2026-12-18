@@ -1,8 +1,7 @@
 # MiniPay Documentation Map
 
-> **Single source of truth:** https://docs.minipay.xyz/
-> This file is the canonical index of all MiniPay developer documentation pages.
-> The other MiniPay references in this skill defer to the URLs listed here for authoritative content.
+> Source: https://docs.minipay.xyz/
+> This file lists the MiniPay developer documentation pages.
 > Last updated: 2026-09-10
 
 Use this to find the right page in MiniPay's developer docs for any topic. Links go directly to `docs.minipay.xyz`.
@@ -67,7 +66,7 @@ For the broader Celo docs map (chain, SDKs, contracts, governance), see `docs-ma
 
 ## Deeplinks (host: `link.minipay.xyz`)
 
-> Source: https://docs.minipay.xyz/technical-references/deeplinks.html — fetch before shipping; the list is updated periodically.
+> Source: https://docs.minipay.xyz/technical-references/deeplinks.html.
 
 | Deeplink | URL | When to use |
 |----------|-----|-------------|
@@ -83,12 +82,8 @@ All deeplinks require MiniPay installed and the user logged in.
 
 ## External: Build-on-MiniPay on docs.celo.org
 
-> **Consolidated 2026-10-06** (docs.celo.org restructured `build-on-celo/*` into `build/*` and
-> `home/*` into `learn/*`). The quickstart, code library, deeplinks, and ngrok-setup pages this
-> table used to mirror no longer exist as separate pages on docs.celo.org — only one overview
-> page remains there. `docs.minipay.xyz` (checked above) is now the only canonical source for
-> that content; this sandbox could not re-verify `docs.minipay.xyz` itself this run (blocked by
-> network egress policy), so treat the page-by-page detail above as last verified 2026-09-10.
+> docs.celo.org keeps one MiniPay overview page; the detailed pages are on docs.minipay.xyz. The
+> page-by-page list above was last checked 2026-09-10.
 
 | Topic | URL |
 |-------|-----|

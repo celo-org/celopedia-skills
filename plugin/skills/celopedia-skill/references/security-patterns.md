@@ -1,8 +1,6 @@
 # Celo-Specific Security Patterns
 
-> **Scope:** risks that are **unique to Celo** and not generally covered by chain-agnostic audit skills. For general Solidity auditing (static analysis, threat modeling, invariants, fuzz testing, access control, math precision), use the **Pashov Audit Group skills**: https://github.com/pashov/skills
->
-> Specifically: `solidity-auditor` (8-agent parallel audit) and `x-ray` (threat model / attack surface generation).
+> **Scope:** risks that are **unique to Celo**. General Solidity auditing (static analysis, threat modeling, invariants, fuzz testing, access control, math precision) is out of scope; the developer picks an audit tool or auditor for that.
 >
 > This file is a **minimal stub**, not a full audit playbook. Each risk below names the failure mode and a rough mitigation; several include **⚠️ Unverified specifics** tags — verify against primary sources before shipping authoritative guidance.
 
@@ -98,7 +96,7 @@
 - On Celo specifically, liquidity has migrated several times since the L2 transition (Ubeswap V2 → Uniswap V3 → V4), so pools and fee tiers that older code or tutorials still default to may now be effectively empty. Per-pair, per-tier reality changes — don't assume protocol-wide claims like "X DEX is the deep one" stay true.
 
 **⚠️ Unverified specifics — check before shipping:**
-- Live TVL per pool changes daily. This file deliberately does not name "the deep pool" for any given pair, because that ranking goes stale. Always query live (DefiLlama, the protocol's subgraph, or on-chain reserves) at the time of the swap.
+- Live TVL per pool changes daily. This file deliberately does not name "the deep pool" for any given pair, because that ranking goes stale. Current figures come from DefiLlama, the protocol's subgraph or on-chain reserves.
 
 **Mitigation:**
 - **Sanity-check pool depth on-chain at quote time.** For V2-style: `factory.getPair(a, b)` → `IERC20.balanceOf(pair)` for both tokens. For V3-style: `factory.getPool(a, b, fee)` → balance check. If either reserve is < ~10× the swap size, route elsewhere.
@@ -115,15 +113,3 @@
 
 - **For automated systems** (bots, agents, keepers, sweep scripts) that swap programmatically, encode both checks as hard preconditions — do not rely on a configured `slippage` parameter alone, and do not hard-code a "preferred DEX / fee tier" without re-validating depth at runtime.
 - **Don't blanket-blacklist or blanket-recommend any DEX or version.** Pool health is per-pair and time-varying. A pair that's deep on one DEX today may shift tomorrow; a pair that's shallow on a DEX may have a sibling pair (different fee tier, different stable, multi-hop route) that's fine.
-
----
-
-## Using this file with pashov/skills
-
-For any Celo deployment, run all three layers:
-
-1. **pashov/skills `solidity-auditor`** → chain-agnostic security coverage (math precision, access control, economic security, invariants, first principles, execution trace).
-2. **pashov/skills `x-ray`** → threat model, actors, trust boundaries, attack surfaces, data flow.
-3. **This file** → Celo-specific risks layered on top.
-
-Install pashov/skills: https://github.com/pashov/skills

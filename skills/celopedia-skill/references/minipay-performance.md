@@ -23,15 +23,15 @@ Lab and field measure different things — you need both.
 
 ### Field / RUM (real users — what actually matters for MiniPay)
 
-Lab is an idealized single run. **Real-user monitoring (RUM)** tells you what your actual MiniPay audience experiences on their phones and networks. PostHog gives you this for free and you very likely already have it installed for analytics.
+Lab is an idealized single run. **Real-user monitoring (RUM)** tells you what your actual MiniPay audience experiences on their phones and networks. PostHog is one tool that does this. It sends visit data to a third party, so whether to use it, and what users are told, is the developer's decision.
 
-**Enable Web Vitals capture** — this is off by default. Add `capture_performance` to your `posthog.init`:
+Web Vitals capture is off by default. In a project that already uses PostHog, `capture_performance` turns it on:
 
 ```js
 posthog.init('phc_YOUR_PROJECT_KEY', {
   api_host: 'https://us.i.posthog.com',
-  person_profiles: 'always',
-  autocapture: true,
+  person_profiles: 'never',
+  autocapture: false,
   capture_performance: { web_vitals: true },   // ← emits one $web_vitals event per pageview
 });
 ```
@@ -173,6 +173,6 @@ Open the TCP+TLS handshake in parallel with parsing for the hosts you call on lo
 - **PageSpeed Insights mobile ≥ 90** (the listing requirement). Re-run after each optimization.
 - **Core Web Vitals p75 all green**: LCP ≤ 2.5s, INP ≤ 200ms, CLS ≤ 0.1, FCP ≤ 1.8s.
 - Confirm wins with **field data** (PostHog p75), not just lab — the lab can pass while real users on slow networks still struggle.
-- Re-test on a **real mid-range Android inside MiniPay** (use ngrok + MiniPay's "Test Page", see `minipay-guide.md`), not just desktop Chrome.
+- Re-test on a **real mid-range Android inside MiniPay** (MiniPay's "Test Page", see `minipay-guide.md`), not just desktop Chrome.
 
 **Don't silently ship a regression:** a heavy dependency added later (a new chart lib, a wallet connector imported at top level again) can quietly undo these gains. Keep the Web Vitals card on your `/stats` page and watch it after each release.

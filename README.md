@@ -95,7 +95,6 @@ Once installed, the skill activates automatically. Just describe what you need:
 | [docs.celo.org](https://docs.celo.org) | Contract addresses, network info, documentation | None |
 | [DefiLlama](https://defillama.com/chain/Celo) | TVL data (linked, not embedded) | None |
 | [Carbon DeFi](https://docs.carbondefi.xyz) | Contract addresses, MCP server, strategy patterns | None |
-| [celo-org/agent-skills](https://github.com/celo-org/agent-skills) | SDK patterns, code examples | None |
 
 ## Structure
 

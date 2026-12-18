@@ -1,6 +1,6 @@
 # Celo SDK Quick Reference
 
-> Sources: docs.celo.org/build/tools/libraries-sdks/*, celo-org/agent-skills
+> Source: docs.celo.org/build/tools/libraries-sdks/*
 
 ---
 
@@ -144,8 +144,6 @@ const validators = await election.getValidatorGroupsVotes();
 ## Composer Kit (UI Components)
 
 Pre-built React components themed for Celo dApps.
-
-**Install**: Check https://docs.celo.org/build/tools/libraries-sdks/composer-kit for latest install instructions.
 
 **Docs**: https://docs.celo.org/build/tools/libraries-sdks/composer-kit
 
