@@ -179,7 +179,7 @@ Cap tool iterations too (four is generous for docs Q&A). An uncapped loop is bot
 
 ## 7. Content-Security-Policy, and what to do when you cannot set one
 
-CSP tells the browser which sources may load or execute. It is the layer that contains an injection you failed to prevent: with `script-src 'self' https://your-widget-host`, an injected `<script src="https://evil.com/x.js">` never runs. `connect-src` is the highest-value directive for an agent — it decides where a compromised page can exfiltrate a conversation to.
+CSP tells the browser which sources may load or execute. It is the layer that contains an injection you failed to prevent: with `script-src 'self' https://your-widget-host`, an injected script tag that points at any other host never runs. `connect-src` is the highest-value directive for an agent — it decides where a compromised page can exfiltrate a conversation to.
 
 **Two constraints that surprise people:**
 
