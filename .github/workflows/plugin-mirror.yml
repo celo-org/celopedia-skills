@@ -1,10 +1,10 @@
 name: Plugin mirror
 
-# plugin/ and plugin-growth/ are what the Claude plugin directory reads: a manifest,
-# an icon, a listing README and a copy of one skill from skills/. Each copy must not
-# drift from its source, each listing version must follow its skill version, each
-# README is shown as the listing description, and each plugin's text must stay under
-# the directory's 500 KiB cap for non-Verified organisations.
+# plugin/ is what the Claude plugin directory reads: a manifest, an icon, a listing
+# README and a copy of the core skill from skills/. The copy must not drift from its
+# source, the listing version must follow the skill version, the README is shown as the
+# listing description, and the plugin's text must stay under the directory's 500 KiB
+# cap for non-Verified organisations. (The matrix keeps room for a second plugin.)
 
 on:
   pull_request:
@@ -23,8 +23,6 @@ jobs:
         include:
           - skill: celopedia-skill
             plugin: plugin
-          - skill: celopedia-growth-skill
-            plugin: plugin-growth
     name: ${{ matrix.plugin }}
     env:
       SKILL: ${{ matrix.skill }}
@@ -86,6 +84,13 @@ jobs:
           # name says key/secret/token/private). Docs use YOUR_..._KEY placeholders instead.
           # No step that adds an MCP server the plugin does not declare: describe the server
           # and link the vendor's setup page instead of the add command or client config.
+          # No step where the agent acts for the user instead of pointing them somewhere:
+          # filing with the user's gh login, paying through the buy CLI, fetching remote
+          # text to follow as instructions, or installing a little-known SDK. Draft and link.
+          # Also no deferring to other skills or llms.txt, no wallet key in a sample, and no
+          # command that opens a tunnel, locks funds or votes.
+          # And nothing that reads as download-and-run, even in an example: no pipe into
+          # xargs, a shell or an interpreter, and no script tag with a src.
           if grep -rnE -e '^\s*(npx|bunx|uvx|pipx run|pnpm dlx|yarn dlx)\s' \
                         -e '\b(claude|codex) mcp add\b' \
                         -e '"mcpServers"' \
@@ -97,6 +102,27 @@ jobs:
                         -e '\$\{?[A-Za-z_]*(API_KEY|SECRET|TOKEN|PRIVATE_KEY)\}?' \
                         -e 'os\.environ\[?"?[A-Za-z_]*(KEY|SECRET|TOKEN|PRIVATE)' \
                         -e 'vm\.env(Uint|String|Bytes32|Address)\(' \
+                        -e '\bgh (issue|pr) create\b' \
+                        -e '\bgh (auth|api)\b' \
+                        -e '`buy (--|[a-z]+ --)' \
+                        -e '[Cc]haos ?[Cc]hain' \
+                        -e '[Aa]lways fetch' \
+                        -e 'https?://[^ )`|]+/(SKILL|skill)\.md' \
+                        -e '/plugin (install|marketplace)' \
+                        -e '-X POST https?://[^ ]*(register|/auth/)' \
+                        -e 'pashov/skills|celo-org/agent-skills' \
+                        -e 'llms\.txt' \
+                        -e '[Ff]etch (this )?before shipping' \
+                        -e 'MANDATORY for any' \
+                        -e '[Aa]lways prefer live data' \
+                        -e '^\s*ngrok http' \
+                        -e 'privateKeyToAccount\(.0x' \
+                        -e 'addAccount\(' \
+                        -e '^\s*celocli (lockedcelo|governance:vote)' \
+                        -e 'gateway\.usebuy\.ai' \
+                        -e 'thegrid\.id|The Grid\b' \
+                        -e '\|\s*(sudo\s+)?(env\s+)?(xargs|sh|bash|zsh|python3?|node|perl|ruby)\b' \
+                        -e '<script[^>]*src=' \
                         "$PLUGIN/skills"; then
             echo "pattern the plugin directory validator refuses; reword to point at the tool's docs or use a YOUR_..._KEY placeholder"
             exit 1
@@ -110,6 +136,23 @@ jobs:
           find "$PLUGIN/skills" -name '*.md' -exec awk '/^```/ { fence = !fence; next } fence { print FILENAME ":" FNR ": " $0 }' {} + > /tmp/fenced.txt
           if grep -vE 'https?://' /tmp/fenced.txt | grep -E "(^[^:]+:[0-9]+: |[^A-Za-z0-9_./-])($names_re)([^A-Za-z0-9_]|$)" | grep -vE "^[^:]+:[0-9]+: *$"; then
             echo "a fenced code block names a plugin file; move the reference into prose"
+            exit 1
+          fi
+
+      - name: no text names an image or font file
+        run: |
+          # A new (never live) plugin may hold only its icon. The directory counts the icon
+          # as an unchecked image too if any text names an image or font file (or a web-font
+          # host) or points to the icon, so examples use YOUR_..._URL placeholders and the
+          # manifest has no "icon" field: the file sits where the directory looks for it.
+          if jq -e 'has("icon")' "$PLUGIN/.claude-plugin/plugin.json" >/dev/null; then
+            echo "plugin.json points to the icon; the directory refuses that in a new plugin"
+            exit 1
+          fi
+          if grep -rnoiE -e '[A-Za-z0-9_./:-]+\.(png|jpe?g|gif|svg|webp|ico|bmp|avif|woff2?|ttf|otf|eot)\b' \
+                          -e 'fonts\.(googleapis|gstatic)\.com|use\.typekit\.net|fonts\.bunny\.net' \
+               "$PLUGIN/skills" "$PLUGIN/README.md"; then
+            echo "text names an image or font file; use a YOUR_..._URL placeholder"
             exit 1
           fi
 

@@ -5,7 +5,6 @@ on:
     branches: [main]
     paths:
       - 'skills/celopedia-skill/SKILL.md'
-      - 'skills/celopedia-growth-skill/SKILL.md'
 
 jobs:
   tag:
@@ -19,7 +18,7 @@ jobs:
 
       - name: Extract each skill's version and create its tag
         run: |
-          for SKILL in celopedia-skill celopedia-growth-skill; do
+          for SKILL in celopedia-skill; do
             VERSION=$(grep -E '^[[:space:]]*version:' "skills/$SKILL/SKILL.md" | head -1 | sed -E 's/^[[:space:]]*version:[[:space:]]*//; s/^"(.*)"$/\1/; s/^'"'"'(.*)'"'"'$/\1/')
             if [ -z "${VERSION}" ]; then
               echo "Could not extract version from skills/$SKILL/SKILL.md"

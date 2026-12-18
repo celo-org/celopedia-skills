@@ -46,33 +46,13 @@ Celo Mondo is the simplest way to vote: https://mondo.celo.org
 
 Docs: https://docs.celo.org/learn/protocol/governance/voting-in-governance-using-mondo
 
-### With CeloCLI
+### With CeloCLI or ContractKit
 
-```bash
-# Lock CELO for voting
-celocli lockedcelo:lock --value 10000000000000000000 --from $ADDRESS
+Both can lock CELO, vote and read proposals. Locking commits the holder's CELO (unlocking has a waiting
+period) and a vote is public, so the holder does this themselves with their own key. Commands and code:
 
-# Vote on proposal
-celocli governance:vote --proposalID <ID> --value Yes --from $ADDRESS
-
-# Check proposal status
-celocli governance:show --proposalID <ID>
-```
-
-### With ContractKit
-
-```typescript
-import { newKit } from "@celo/contractkit";
-
-const kit = newKit("https://forno.celo.org");
-const governance = await kit.contracts.getGovernance();
-
-// Get pending proposals
-const dequeue = await governance.getDequeue();
-
-// Vote
-await governance.vote(proposalId, "Yes").send({ from: voterAddress });
-```
+- CeloCLI: https://docs.celo.org/cli
+- ContractKit: `kit.contracts.getGovernance()` exposes the dequeued proposals and `vote(...)`
 
 ---
 

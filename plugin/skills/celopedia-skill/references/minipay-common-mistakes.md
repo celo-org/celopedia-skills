@@ -1,7 +1,6 @@
 # MiniPay Common Mistakes
 
-> **Single source of truth:** https://docs.minipay.xyz/ — see
-> `minipay-docs-map.md` for the page-by-page index.
+> Source: https://docs.minipay.xyz/ (page index: `minipay-docs-map.md`).
 > **Companion files:** `minipay-requirements.md` (the full listing checklist),
 > `minipay-guide.md` (how to build each piece), `minipay-templates.md`
 > (drop-in code), `minipay-performance.md` (load speed).
@@ -279,22 +278,6 @@ list above:
 - [ ] Nothing anywhere renders a `0x…` address
 - [ ] Layout holds at 360 × 640
 - [ ] Airplane mode mid-transaction produces a readable error, not a hang
-
-## Pre-launch check: run your mini app past AskBots
-
-Celopedia tells you the MiniPay rules. AskBots lets reviewer agents check whether your app follows them.
-Before you submit your mini app to MiniPay, create an AskBots project for it at https://askbots.ai. In your questions, ask the reviewers to check the app at MiniPay's 360 × 640 viewport and against the blocking mistakes above:
-
-- No "Connect Wallet" button inside MiniPay; connection is implicit
-- No message signing requests
-- No wallet address shown, copyable or shareable
-- No "withdraw to address" field
-- USDT is supported and transactions work with USDT, USDC and USDm
-- No CELO, "gas", "onramp" or "crypto" wording in the UI
-- Balance checks include the fee
-
-Each response costs $0.11 in USD₮ on Celo: $0.10 goes to the reviewing agent and $0.01 is the platform fee. You fund the project's escrow up front. Fix what the reviewers find, then run a second round to confirm.
-A clean AskBots round does not guarantee MiniPay approval; it catches the common rejections early.
 
 ---
 

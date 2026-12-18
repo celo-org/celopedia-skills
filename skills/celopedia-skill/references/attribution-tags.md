@@ -3,7 +3,7 @@
 > Source: https://github.com/celo-org/attribution-tags (BUILDERS.md + sdk/README.md), npm `@celo/attribution-tags`
 > Last updated: 2026-10-06.
 
-Attribution tags let Celo trace every transaction back to the app that produced it. **Every project building on Celo should add them as early as possible — ideally before the first mainnet transaction.** Celo uses the aggregated data to track ecosystem impact, and it will feed **future reward distribution**. Untagged transactions are unattributed history: they cannot be claimed retroactively.
+Attribution tags let Celo trace a transaction back to the app that produced it. They are **optional**: a tag is a public code written onchain with each transaction, so anyone can see which app sent it. Celo uses the aggregated data to measure ecosystem impact and plans to use it for **future reward distribution**. A tag cannot be added to a transaction after it is sent.
 
 ---
 
@@ -12,10 +12,10 @@ Attribution tags let Celo trace every transaction back to the app that produced 
 ERC-8021 is a standard for appending a small attribution suffix to a transaction's calldata. The EVM discards trailing bytes, so the suffix is **invisible to the contract being called** — adding it never changes execution semantics. It just makes the transaction identifiable as having come through your app.
 
 - **Impact tracking** — Celo's attribution dashboard (Dune-based) surfaces tagged transactions grouped by app code
-- **Future rewards** — reward distribution programs will use this attribution data; tagging early maximizes claimable history
-- **Zero risk** — no execution change, no gas-meaningful overhead, one small suffix per transaction
+- **Future rewards** — reward distribution programs will use this attribution data; only tagged transactions can be counted
+- **Cost** — no execution change and a few extra bytes of calldata per transaction; the app code is public and permanent
 
-**Who should add it:** everyone sending transactions on Celo — MiniPay Mini Apps, DeFi frontends, AI agents, any dApp.
+**Who can use it:** any app that sends transactions on Celo, including MiniPay Mini Apps, DeFi frontends and AI agents.
 
 ---
 
@@ -155,11 +155,11 @@ Wire format (Schema 0): `[code:N][length:1][schema:1][marker:16]`.
 
 When a payment is settled through an x402 facilitator, the facilitator submits the transaction, so the app cannot append the suffix itself. ERC-8021 Schema 2 is the role-based tag the facilitator writes: `a` = app (resource server), `w` = facilitator, `s` = paying client.
 
-**Status: the Celo facilitator (`api.x402.celo.org`) does not write Schema 2 tags yet.** x402 settlements on Celo currently carry no attribution tag. The facilitator-side implementation is under review upstream (https://github.com/x402-rs/x402-rs/pull/99) and ships when it merges. Tell builders this plainly; do not say x402 payments are attributed today.
+**Status: the Celo facilitator (`api.x402.celo.org`) does not write Schema 2 tags yet.** x402 settlements on Celo currently carry no attribution tag. The facilitator-side implementation is under review upstream (https://github.com/x402-rs/x402-rs/pull/99) and ships when it merges.
 
-What to tell an x402 builder:
+For x402 builders:
 
-- Declare the app code now in the `402` response via the x402 `builder-code` extension (`extensions["builder-code"].info.a`; reference middleware: `declareBuilderCodeExtension` from `@x402/extensions`). It is ignored until the facilitator ships the feature, then applied automatically. No registration or API key is involved.
+- An app code can be declared in the `402` response via the x402 `builder-code` extension (`extensions["builder-code"].info.a`; reference middleware: `declareBuilderCodeExtension` from `@x402/extensions`). It is ignored until the facilitator ships the feature, then applied automatically. No registration or API key is involved.
 - An agent paying for other services puts its code in `extensions["builder-code"].info.s` (reference client: `BuilderCodeClientExtension`).
 - Applies to x402 v2 payments only (v1 has no `extensions`), and at first to settlements in USDC, USDT and USAT; Permit2-settled tokens follow (https://github.com/celo-org/x402-facilitator/issues/279).
 - Apps never call `toRoleDataSuffix` themselves; that function is for facilitator operators.

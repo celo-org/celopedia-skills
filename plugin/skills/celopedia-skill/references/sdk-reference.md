@@ -1,6 +1,6 @@
 # Celo SDK Quick Reference
 
-> Sources: docs.celo.org/build/tools/libraries-sdks/*, celo-org/agent-skills
+> Source: docs.celo.org/build/tools/libraries-sdks/*
 
 ---
 
@@ -38,8 +38,11 @@ const walletClient = createWalletClient({
   transport: custom(window.ethereum),
 });
 
+const [account] = await walletClient.requestAddresses();
+
 // Send with fee abstraction
 await walletClient.sendTransaction({
+  account,
   to: "0x...",
   value: 0n,
   feeCurrency: "0x765DE816845861e75A25fCA122bb6898B8B1282a",
@@ -55,6 +58,7 @@ await publicClient.readContract({
 
 // Write contract
 await walletClient.writeContract({
+  account,
   address: "0x...",
   abi: myAbi,
   functionName: "myFunction",
@@ -88,6 +92,8 @@ Wagmi provides React hooks for wallet connection, contract reads/writes, and tra
 
 ### Fee Abstraction with Wagmi
 
+TypeScript accepts `feeCurrency` once your wagmi config is registered (see `dev-templates.md` → _`wagmi.config.ts`_).
+
 ```tsx
 import { useSendTransaction, useWaitForTransactionReceipt } from "wagmi";
 
@@ -120,13 +126,13 @@ ContractKit is Celo's original SDK. **Use viem instead for new projects.** Contr
 
 **ODIS / SocialConnect**: Use **`@celo/contractkit` + `@celo/identity`** together for **`WALLET_KEY`** auth and on-chain **`FederatedAttestations`** wrappers. Full flow, **OdisPayments** quota, **MiniPay issuer**, and **DEK** auth are documented in **`odis-socialconnect.md`**.
 
-**Install**: `npm install @celo/contractkit @celo/identity`
+**Install**: `npm install @celo/contractkit@7.2.0 @celo/identity@5.1.2`
 
 ```typescript
 import { newKit } from "@celo/contractkit";
 
 const kit = newKit("https://forno.celo.org");
-const accounts = await kit.web3.eth.getAccounts();
+const accounts = await kit.connection.getAccounts(); // `kit.web3` is gone in recent versions
 
 // Governance interactions
 const governance = await kit.contracts.getGovernance();
@@ -144,8 +150,6 @@ const validators = await election.getValidatorGroupsVotes();
 ## Composer Kit (UI Components)
 
 Pre-built React components themed for Celo dApps.
-
-**Install**: Check https://docs.celo.org/build/tools/libraries-sdks/composer-kit for latest install instructions.
 
 **Docs**: https://docs.celo.org/build/tools/libraries-sdks/composer-kit
 
@@ -248,7 +252,7 @@ createAppKit({
     name: "My Celo App",
     description: "Celo dApp",
     url: "https://myapp.com",
-    icons: ["https://myapp.com/logo-512.png"],
+    icons: ["YOUR_APP_ICON_URL"],
   },
 });
 ```

@@ -2,7 +2,7 @@
 
 > Docs: https://docs.minipay.xyz/getting-started/best-practices.html (Performance) · https://pagespeed.web.dev · https://web.dev/articles/vitals · https://posthog.com/docs/web-analytics/web-vitals
 >
-> **Companion files:** `minipay-requirements.md` §4 (the listing requirement) · `growth-analytics.md` §6 in the Celopedia Growth skill (PostHog setup) · `defi-protocols.md` (the wallet SDKs whose weight this file helps you defer).
+> **Companion files:** `minipay-requirements.md` §4 (the listing requirement) · `defi-protocols.md` (the wallet SDKs whose weight this file helps you defer).
 
 ## Why this matters (it's an entry barrier, not a nice-to-have)
 
@@ -23,15 +23,15 @@ Lab and field measure different things — you need both.
 
 ### Field / RUM (real users — what actually matters for MiniPay)
 
-Lab is an idealized single run. **Real-user monitoring (RUM)** tells you what your actual MiniPay audience experiences on their phones and networks. PostHog gives you this for free and you very likely already have it installed for analytics (`growth-analytics.md`, Celopedia Growth skill).
+Lab is an idealized single run. **Real-user monitoring (RUM)** tells you what your actual MiniPay audience experiences on their phones and networks. PostHog is one tool that does this. It sends visit data to a third party, so whether to use it, and what users are told, is the developer's decision.
 
-**Enable Web Vitals capture** — this is off by default. Add `capture_performance` to your `posthog.init`:
+Web Vitals capture is off by default. In a project that already uses PostHog, `capture_performance` turns it on:
 
 ```js
 posthog.init('phc_YOUR_PROJECT_KEY', {
   api_host: 'https://us.i.posthog.com',
-  person_profiles: 'always',
-  autocapture: true,
+  person_profiles: 'never',
+  autocapture: false,
   capture_performance: { web_vitals: true },   // ← emits one $web_vitals event per pageview
 });
 ```
@@ -40,7 +40,7 @@ PostHog then emits a `$web_vitals` event per pageview with `$web_vitals_LCP_valu
 
 ### Read the p75 (Google's grading percentile) server-side
 
-Core Web Vitals are graded at the **75th percentile** of real users — not the average — so the number reflects the experience of most users *including* the slower ones. Query it with HogQL (keep your PostHog API key server-side; see `growth-analytics.md` in the Celopedia Growth skill):
+Core Web Vitals are graded at the **75th percentile** of real users — not the average — so the number reflects the experience of most users *including* the slower ones. Query it with HogQL (keep your PostHog API key server-side):
 
 ```sql
 SELECT
@@ -78,17 +78,17 @@ Loading a web font with `@import url(...)` **inside your CSS** is one of the mos
 
 ```css
 /* ❌ in styles.css — chained, blocks render */
-@import url('https://fonts.googleapis.com/css2?family=YourFont&display=swap');
+@import url('YOUR_FONT_CSS_URL');
 ```
 
 ```html
 <!-- ✅ in <head> — parallel with your stylesheet, preconnect warms the font host -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=YourFont&display=swap">
+<link rel="preconnect" href="YOUR_FONT_CSS_HOST">
+<link rel="preconnect" href="YOUR_FONT_FILE_HOST" crossorigin>
+<link rel="stylesheet" href="YOUR_FONT_CSS_URL">
 ```
 
-Always keep `&display=swap` so text renders immediately in a fallback font and swaps when the web font arrives. For the absolute fastest path, **self-host** the font files and `preload` the one weight you use above the fold. Even better for a webview: prefer a **system font stack** and skip web fonts entirely.
+Keep `display=swap` in the font request (or `font-display: swap`) so text renders immediately in a fallback font and swaps when the web font arrives. For the absolute fastest path, **self-host** the font files and `preload` the one weight you use above the fold. Even better for a webview: prefer a **system font stack** and skip web fonts entirely.
 
 ### 🥈 Lazy-load the wallet SDK (huge MiniPay win)
 
@@ -137,7 +137,7 @@ Layout shift comes from elements that appear *after* first paint and push conten
 - **Headers/banners injected by JS** (a deferred script that mounts a nav) — give the placeholder a `min-height` equal to the final element so nothing jumps when it mounts.
 
 ```html
-<img src="logo.webp" alt="Logo" width="168" height="168">
+<img src="YOUR_LOGO_URL" alt="Logo" width="168" height="168">
 <div id="app-header" style="min-height:64px"></div> <!-- reserved before JS injects the header -->
 ```
 
@@ -146,9 +146,9 @@ Layout shift comes from elements that appear *after* first paint and push conten
 Identify your Largest Contentful Paint element (usually the hero image or a large heading) in the Lighthouse report, then:
 
 ```html
-<link rel="preload" as="image" href="hero.webp" fetchpriority="high">
+<link rel="preload" as="image" href="YOUR_HERO_IMAGE_URL" fetchpriority="high">
 <!-- and on the element itself -->
-<img src="hero.webp" width="320" height="320" fetchpriority="high" alt="...">
+<img src="YOUR_HERO_IMAGE_URL" width="320" height="320" fetchpriority="high" alt="...">
 ```
 
 ### Preconnect to the origins you hit early
@@ -173,6 +173,6 @@ Open the TCP+TLS handshake in parallel with parsing for the hosts you call on lo
 - **PageSpeed Insights mobile ≥ 90** (the listing requirement). Re-run after each optimization.
 - **Core Web Vitals p75 all green**: LCP ≤ 2.5s, INP ≤ 200ms, CLS ≤ 0.1, FCP ≤ 1.8s.
 - Confirm wins with **field data** (PostHog p75), not just lab — the lab can pass while real users on slow networks still struggle.
-- Re-test on a **real mid-range Android inside MiniPay** (use ngrok + MiniPay's "Test Page", see `minipay-guide.md`), not just desktop Chrome.
+- Re-test on a **real mid-range Android inside MiniPay** (MiniPay's "Test Page", see `minipay-guide.md`), not just desktop Chrome.
 
 **Don't silently ship a regression:** a heavy dependency added later (a new chart lib, a wallet connector imported at top level again) can quietly undo these gains. Keep the Web Vitals card on your `/stats` page and watch it after each release.

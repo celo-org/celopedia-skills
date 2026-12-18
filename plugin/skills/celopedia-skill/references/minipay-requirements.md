@@ -1,6 +1,6 @@
 # MiniPay Submission Requirements
 
-> **Single source of truth:** https://docs.minipay.xyz/ — specifically https://docs.minipay.xyz/getting-started/submit-your-miniapp.html
+> Source: https://docs.minipay.xyz/ — specifically https://docs.minipay.xyz/getting-started/submit-your-miniapp.html
 > - Additional source: Opera MiniPay "Build for MiniPay: Developer Requirements" (official PDF)
 >
 > Last updated: 2026-09-10.
@@ -16,7 +16,7 @@ For how to build each piece, see `minipay-guide.md`, `minipay-templates.md`, and
 
 ## Stage 1 — MiniPay Intake Form
 
-Submit at: **`https://minipay.to/mini-apps`**
+The developer submits the form at **`https://minipay.to/mini-apps`**.
 
 ### ⚠️ Do not submit a half-built app
 
@@ -68,7 +68,7 @@ These are a subset of the full Stage 2 checklist, but they are the items most vi
 - [ ] Every on-chain action has explicit **pending / success / failure** UI states
 - [ ] **App name + logo** visible and clearly distinct from MiniPay's own branding
 
-If those are solid, submit the intake form. If they're not, build first, then come back.
+If those are solid, the app is ready for the intake form. If they're not, build first, then come back.
 
 ---
 
@@ -144,20 +144,9 @@ Replace crypto-jargon with user-friendly terms everywhere a real user sees them 
 > Docs: https://docs.minipay.xyz/technical-references/deeplinks.html · https://docs.minipay.xyz/getting-started/best-practices.html (Error Handling)
 
 - **Code Guidelines** — use the patterns in this skill (`minipay-guide.md`, `minipay-templates.md`). They mirror the canonical MiniPay Developer Documentation at https://docs.minipay.xyz/.
-- **Low-Balance Handling** — when a user cannot complete an action because their balance is too low, **redirect to the MiniPay Add Cash deeplink** rather than showing an error. Deeplink: `https://link.minipay.xyz/add_cash` (optionally `?tokens=USDm,USDC,USDT`). Canonical deeplink list: https://docs.minipay.xyz/technical-references/deeplinks.html — fetch before shipping; new deeplinks are added periodically.
+- **Low-Balance Handling** — when a user cannot complete an action because their balance is too low, **redirect to the MiniPay Add Cash deeplink** rather than showing an error. Deeplink: `https://link.minipay.xyz/add_cash` (optionally `?tokens=USDm,USDC,USDT`). Deeplink list: https://docs.minipay.xyz/technical-references/deeplinks.html.
 - **Dedicated Support** — provide an **in-app support link** reachable from inside the Mini App (header icon, footer, or settings). Accepted channels: Telegram, WhatsApp, email, or web support portal.
 - **SLA** — you must fix reported **critical issues within 24 hours**, or MiniPay will temporarily disable your listing.
-
-#### Recommended: AI support agent on Telegram
-
-Meeting the 24h SLA across a growing user base is hard with manual triage. A recommended pattern is to **front Telegram support with an AI agent** that:
-
-- **Intakes** the user message, opens a ticket, and replies with an acknowledgement + ticket ID
-- **Categorises** each ticket by **type** (bug · UX · payment failure · account / KYC · feature request) and **criticality** (P0 funds-at-risk · P1 blocking · P2 degraded · P3 question) so P0/P1 surface immediately for the 24h SLA
-- **Prepares a draft resolution** from app logs, prior tickets, on-chain transaction state, and the FAQ — so a human dev only has to **review, approve, and send** (or override)
-- **Tracks status** (open · awaiting-user · awaiting-dev · resolved) and chases stale tickets
-
-You stay in the loop as the human approver, but the agent handles intake, classification, and first-draft answers — which is what makes the 24h critical-fix SLA actually achievable.
 
 ### 7. Branding & Legal
 
@@ -250,7 +239,7 @@ A Mini App handles user funds inside a wallet, so its supply chain is in scope f
 
 ## Deeplinks (MiniPay)
 
-> Canonical list: https://docs.minipay.xyz/technical-references/deeplinks.html — fetch this before shipping; MiniPay publishes new deeplinks periodically. Full mirror in `minipay-docs-map.md` → _Deeplinks_.
+> Source: https://docs.minipay.xyz/technical-references/deeplinks.html. Full mirror in `minipay-docs-map.md` → _Deeplinks_.
 
 | Deeplink | URL | When to use |
 |----------|-----|-------------|
@@ -299,4 +288,3 @@ Copy this block into your submission PR or internal review doc:
 - [ ] Terms of Service + Privacy Policy + Support/Contact + **About** + **How to Use** all reachable from footer or menu
 - [ ] Developer name / organisation displayed, with an explicit "operated by us, not by Opera or MiniPay" statement
 - [ ] **Stats / analytics page** published — DAU, MAU, retention, tx volume per stablecoin, network fees paid, protocol fees / revenue, failed-tx rate, tx counts per day / week / month / lifetime
-- [ ] **AI support agent on Telegram** (recommended) — intakes tickets, categorises by type + criticality (P0–P3), drafts resolutions for human approval, tracks SLA

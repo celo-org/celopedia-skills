@@ -2,10 +2,11 @@
 
 Walks a user through reporting a bug or proposing a feature for the Celo
 developer tools — without leaving their editor — and **routes** it to the
-right repo. Default output is a GitHub **issue**; for small fixes to sources
-we can edit (this skill's reference files and the Celo docs), offer a **pull
-request** instead. Files via the GitHub CLI (`gh`), with a prefilled
-browser-form fallback when `gh` is unavailable.
+right repo. Default output is a drafted GitHub **issue**; for small fixes to
+this skill's reference files and the Celo docs, it can be a drafted **change**
+instead. The agent drafts; the user submits. Nothing is
+filed with the user's account on their behalf: the hand-off is a prefilled
+GitHub link the user opens and submits.
 
 Use this when the user says things like "report a bug", "request a feature",
 "something's wrong in the docs / this skill", "file an issue", or "give
@@ -18,8 +19,8 @@ ask the user to pick.
 
 | Feedback is about | Target repo | Default action |
 |---|---|---|
-| The Celopedia skill itself (its content / reference files) | `celo-org/celopedia-skills` | Issue; **offer a PR** for a small reference-file fix |
-| Celo docs (docs.celo.org) | `celo-org/docs` | Issue; **offer a PR** for a small doc fix |
+| The Celopedia skill itself (its content / reference files) | `celo-org/celopedia-skills` | Issue, or a proposed diff for a small reference-file fix |
+| Celo docs (docs.celo.org) | `celo-org/docs` | Issue, or a proposed diff for a small doc fix |
 | Celo Composer (scaffolding / templates) | `celo-org/celo-composer` | Issue |
 | x402 SDK / attribution tags / ERC-8021 | `celo-org/attribution-tags` | Issue |
 | x402 facilitator / gateway / payment infra | `celo-org/x402-facilitator` | Issue |
@@ -37,15 +38,9 @@ Routing hints:
 
 ## 2. Collect — fill the template
 
-First check whether the target repo already publishes its own issue forms and
-mirror them if so:
-
-```bash
-gh api "repos/<target>/contents/.github/ISSUE_TEMPLATE" -q '.[].name' 2>/dev/null
-```
-
-If that returns templates, follow their fields. Otherwise use the generic
-templates below — ask the user only for the fields that are still blank.
+If the target repo publishes its own issue forms (they show on
+`https://github.com/<target>/issues/new/choose`), mirror their fields.
+Otherwise use the generic templates below — ask the user only for the fields that are still blank.
 
 **Bug report**
 
@@ -64,7 +59,7 @@ templates below — ask the user only for the fields that are still blank.
 <tool + version, OS, network (mainnet / Celo Sepolia), links>
 
 ### Additional context
-<logs, screenshots, references>
+<error text and references, with nothing private in them>
 ```
 
 **Feature request**
@@ -85,74 +80,54 @@ templates below — ask the user only for the fields that are still blank.
 
 ## 3. Confirm — privacy gate (always)
 
-Before filing anything, show the user the drafted **title**, **body**, and the
+Before handing anything off, show the user the drafted **title**, **body**, and the
 **target repo**, and get explicit confirmation.
 
 The draft must be public-safe. Strip anything private into neutral phrasing:
+- No secrets: API keys, private keys, seed phrases, tokens or passwords.
+- No wallet addresses, proprietary code or raw logs unless the user chooses to include them.
 - No personal names ("a user reported" / "the partner team", not "X said").
 - No references to private calls, meetings, transcripts, or internal reviews.
 - No verbatim quotes from pasted source material.
 - No private dates (public dates like a release are fine).
 
-## 4. File — issue (default)
+## 4. Hand off — issue (default)
 
-```bash
-gh issue create \
-  --repo <target> \
-  --title "<title>" \
-  --body "<body>" \
-  --label bug        # or: enhancement — omit if the label doesn't exist on the repo
-```
-
-`gh issue create` prints the new issue URL — surface it to the user.
-
-## 5. File — pull request (small fixes only)
-
-Only for `celo-org/celopedia-skills` (this repo's reference files) and
-`celo-org/docs`, and only for small, unambiguous edits. This reuses the PR
-pattern from `.claude/skills/docs-watch/SKILL.md` and the README "Contributing"
-flow (check the current value → edit the file → bump the version → open a PR).
-
-```bash
-# from a checkout/fork of the target repo
-git checkout -b feedback/<short-slug>
-# apply the edit; for celopedia-skills, also bump `version` in
-# skills/celopedia-skill/SKILL.md if a reference file changed
-git commit -am "<summary>"
-git push -u origin feedback/<short-slug>
-gh pr create --repo <target> --base main \
-  --head <fork-owner>:feedback/<short-slug> \
-  --title "<summary>" --body "<what changed and why>"
-```
-
-For anything ambiguous or high-stakes (a contract address, a chain param,
-security-sensitive data) do **not** guess a fix — file an issue instead and
-describe observed-vs-expected.
-
-## 6. Fallback — no `gh` / not authenticated
-
-If `gh` is missing or `gh auth status` fails, don't block. Build a prefilled
-browser URL and hand it to the user to submit manually.
-
-```bash
-gh auth status   # if this fails, use the browser fallback
-```
-
-Prefilled new-issue link (URL-encode title and body):
+Build a prefilled new-issue link (URL-encode title and body) and give it to the
+user to open and submit themselves:
 
 ```
 https://github.com/<target>/issues/new?title=<url-encoded-title>&body=<url-encoded-body>
 ```
 
-If the repo has issue forms, point the user at the chooser instead:
+The link carries the whole draft, so anything in it reaches GitHub when the user opens it.
+
+Add `&labels=bug` or `&labels=enhancement` only if that label exists on the
+repo. If the repo has issue forms, give the user the chooser link and the
+drafted text to paste into the form:
 
 ```
 https://github.com/<target>/issues/new/choose
 ```
 
+A very long body can be too much for a browser link. In that case, give the
+user the title and body as text with the plain `issues/new` link.
+
+## 5. Hand off — change (small fixes only)
+
+Only for `celo-org/celopedia-skills` (this skill's reference files) and
+`celo-org/docs`, and only for small, unambiguous edits. Show the user the file,
+the current text and the proposed text as a short diff. The user opens the pull
+request from their own fork. For celopedia-skills, a reference-file change also
+bumps `version` in the skill's front matter.
+
+For anything ambiguous or high-stakes (a contract address, a chain param,
+security-sensitive data) do **not** guess a fix. Draft an issue instead that
+describes observed versus expected.
+
 ## Notes
 
-- One piece of feedback → one destination. If a report spans two tools, file
+- One piece of feedback → one destination. If a report spans two tools, draft
   the primary one and mention the other in the body.
-- Confirm the exact repo slug with `gh repo view <target>` if a file/route ever
-  looks stale — slugs can change.
+- If a target link returns 404, the repo slug may have changed. Say so and
+  point the user at `https://github.com/celo-org` to find the repo.
