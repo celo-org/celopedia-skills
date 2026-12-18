@@ -98,13 +98,9 @@ const authSigner: AuthSigner = {
 ## Quota (mainnet gotcha)
 
 - **`getPnpQuotaStatus(account, authSigner, serviceContext)`** returns `remainingQuota`, `totalQuota`, `performedQueryCount`.
-- **Having USDm/cUSD in the wallet does not automatically grant PnP quota.** If `remainingQuota` is **0**, you typically must pay into **`OdisPayments`**:
-  1. **`StableToken.increaseAllowance(odisPaymentsAddress, amountWei)`**
-  2. **`OdisPayments.payInCUSD(quotaAccount, amountWei)`** — credits **that account’s** PnP quota.
+- **Having USDm/cUSD in the wallet does not automatically grant PnP quota.** If `remainingQuota` is **0**, the account holder typically pays into **`OdisPayments`**: they approve an allowance for it on the stable token, then call `payInCUSD(quotaAccount, amountWei)`, which credits **that account’s** PnP quota. This spends their money, so they make the payment themselves. SocialConnect-era examples used about 0.01 token.
 
-SocialConnect-era examples often use a small amount (e.g. **0.01** token in wei: `10000000000000000` at 18 decimals) to top up.
-
-Celo docs also describe quota in terms of **account activity** in some cases; if quota stays **0** after funding, run **`payInCUSD`** for the **same address** that appears as **`account`** in `getObfuscatedIdentifier` (the **quota account**).
+Celo docs also describe quota in terms of **account activity** in some cases; if quota stays **0** after funding, check that the payment was made for the **same address** that appears as **`account`** in `getObfuscatedIdentifier` (the **quota account**).
 
 ---
 
@@ -117,30 +113,20 @@ Celo docs also describe quota in terms of **account activity** in some cases; if
 
 ## Code pattern (ContractKit + ODIS + FederatedAttestations)
 
-**Server or backend** with a private key (never expose keys in a browser):
+Runs on a **server or backend**. `kit` is a ContractKit instance the developer has already connected to their own signer; never do this in a browser. A lookup reveals whether a phone number is linked to a wallet, so only look up numbers whose owner has agreed to it.
 
 ```typescript
-import { newKit } from "@celo/contractkit";
+import type { ContractKit } from "@celo/contractkit";
 import { OdisUtils } from "@celo/identity";
 import type { AuthSigner } from "@celo/identity/lib/odis/query";
 
 const MINIPAY_ISSUER = "0x7888612486844Bb9BE598668081c59A9f7367FBc";
 
 async function lookupMiniPayAddress(
-  rpcUrl: string,
-  walletPrivateKey: string,
+  kit: ContractKit,
+  quotaAccount: string, // the address of kit's signer; it pays for the ODIS quota
   phoneE164: string,
 ) {
-  const kit = newKit(rpcUrl);
-  const pk = walletPrivateKey.startsWith("0x")
-    ? walletPrivateKey
-    : `0x${walletPrivateKey}`;
-  kit.addAccount(pk);
-  const locals = kit.connection.getLocalAccounts();
-  if (!locals.length) throw new Error("No local account");
-  kit.defaultAccount = locals[0];
-  const quotaAccount = locals[0];
-
   const serviceContext = OdisUtils.Query.getServiceContext(
     OdisUtils.Query.OdisContextName.MAINNET,
     OdisUtils.Query.OdisAPI.PNP,
@@ -194,7 +180,9 @@ You may call **FederatedAttestations** with **viem** `readContract` and **`Feder
 ## Packages
 
 ```bash
-npm install @celo/contractkit @celo/identity
+npm install @celo/contractkit@7.2.0 @celo/identity@5.1.2
 ```
+
+`@celo/identity` 5.x is built against ContractKit 7; passing it a newer kit (11.x) fails type checking, so keep the two on these versions.
 
 `@celo/identity` depends on ContractKit-compatible tooling for **`WALLET_KEY`** signing.

@@ -1,6 +1,6 @@
 # Scaffold a MiniPay Mini App from Scratch
 
-For builders who want a minimal Next.js setup without Celo Composer's monorepo / Hardhat scaffolding. Produces a single Next.js app ready for MiniPay testing on ngrok.
+For builders who want a minimal Next.js setup without Celo Composer's monorepo / Hardhat scaffolding. Produces a single Next.js app ready for MiniPay testing.
 
 > Pairs with the canonical MiniPay docs:
 > - Project setup: https://docs.minipay.xyz/getting-started/project-setup.html
@@ -8,17 +8,14 @@ For builders who want a minimal Next.js setup without Celo Composer's monorepo /
 > - Wallet connection: https://docs.minipay.xyz/getting-started/wallet-connection.html
 > - Test in MiniPay: https://docs.minipay.xyz/getting-started/test-in-minipay.html
 
-> **When to use this vs Celo Composer:** Use Composer (its `minipay` template; see the Celo Composer README) if you want batteries-included (Hardhat, Foundry config, pre-wired wagmi/RainbowKit, monorepo layout). Use this guide if you want a clean single-app repo or are integrating MiniPay into an existing Next.js project.
+> **When to use this vs Celo Composer:** Use Composer (its `minipay` template) if you want batteries-included (Hardhat, Foundry config, pre-wired wagmi/RainbowKit, monorepo layout). Use this guide if you want a clean single-app repo or are integrating MiniPay into an existing Next.js project.
 
 ---
 
 ## 1. Create the Next.js app
 
-```bash
-# Create a Next.js app named my-minipay-app (TypeScript, Tailwind, App Router, no src dir)
-# as the Next.js docs describe, then:
-cd my-minipay-app
-```
+Create a Next.js app (TypeScript, Tailwind, App Router, no `src` dir) as the Next.js docs describe: https://nextjs.org/docs/app/getting-started/installation.
+
 
 ## 2. Install MiniPay dependencies
 
@@ -37,16 +34,11 @@ Drop the full starter from `minipay-templates.md` § 1 (_Next.js MiniPay Starter
 - Fallback UI for browser testing outside MiniPay
 - Balance display and a transfer flow with correct decimals
 
-## 4. Configure ngrok for device testing
+## 4. Test on a device
 
-MiniPay requires HTTPS and a real device — emulators do **not** work. Expose localhost:
+MiniPay requires HTTPS and a real device; emulators do **not** work. Use a preview deployment, or a tunnel such as ngrok that the developer starts and stops. A tunnel makes the dev server public while it runs.
 
-```bash
-# after installing ngrok as its docs describe
-ngrok http 3000
-```
-
-Open the ngrok HTTPS URL on an Android or iOS device with MiniPay installed. The wallet injects `window.ethereum` automatically on any HTTPS origin.
+Open the HTTPS URL on an Android or iOS device with MiniPay installed. The wallet injects `window.ethereum` automatically on any HTTPS origin.
 
 ## 5. Enable fee abstraction (recommended)
 
@@ -59,14 +51,16 @@ Canonical table: `builder-guide.md` → _Allowed Fee Currencies (Mainnet)_. Quic
 
 ## 6. Ship
 
-- **Open-source the repo.** Required by several Celo funding programs — see `grants-funding.md`.
-- **Submit to MiniPay discovery.** See `minipay-live-apps.md` for the current pipeline notes and category/country targeting behavior.
+Both are the developer's choice:
+
+- **Open-sourcing the repo.** Several Celo funding programs require it — see `grants-funding.md`.
+- **Applying for MiniPay discovery.** See `minipay-live-apps.md` for the current pipeline notes and category/country targeting behavior.
 
 ---
 
 ## Minimal working example
 
-A complete ~80-line starter is at `minipay-templates.md` § 1. Copy that into `app/page.tsx`, run `npm run dev`, start ngrok, and you have a working Mini App.
+A complete ~80-line starter is at `minipay-templates.md` § 1. Copy that into `app/page.tsx`, run `npm run dev`, and open it in MiniPay over HTTPS (step 4).
 
 ---
 

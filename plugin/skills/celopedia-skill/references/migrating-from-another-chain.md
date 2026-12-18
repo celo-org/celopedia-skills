@@ -212,7 +212,7 @@ Ordered. Confirm each group with the user before writing.
 
 Celo Sepolia (`11142220`), RPC `https://forno.celo-sepolia.celo-testnet.org`, faucets in `network-info.md` → _Testnet Faucets_.
 
-Deploy, verify, then assert the things a fork cannot tell you:
+Once the developer has deployed there, check the things a fork cannot tell you:
 
 1. A tx with `feeCurrency` set to a stablecoin adapter debits gas **in the token, not CELO**.
 2. A contract with a flag-setting `receive()` fires on the native path and **not** on `IERC20(CELO).transfer()` (§3.2 break 3).
@@ -228,7 +228,7 @@ Moving is the floor. These are the reasons to stay:
 - **Fee abstraction** — users transact holding only stablecoins. `builder-guide.md`.
 - **MiniPay** — 20M+ wallet activations, distribution to emerging markets. `minipay-guide.md`, and `minipay-requirements.md` for the listing checklist.
 - **Mento local stablecoins** — 15+ local currencies (KESm, NGNm, GHSm, ZARm, COPm, PHPm…). Nothing equivalent on Lisk. `defi-protocols.md`.
-- **Grants**: `grants-funding.md`, and always check `prezenti.xyz` live.
+- **Grants**: `grants-funding.md`; current rounds are on prezenti.xyz.
 
 ---
 

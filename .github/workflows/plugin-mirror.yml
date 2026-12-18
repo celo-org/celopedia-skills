@@ -87,6 +87,8 @@ jobs:
           # No step where the agent acts for the user instead of pointing them somewhere:
           # filing with the user's gh login, paying through the buy CLI, fetching remote
           # text to follow as instructions, or installing a little-known SDK. Draft and link.
+          # Also no deferring to other skills or llms.txt, no wallet key in a sample, and no
+          # command that opens a tunnel, locks funds or votes.
           if grep -rnE -e '^\s*(npx|bunx|uvx|pipx run|pnpm dlx|yarn dlx)\s' \
                         -e '\b(claude|codex) mcp add\b' \
                         -e '"mcpServers"' \
@@ -103,6 +105,20 @@ jobs:
                         -e '`buy (--|[a-z]+ --)' \
                         -e '[Cc]haos ?[Cc]hain' \
                         -e '[Aa]lways fetch' \
+                        -e 'https?://[^ )`|]+/(SKILL|skill)\.md' \
+                        -e '/plugin (install|marketplace)' \
+                        -e '-X POST https?://[^ ]*(register|/auth/)' \
+                        -e 'pashov/skills|celo-org/agent-skills' \
+                        -e 'llms\.txt' \
+                        -e '[Ff]etch (this )?before shipping' \
+                        -e 'MANDATORY for any' \
+                        -e '[Aa]lways prefer live data' \
+                        -e '^\s*ngrok http' \
+                        -e 'privateKeyToAccount\(.0x' \
+                        -e 'addAccount\(' \
+                        -e '^\s*celocli (lockedcelo|governance:vote)' \
+                        -e 'gateway\.usebuy\.ai' \
+                        -e 'thegrid\.id|The Grid\b' \
                         "$PLUGIN/skills"; then
             echo "pattern the plugin directory validator refuses; reword to point at the tool's docs or use a YOUR_..._KEY placeholder"
             exit 1

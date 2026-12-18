@@ -1,36 +1,12 @@
 # Celo Documentation Map
 
-> Source: https://docs.celo.org/llms.txt
-> OpenAPI Spec: https://docs.celo.org/api-reference/openapi.json — **404 as of 2026-10-19**
-> (pre-existing, not something this run's restructuring caused; flagged, not otherwise acted on).
+> Source: https://docs.celo.org
 > Last updated: 2026-12-07
 
 Use this to find the right documentation page for any topic. Links go directly to docs.celo.org.
 
-> **Third restructuring in two months.** docs.celo.org renamed `infra-partners/*` to
-> `operate/*` and folded `specs/*` into `operate/specification/*` around 2026-08-24–09-10 (that
-> rename is stable and reflected below). On **2026-10-06** it renamed `home/*` to `learn/*` and
-> merged `build-on-celo/*` + `tooling/*` into a single `build/*` tree (AI/agent pages moved to
-> `build/agents/*`, everything else under `tooling/*` moved to `build/tools/*`). Sometime between
-> **2026-10-16 and 2026-10-19**, it renamed `contribute-to-celo/*` to `contribute/*`, caught on
-> the 2026-10-19 run — see the Contributing section below. **2026-10-26:** nine pages
-> added (not a restructuring) — three under `build/agents/*` (AI Resources, Give Your Agent a
-> Wallet and Test Funds, AskBots) and six under `build/tools/libraries-sdks/contractkit/*` (see
-> those sections below). **2026-11-02:** one page added — "Sponsor gas with Pimlico on
-> Celo" under `build/tools/wallets/pimlico` (see Build — Tools: Wallets below). **2026-11-16:**
-> one page added — "x402: Add Celo to your endpoint" under
-> `build/agents/x402-add-celo` (see Build — Agents below). **New on 2026-11-23:** two pages
-> added — "buy: Pay for APIs from an agent" under `build/agents/buy` (see Build — Agents below)
-> and "Pinax" under `build/tools/indexers/pinax` (see Build — Tools: Infrastructure below).
-> **New on 2026-12-07:** two more Build — Agents pages — "Agentic DeFi on Celo"
-> (`build/agents/defi`) and "Altana: Agent Wallets with Onchain Limits" (`build/agents/altana`),
-> both confirmed live (200) — see Build — Agents below. Also on 2026-12-07: two previously-tracked
-> standalone pages are gone from the live sitemap, each now 308-redirecting into an anchor on a
-> different existing page rather than 404ing — "Build with Farcaster" (`build/build-with-farcaster`
-> → `build/quickstart#farcaster-miniapp`) and "Introduction to SocialConnect"
-> (`build/build-on-socialconnect` → `build/build-with-self#self-connect`). Dropped as standalone
-> rows below; their content now lives inline on the pages they redirect to. Every URL below
-> reflects the **2026-12-07** structure.
+> Pages moved in 2026: `infra-partners/*` is now `operate/*`, `home/*` is `learn/*`,
+> `build-on-celo/*` and `tooling/*` are `build/*`, and `contribute-to-celo/*` is `contribute/*`.
 
 ---
 
@@ -164,30 +140,10 @@ Use this to find the right documentation page for any topic. Links go directly t
 | AI Agent Examples | https://docs.celo.org/build/agents/usecases |
 | Attribution Tags | https://docs.celo.org/build/agents/attribution-tags |
 
-> **New since the 2026-10-05 run: Agent Vault** (added 2026-10-15) — let an agent pay at online
-> checkouts and sign in to websites via MCP server, SDK, or HTTP API, using mock tokens instead
-> of real card numbers and passwords. **New on 2026-10-26:** AI Resources, Give Your Agent a
-> Wallet and Test Funds, and an official AskBots page — docs.celo.org now documents AskBots
-> directly (the askbots.ai-sourced content in `ai-agents.md` is unchanged and still the fuller
-> reference). **New on 2026-11-16: "x402: Add Celo to your endpoint"** — how to accept
-> USDC/USDT/USA₮ on Celo from an existing x402 endpoint by adding Celo offers and the Celo
-> facilitator alongside an already-supported network; distinct from the existing "x402: Get your
-> endpoint discovered" page. **New on 2026-11-23: "buy: Pay for APIs from an agent"** — a CLI/x402
-> payment client (`buy`) that lets an AI agent or CLI pay for HTTP APIs, data, and compute in
-> stablecoins on Celo. The standalone "Agent Skills" page remains removed. **New on 2026-12-07:
-> "Altana: Agent Wallets with Onchain Limits"** — a self-custodial agent wallet on Celo with a
-> session key whose spend cap, contract allowlist, and expiry are enforced onchain; and
-> **"Agentic DeFi on Celo"** — lets an agent quote/settle FX between local stablecoins on Textile,
-> swap on Uniswap, and lend on Aave or Morpho on Celo, paying gas in whichever stablecoin it holds.
-
 ## Build — MiniPay
 
-> **Consolidated.** The 5 separate pages this map previously tracked under
-> `build-on-celo/build-on-minipay/*` (overview, quickstart, code-library, deeplinks, ngrok-setup)
-> are gone — only a single overview page remains in the live sitemap. If you need the
-> quickstart/code-library/deeplinks content, it likely now lives inline on this one page or has
-> moved to `docs.minipay.xyz` exclusively (that source was blocked this run — see
-> `minipay-docs-map.md`).
+> One MiniPay overview page remains on docs.celo.org; the detailed pages are on docs.minipay.xyz
+> (see `minipay-docs-map.md`).
 
 | Topic | URL |
 |-------|-----|

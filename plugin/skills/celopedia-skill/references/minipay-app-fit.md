@@ -13,7 +13,7 @@
 
 ## What MiniPay Is Looking For
 
-MiniPay publishes the kinds of Mini Apps it is prioritizing, and where it is heading, in its quarterly updates on the Celo forum. **Check the [latest MiniPay update](https://forum.celo.org/search?q=%22MiniPay%20Update%22%20%40opera_minipay%20order%3Alatest) before recommending a category**; that search always returns the newest one first. Do not steer a builder toward a category from memory.
+MiniPay publishes the kinds of Mini Apps it is prioritizing, and where it is heading, in its quarterly updates on the Celo forum. The builder can read the current priorities in the [latest update](https://forum.celo.org/search?q=%22MiniPay%20Update%22%20%40opera_minipay%20order%3Alatest) (newest first). This file does not list them, so say that rather than naming a category as a priority.
 
 > ⚠️ **DeFi apps (lending, borrowing, savings and similar) are for projects with a long-term background in DeFi only**, to ensure the highest quality and security for users. They must also hold the licenses required in every market they operate in and provide their own liquidity. If that does not describe the builder, recommend something else.
 
@@ -160,7 +160,7 @@ Use your total score to understand what to do next.
 |-------------|----------|------------|
 | **8–10** | 🟢 **Tier 1 — Build now** | Strong fit. MiniPay Discovery should be your primary distribution target. Get a Celo team review before submitting. |
 | **5–7** | 🟡 **Tier 2 — Build, fix the gaps** | Good fit but one or two dimensions are weak. Find your lowest score, fix that specific gap, then re-evaluate. |
-| **3–4** | 🟠 **Tier 3 — Validate before committing** | Partial fit. Test with real users via ngrok before building further, and get community feedback in the Celo Discord or the weekly office hours first. |
+| **3–4** | 🟠 **Tier 3 — Validate before committing** | Partial fit. Test with real users on a preview deployment before building further, and get community feedback in the Celo Discord or the weekly office hours first. |
 | **0–2** | 🔴 **Tier 4 — Wrong channel for now** | Structural mismatch with MiniPay. Pivot the concept or choose a different channel. |
 
 ---

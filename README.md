@@ -40,7 +40,7 @@ asking "what skills are available?".
 ## What it does
 
 ### Ecosystem Intelligence
-Search 6,300+ crypto products via The Grid, find competitors, analyze vertical saturation, and discover what's deployed on Celo vs other EVM chains.
+A curated directory of what's deployed on Celo, for finding competitors and analyzing vertical saturation, with DefiLlama for per-chain DeFi data.
 
 ### Builder Assistant
 Foundry/Hardhat configs for Celo, fee abstraction implementation, SDK selection guide (Viem, Wagmi, ContractKit, Thirdweb), deployment and verification workflows, and ERC-8021 attribution tags for impact tracking.
@@ -91,11 +91,9 @@ Once installed, the skill activates automatically. Just describe what you need:
 
 | Source | What | Auth |
 |--------|------|------|
-| [The Grid](https://beta.node.thegrid.id/graphql) | 6,300+ crypto products, live ecosystem data | None (public) |
 | [docs.celo.org](https://docs.celo.org) | Contract addresses, network info, documentation | None |
 | [DefiLlama](https://defillama.com/chain/Celo) | TVL data (linked, not embedded) | None |
 | [Carbon DeFi](https://docs.carbondefi.xyz) | Contract addresses, MCP server, strategy patterns | None |
-| [celo-org/agent-skills](https://github.com/celo-org/agent-skills) | SDK patterns, code examples | None |
 
 ## Structure
 
@@ -116,10 +114,9 @@ CI (`plugin-mirror.yml`) checks that the mirror matches, that the `plugin.json` 
 | [`network-info.md`](skills/celopedia-skill/references/network-info.md) | Chain IDs, RPCs, explorers, fee currencies, RPC limits |
 | [`contracts.md`](skills/celopedia-skill/references/contracts.md) | 150+ verified contract addresses |
 | [`ecosystem.md`](skills/celopedia-skill/references/ecosystem.md) | 30+ DeFi protocols, infra, MiniPay apps |
-| [`the-grid-skill.md`](skills/celopedia-skill/references/the-grid-skill.md) | 9 GraphQL query templates for The Grid |
 | [`grants-funding.md`](skills/celopedia-skill/references/grants-funding.md) | Grant programs; points users to prezenti.xyz for current status |
 | [`docs-map.md`](skills/celopedia-skill/references/docs-map.md) | Full `docs.celo.org` sitemap (~150 pages) |
-| [`live-data-sources.md`](skills/celopedia-skill/references/live-data-sources.md) | DefiLlama, The Grid, RPC, Celoscan, Blockscout, Mondo, Forum and growthepie APIs |
+| [`live-data-sources.md`](skills/celopedia-skill/references/live-data-sources.md) | DefiLlama, RPC, Celoscan, Blockscout, Mondo, Forum and growthepie APIs |
 
 ### Builder Assistant
 

@@ -3,7 +3,7 @@
 > Sources: https://www.prezenti.xyz (grant pools), https://celo-devs.beehiiv.com/subscribe (program announcements), https://docs.celo.org/build/fund-your-project
 > Last updated: 2026-12-17. Prezenti entries were checked against prezenti.xyz and its Anchor and Frontier forms on 2026-11-03. The Agents Open for Business hackathon entry was moved to Past Programs on 2026-12-17. `celopg.eco/programs` no longer lists programs (it returns 404), so it is not a source.
 
-> ⚠️ **Live data required.** Dates, amounts and eligibility change. **Send the user to `https://www.prezenti.xyz` and the application forms it links to confirm current status**, and point builders to the Celo Devs newsletter for hackathons and new programs. The tables below are a cached reference.
+> Dates, amounts and eligibility change. **Send the user to `https://www.prezenti.xyz` and the application forms it links to confirm current status**, and point builders to the Celo Devs newsletter for hackathons and new programs. The tables below are a cached reference.
 
 ---
 
@@ -63,7 +63,7 @@
 
 ## Grant Matchmaking Guide
 
-> **Before you apply:** add [attribution tags](attribution-tags.md) to your transactions as early as possible. Celo tracks ecosystem impact via ERC-8021 attribution data and will use it for future reward distribution — programs that reward on-chain usage can only credit what's attributable.
+> **Optional:** [attribution tags](attribution-tags.md) identify which app sent a transaction. A program that rewards on-chain usage can only count transactions it can attribute.
 
 | Building… | Recommended Program |
 |-----------|---------------------|

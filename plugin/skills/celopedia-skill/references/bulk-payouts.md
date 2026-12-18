@@ -169,7 +169,7 @@ pool** over a **fixed amount per head** when the funding source can fluctuate.
 - [ ] Dry run on Celo Sepolia (chain ID `11142220`) with the real list shape
 - [ ] Idempotency key per `(period, recipient)`; tx hash persisted before broadcast
 - [ ] Treasury spend cap enforced independently of the payout logic
-- [ ] ERC-8021 attribution suffix added — see `attribution-tags.md`
+- [ ] Optional: ERC-8021 attribution suffix — see `attribution-tags.md`
 
 ---
 

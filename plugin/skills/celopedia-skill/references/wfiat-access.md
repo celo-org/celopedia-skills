@@ -4,8 +4,8 @@
 > Textile RFQ API, LI.FI, GeckoTerminal / DexScreener, Aave v3 Pool (Celo)
 > Last verified: 2026-10-21
 >
-> **Liquidity figures change daily — sometimes hourly.** Re-run the commands in _Re-verify_ before
-> telling a builder a route works for a given size. Addresses are in `contracts.md`.
+> **Liquidity figures change daily, sometimes hourly.** The figures below are from that date. Addresses are in
+> `contracts.md`.
 
 The six Ripio wFIAT tokens (wARS, wBRL, wMXN, wCOP, wPEN, wCLP) share one address on every EVM chain
 and have 18 decimals. Getting them **on Celo** is uneven: two are easy, one is Textile-only, and three
@@ -70,7 +70,7 @@ chain is under ~$8k with near-zero volume — tell builders to use small amounts
 ### Ripio Ramps API (businesses)
 
 REST API (OAuth2) for companies embedding on/off-ramps for their own customers; same four countries and
-same per-customer KYC. Access via https://platform.ripio.com. For hackathons, use the widget URL instead.
+same per-customer KYC. Access via https://platform.ripio.com.
 Docs: https://docs.ripio.com/ramps-api/overview/introduction
 
 ### Ripio app (retail exchange)
@@ -124,8 +124,7 @@ Across has no Celo routes. Full list: https://docs.celo.org/build/tools/bridges/
 ## Yield on wFIAT
 
 No protocol on Celo pays meaningful yield on any wFIAT today (Aave v3 Celo reserves checked via
-`getReservesList`; no Morpho markets; CapyFi has no code on Celo). Don't point builders to a Celo yield
-venue for wFIAT — re-run the Aave / CapyFi checks in _Re-verify_ before saying otherwise.
+`getReservesList`; no Morpho markets; CapyFi has no code on Celo). Checked 2026-10-21.
 
 ---
 
@@ -136,28 +135,11 @@ The hosted Celo facilitator lists **all six wFIAT** as Permit2 assets, with the 
 
 ---
 
-## Re-verify
+## Where the figures came from
 
-```bash
-# x402 assets
-curl -s https://api.x402.celo.org/supported | jq -r '[.kinds[]|select(.network=="eip155:42220")|.extra.supportedAssets[]|"\(.symbol):\(.assetTransferMethod)"]|unique|join(" ")'
-
-# Ripio Ramp countries and Celo tokens per country
-curl -s https://ramp.ripio.com/api/countries | jq -r '.countries[].code'
-curl -s https://ramp.ripio.com/api/countries/AR/networks
-
-# Textile Celo depth (sellToken -> buyToken, maxSellAmount in sellToken base units)
-curl -s "https://api.textilecredit.com/v2/rfq/levels?chainId=42220" | jq -r '.data.pairs[] | "\(.sellToken) -> \(.buyToken) max=\(.maxSellAmount)"'
-
-# DEX pools for a token on Celo
-curl -s https://api.geckoterminal.com/api/v2/networks/celo/tokens/0x0dc4f92879b7670e5f4e4e6e3c801d229129d90d/pools
-
-# Same-chain route USDT -> wARS (10 USDT)
-curl -s "https://li.quest/v1/quote?fromChain=42220&toChain=42220&fromToken=0x48065fbBE25f71C9282ddf5e1cD6D6A887483D5e&toToken=0x0dc4f92879b7670e5f4e4e6e3c801d229129d90d&fromAmount=10000000&fromAddress=0x000000000000000000000000000000000000dEaD" | jq '{tool, toAmount: .estimate.toAmount}'
-
-# Aave v3 Celo reserves (no wFIAT expected) — returns the reserve address list
-curl -s -X POST https://forno.celo.org -H 'content-type: application/json' -d '{"jsonrpc":"2.0","id":1,"method":"eth_call","params":[{"to":"0x3E59A31363E2ad014dcbc521c4a0d5757d9f3402","data":"0xd1946dbc"},"latest"]}'
-
-# CapyFi on Celo? (empty "0x" = not deployed)
-curl -s -X POST https://forno.celo.org -H 'content-type: application/json' -d '{"jsonrpc":"2.0","id":1,"method":"eth_getCode","params":["0x0b9af1fd73885aD52680A1aeAa7A3f17AC702afA","latest"]}'
-```
+- x402 assets: the facilitator's public `/supported` list (`https://api.x402.celo.org/supported`)
+- Ripio Ramp countries and tokens: `https://ramp.ripio.com/api/countries`
+- Textile depth: Textile's public RFQ levels
+- DEX pools: GeckoTerminal's Celo pages
+- Same-chain routes: LI.FI quotes
+- Aave and CapyFi: reads of the Aave v3 Pool's reserve list and CapyFi's contract address on Celo

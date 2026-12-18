@@ -14,13 +14,13 @@ A working 402 endpoint on Celo is invisible until (1) its 402 response describes
 
 | Index | Entry | Requirement / caveat |
 |-------|-------|----------------------|
-| **agent402.tools** | 1. Publish a service manifest at `/.well-known/x402` on a stable HTTPS origin. 2. `POST https://agent402.tools/api/index/register` with `{"origin":"https://api.you.com"}` | Free, no account. Each crawl fetches `/.well-known/x402` plus `openapi.json`; without a manifest an origin is accepted only if it is in Coinbase's Bazaar or its openapi carries a payment extension, so a Celo-only origin needs the manifest. Re-crawled every 30 min; ranks by health. Lists Celo. |
+| **agent402.tools** | 1. Publish a service manifest at `/.well-known/x402` on a stable HTTPS origin. 2. The seller registers that origin with agent402's index (see agent402.tools) | Free, no account. Each crawl fetches `/.well-known/x402` plus `openapi.json`; without a manifest an origin is accepted only if it is in Coinbase's Bazaar or its openapi carries a payment extension, so a Celo-only origin needs the manifest. Re-crawled every 30 min; ranks by health. Lists Celo. |
 | **Coinbase x402 discovery (Bazaar)** | Indexed after a paid call settles through **Coinbase's** facilitator. Only the CDP SDK's `createX402Server` (TypeScript) declares discovery automatically; with the bare `@x402/*` packages (as in the snippet below) or Python, register the Bazaar extension and declare it per route yourself | Coinbase's facilitator settles on Base, Polygon, Arbitrum, Monad, World, Solana (testnets: Base Sepolia, World Sepolia, Solana Devnet) — **not on Celo**. Whether a Celo offer listed next to a settled one is shown is not documented. Listings with no settlement for 30 days are removed. |
-| **x402scan** | Web form at `https://www.x402scan.com/resources/register`, or the API (`POST /api/x402/registry/register`, `/register-origin`, SIWX-authenticated) | Added if the URL returns a valid challenge; accepts **Base and Solana** resources only (`SUPPORTED_CHAINS = [BASE, SOLANA]`), so Celo-only endpoints are rejected. |
+| **x402scan** | Web form at `https://www.x402scan.com/resources/register`, or its wallet-authenticated API | Added if the URL returns a valid challenge; accepts **Base and Solana** resources only (`SUPPORTED_CHAINS = [BASE, SOLANA]`), so Celo-only endpoints are rejected. |
 | **8004scan** | Register an ERC-8004 identity on Celo; list endpoints under `services`, set `x402Support: true` in the registration file | Registry addresses and flow: `ai-agents.md` → ERC-8004, docs `/build/agents/8004`. |
 | **buy catalog (usebuy.ai)** | Listing request via the buy-skill issue form `https://github.com/celo-org/buy-skill/issues/new/choose` | Curated; needs origin, description, price, networks, tokens. |
 
-Key consequence for advice: an endpoint that accepts only Celo cannot appear in Coinbase's index or on x402scan today. Recommend **agent402.tools + ERC-8004 + a self-describing 402** as the baseline. Add a second offer on a network those indexes support (for example Base via Coinbase's facilitator, alongside Celo via `api.x402.celo.org`) only if the builder specifically needs the Coinbase or x402scan surfaces, and don't promise that the Celo offer will be displayed there.
+Consequence: an endpoint that accepts only Celo cannot appear in Coinbase's index or on x402scan today. The places that accept a Celo-only endpoint are agent402.tools, 8004scan (through an ERC-8004 identity) and the buy catalog. A second offer on a network those indexes support (for example Base via Coinbase's facilitator, alongside Celo via `api.x402.celo.org`) makes an endpoint eligible for Coinbase's index and x402scan; whether the Celo offer is shown there is not documented.
 
 ---
 
@@ -30,7 +30,7 @@ Key consequence for advice: an endpoint that accepts only Celo cannot appear in 
 // Celo mainnet. npm i express @x402/express @x402/core @x402/evm @x402/extensions
 import express from "express";
 import { paymentMiddleware, x402ResourceServer } from "@x402/express";
-import { HTTPFacilitatorClient } from "@x402/core/server";
+import { HTTPFacilitatorClient, type RoutesConfig } from "@x402/core/server";
 import { ExactEvmScheme } from "@x402/evm/exact/server";
 import { bazaarResourceServerExtension, declareDiscoveryExtension } from "@x402/extensions/bazaar";
 
@@ -45,7 +45,7 @@ const server = new x402ResourceServer(facilitator)
   .register("eip155:42220", new ExactEvmScheme())
   .registerExtension(bazaarResourceServerExtension);
 
-const routes = {
+const routes: RoutesConfig = {
   "GET /weather": {
     accepts: {
       scheme: "exact", network: "eip155:42220", payTo: "0xSellerPayout",
@@ -54,7 +54,6 @@ const routes = {
     description: "Current weather for a city",   // ≤ 500 chars, written for an agent deciding whether to call
     mimeType: "application/json",
     extensions: declareDiscoveryExtension({
-      method: "GET",
       input: { city: "Lagos" },
       inputSchema: { properties: { city: { type: "string" } }, required: ["city"] },
       output: { example: { city: "Lagos", tempC: 31, sky: "haze" } },
@@ -67,7 +66,7 @@ app.get("/weather", (req, res) => res.json({ city: req.query.city, tempC: 31, sk
 app.listen(3000);
 ```
 
-Resulting 402 (abridged): `resource.description`, `accepts[]`, and `extensions.bazaar.info = { input: { type: "http", method: "GET", queryParams: { city: "Lagos" } }, output: { type: "json", example: {...} } }` plus a generated `schema`. For `POST` routes pass `method: "POST"`, `bodyType: "json"`, and the example body as `input`.
+Resulting 402 (abridged): `resource.description`, `accepts[]`, and `extensions.bazaar.info = { input: { type: "http", method: "GET", queryParams: { city: "Lagos" } }, output: { type: "json", example: {...} } }` plus a generated `schema`. The method comes from the route key. For `POST` routes pass `bodyType: "json"` and the example body as `input`.
 
 Gotchas:
 - No `extensions` block in the 402 → `registerExtension(bazaarResourceServerExtension)` missing, or the route has no `extensions` entry.
@@ -76,29 +75,25 @@ Gotchas:
 
 ---
 
-## Registration commands
+## Where the seller registers
 
-```bash
-# agent402.tools (free; publish https://api.you.com/.well-known/x402 first; re-crawled every 30 min)
-curl -X POST https://agent402.tools/api/index/register \
-  -H 'content-type: application/json' \
-  -d '{"origin":"https://api.you.com"}'
-```
+Each listing is public and is the seller's decision.
 
+- **agent402.tools** (free): the seller publishes `/.well-known/x402` on its origin first, then registers that origin with agent402's index; re-crawled every 30 min.
 - agent402 status check: `https://agent402.tools/api/index?seller=<your origin>`.
-- **x402scan**: web form `https://www.x402scan.com/resources/register`, or the SIWX-authenticated `POST /api/x402/registry/register` (Base/Solana resources only).
-- **Coinbase index**: settle one paid call through Coinbase's facilitator on a network it supports, keep the Celo offer in `accepts`, repeat at least every 30 days.
+- **x402scan**: web form `https://www.x402scan.com/resources/register` (Base/Solana resources only).
+- **Coinbase index**: lists an endpoint after a paid call settles through Coinbase's facilitator on a network it supports, and drops it after 30 days without one.
 - **8004scan**: ERC-8004 registration on Celo (Identity Registry `0x8004A169FB4a3325136EB29fA0ceB6D2e539a432`, Reputation Registry `0x8004BAa17C55a88189AE136b182e5fdA19dE9b63`); registration file `type: https://eips.ethereum.org/EIPS/eip-8004#registration-v1` with `services[]` and `x402Support: true`.
 - **buy catalog**: issue form (link above).
 
 ---
 
-## Checklist to hand a project
+## Checklist for a seller
 
 1. 402 carries `extensions.bazaar` with a ≤ 500-char description, example input, input schema, example output.
 2. Origin is public and answers 402 to an unauthenticated request.
-3. Service manifest published at `/.well-known/x402`, then the origin registered on agent402.tools.
-4. ERC-8004 identity on Celo with `services` + `x402Support: true`.
-5. Listing request opened for the buy catalog.
+3. Service manifest published at `/.well-known/x402`.
+4. Optional: listings on agent402.tools and in the buy catalog.
+5. Optional: an ERC-8004 identity on Celo with `services` + `x402Support: true`.
 6. Optional: a second offer on Base (or another supported network) for Coinbase's index and x402scan.
-7. Attribution tags on every transaction the seller sends (`attribution-tags.md`).
+7. Optional: attribution tags on transactions the seller sends (`attribution-tags.md`).

@@ -1,6 +1,6 @@
 # Celo Builder Guide
 
-> Sources: docs.celo.org, celo-org/agent-skills
+> Source: docs.celo.org
 
 Essential knowledge for building on Celo. Covers what's different from Ethereum, common gotchas, and Celo-specific patterns.
 
@@ -164,6 +164,8 @@ const gasPrice = await publicClient.request({
 
 ## Contract Verification
 
+Verification publishes the contract's source code permanently, so it is the developer's decision and they run it with their own key.
+
 ### Celoscan (Etherscan V2 unified API)
 
 Celoscan no longer issues its own API keys. Etherscan unified all family explorers under one V2 API and one key. Use an Etherscan key (free at https://etherscan.io/myapikey) for Celoscan, Basescan, Arbiscan, Optimistic Etherscan, etc.
@@ -206,14 +208,9 @@ one explorer, and Blockscout picks it up automatically. Useful when you want
 the verification to outlive any single explorer, or when you deployed from
 Remix and never had a local build.
 
-```bash
-curl -X POST "https://sourcify.dev/server/verify" \
-  -F "address=0xYOUR_ADDRESS" \
-  -F "chain=42220"
-```
+Sourcify takes the contract address, the chain ID (`42220`), the contract source and the compiler's
+`metadata.json`, through its web page (https://sourcify.dev) or API.
 
-Attach two more multipart fields, `files[0]` and `files[1]`, as file uploads (curl's `-F` with an
-at-sign before the path): the contract source and the compiler's `metadata.json`.
 
 The `metadata.json` is the compiler output — Sourcify matches its hash against
 the deployed bytecode, so the match is exact rather than a recompile guess.
@@ -314,7 +311,7 @@ Celo migrated from L1 to L2 on March 26, 2025 (block 31,056,500). Old tutorials 
 
 ### 8. `eth_getLogs` — 5,000 Block Range Limit
 
-Forno mainnet rejects `eth_getLogs` when `toBlock - fromBlock` is more than 5,000, with error `-32602 query exceeds range, retry smaller (max block range 5000, …)`. Any indexer or event-history feature must paginate. See `network-info.md` → _RPC Limits & Gotchas_ for the chunked viem workaround, and for two routes through buy: SQD streams a long range in one request with no payment, and Chainstack takes up to 2,000 chunked calls in one $0.01 batch.
+Forno mainnet rejects `eth_getLogs` when `toBlock - fromBlock` is more than 5,000, with error `-32602 query exceeds range, retry smaller (max block range 5000, …)`. Any indexer or event-history feature must paginate. See `network-info.md` → _RPC Limits & Gotchas_ for the chunked viem workaround and the alternatives for long ranges.
 
 ### 9. viem strict EIP-55 checksum
 
@@ -347,7 +344,7 @@ Apply that exact string everywhere (env vars in `.env`, Railway / Vercel env, ha
 5. **Test** — Fork mainnet for integration tests: `forge test --fork-url https://forno.celo.org`
 6. **Deploy** — Deploy to Celo Sepolia first, then mainnet
 7. **Verify** — Verify on Celoscan and/or Blockscout
-8. **Attribute** — Append ERC-8021 attribution tags to your transactions so your impact is tracked from day one (feeds future reward distribution). See `attribution-tags.md`
+8. **Attribute (optional)** — ERC-8021 tags identify your app's transactions onchain. See `attribution-tags.md`
 9. **Integrate** — Add fee abstraction for better UX
 
 ---

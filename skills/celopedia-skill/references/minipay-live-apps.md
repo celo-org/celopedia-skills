@@ -9,7 +9,7 @@
 ## Important for developers
 
 - **Not all apps are available in all countries.** Targeting uses `targeting_whitelistedCountries` / `targeting_blacklistedCountries` (ISO 3166-1 alpha-2, pipe `|` separated). An empty field in the export usually means no filter **in this dataset** — the in-wallet catalog can still differ by region, platform (Android vs iOS), and Opera rollout.
-- **This is not a live API.** The discovery list changes frequently. Re-import the CSV and re-run this script, or check MiniPay in target markets for ground truth.
+- **This is not a live API.** The discovery list changes frequently. Check MiniPay in target markets for the current list.
 - **`isPublished`** reflects the export flag at snapshot time.
 
 ## Published listings (snapshot)

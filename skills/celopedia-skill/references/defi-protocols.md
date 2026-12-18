@@ -1,8 +1,8 @@
 # DeFi Protocol Reference for Celo
 
 > Sources: docs.celo.org, protocol documentation
-> **For live TVL data**, always query DefiLlama API — see `live-data-sources.md`
-> Do NOT rely on hardcoded TVL numbers in this file — they go stale quickly.
+> TVL changes daily; DefiLlama publishes current figures (see `live-data-sources.md`).
+> Any TVL number in this file is a snapshot.
 
 ---
 
@@ -174,7 +174,7 @@ const [reservesData] = await client.readContract({
 });
 
 // Each reserve has liquidityRate (supply APR) and variableBorrowRate (borrow APR) in RAY (1e27),
-// both expressed as a per-second rate.
+// both already annual (0.02e27 means 2% APR).
 for (const r of reservesData) {
   const supplyAPR = Number(formatUnits(r.liquidityRate, 27)) * 100;
   const borrowAPR = Number(formatUnits(r.variableBorrowRate, 27)) * 100;
@@ -240,85 +240,44 @@ Key properties:
 | Provide two-sided concentrated liquidity | Concentrated strategy |
 | Two-sided liquidity up to 1000× from market | Full-range strategy |
 
-### MCP Server (AI / Agent Integration)
+### MCP server and REST API
 
-Carbon DeFi exposes a full MCP server for AI-agent workflows. It covers strategy creation, management, trading, simulation, and discovery — all returning **unsigned transactions** the user signs.
-
-It is a remote server. Carbon's AI Agents & MCP guide (linked in the resources table below)
-gives the server address, the Claude Code setup and the Claude Desktop bridge configuration;
-this skill does not repeat them.
-
-**Or call tools directly via REST:**
-
-```bash
-# Get all strategies for a wallet on Celo
-curl -X POST https://mcp.carbondefi.xyz/tools/carbon_get_strategies \
-  -H "Content-Type: application/json" \
-  -d '{"wallet_address": "0xYourAddress", "chain": "celo"}'
-
-# Get a swap quote
-curl -X POST https://mcp.carbondefi.xyz/tools/carbon_get_trade_quote \
-  -H "Content-Type: application/json" \
-  -d '{"base_token": "CELO", "quote_token": "USDC", "amount": "10", "trade_direction": "buy", "chain": "celo"}'
-```
-
-**OpenAPI spec:** `https://mcp.carbondefi.xyz/openapi.json`  
-**Rate limits:** 30 req/min per IP, burst of 10
-
-Key tools available (25 total):
-
-| Category | Tools |
-|----------|-------|
-| Explore | `carbon_get_strategies`, `carbon_get_strategy`, `carbon_get_activity`, `carbon_explore_pair`, `carbon_get_protocol_stats`, `carbon_get_price_history`, `carbon_find_opportunities`, `carbon_simulate_strategy`, `carbon_resolve_token` |
-| Trade | `carbon_get_trade_quote`, `carbon_execute_trade` |
-| Create | `carbon_create_limit_order`, `carbon_create_range_order`, `carbon_create_recurring_strategy`, `carbon_create_concentrated_strategy`, `carbon_create_full_range_strategy` |
-| Manage | `carbon_reprice_strategy`, `carbon_edit_strategy`, `carbon_deposit_budget`, `carbon_withdraw_budget`, `carbon_pause_strategy`, `carbon_resume_strategy`, `carbon_delete_strategy` |
-| Docs | `carbon_help`, `carbon_learn` |
+Carbon DeFi runs an MCP server and a matching REST API for exploring strategies, quoting trades and preparing strategy transactions. Transactions come back **unsigned**: the wallet owner reviews the recipient, amount and calldata, then signs. Setup, tools and rate limits are in Carbon's guide: https://docs.carbondefi.xyz/rest-api/ai-agents-and-mcp-server
 
 ### SDK Integration
 
+```bash
+npm install @bancor/carbon-sdk ethers@6
+```
+
 ```typescript
-import { Sdk } from "@bancor/carbon-sdk";
-import { createPublicClient, http } from "viem";
-import { celo } from "viem/chains";
+import { ContractsApi } from "@bancor/carbon-sdk/contracts-api";
+import { initSyncedCache } from "@bancor/carbon-sdk/chain-cache";
+import { Toolkit } from "@bancor/carbon-sdk/strategy-management";
+import { JsonRpcProvider } from "ethers"; // ethers v6
 
-const client = createPublicClient({ chain: celo, transport: http() });
-
-const sdk = new Sdk({
-  chainId: 42220, // Celo mainnet
-  provider: client,
+const provider = new JsonRpcProvider("https://forno.celo.org", 42220);
+const api = new ContractsApi(provider, {
+  carbonControllerAddress: "0x6619871118D144c1c28eC3b23036FC1f0829ed3a",
+  voucherAddress: "0x5E994Ac7d65d81f51a76e0bB5a236C6fDA8dBF9A",
+  multiCallAddress: "0xcA11bde05977b3631167028862bE2a173976CA11",
 });
+const { cache } = initSyncedCache(api.reader); // also returns startDataSync(), needed before quoting trades
+const carbon = new Toolkit(api, cache);
 
-// Create a recurring strategy: buy CELO at 0.50 USDC, sell at 0.60 USDC
-const tx = await sdk.strategy.createRecurringStrategy({
-  baseToken: "0x471EcE3750Da237f93B8E339c536989b8978a438", // CELO
-  quoteToken: "0xcebA9300f2b948710d2653dD7B07f33A8B32118C", // USDC
-  buyPriceLow:  "0.50",
-  buyPriceHigh: "0.50",
-  buyBudget:    "100",   // 100 USDC
-  sellPriceLow:  "0.60",
-  sellPriceHigh: "0.60",
-  sellBudget:    "0",    // funded from buy fills
-});
-// tx is unsigned — sign and broadcast with your wallet client
+// Recurring strategy: buy CELO at 0.50 USDC, sell it at 0.60 USDC. Prices are USDC per CELO.
+const tx = await carbon.createBuySellStrategy(
+  "0x471EcE3750Da237f93B8E339c536989b8978a438", // base token: CELO
+  "0xcebA9300f2b948710d2653dD7B07f33A8B32118C", // quote token: USDC
+  "0.50", "0.50", "0.50", "100", // buy: low, marginal, high, budget in USDC
+  "0.60", "0.60", "0.60", "0",   // sell: low, marginal, high, budget in CELO (filled by buys)
+);
+// tx is unsigned. The wallet owner approves the USDC, reviews tx.to and tx.value, then signs.
 ```
 
 ### Reading Carbon Liquidity On-Chain
 
-Carbon does not use a standard AMM `getAmountsOut`. Quotes must go through the CarbonController's `tradeBySourceAmount` or `tradeByTargetAmount` view functions, or via the MCP `carbon_get_trade_quote` tool which wraps this.
-
-```typescript
-// Unsigned trade execution after getting quote via MCP
-const { to, data, value } = await carbonMcp.getTradeQuote({
-  baseToken: "CELO",
-  quoteToken: "USDC",
-  amount: "10",
-  tradeDirection: "buy",
-  chain: "celo",
-});
-
-await walletClient.sendTransaction({ to, data, value });
-```
+Carbon does not use a standard AMM `getAmountsOut`. Quotes go through the CarbonController's `tradeBySourceAmount` or `tradeByTargetAmount` view functions, or Carbon's SDK. Before a user signs a prepared trade, show them the recipient, the amount and the minimum output, and check that the recipient is the CarbonController address listed above.
 
 ### Common Patterns on Celo
 
@@ -337,8 +296,6 @@ await walletClient.sendTransaction({ to, data, value });
 | AI Agents & MCP guide | https://docs.carbondefi.xyz/rest-api/ai-agents-and-mcp-server |
 | Transaction encoding spec | https://docs.carbondefi.xyz/developer-guides/carbon-defi-transaction-encoding |
 | Litepaper | https://carbondefi.xyz/litepaper |
-| LLMs.txt | https://www.carbondefi.xyz/llms.txt |
-| MCP server | https://mcp.carbondefi.xyz |
 
 ---
 

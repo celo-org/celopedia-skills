@@ -3,8 +3,8 @@
 Walks a user through reporting a bug or proposing a feature for the Celo
 developer tools — without leaving their editor — and **routes** it to the
 right repo. Default output is a drafted GitHub **issue**; for small fixes to
-sources we can edit (this skill's reference files and the Celo docs), offer a
-drafted **change** instead. The agent drafts; the user submits. Nothing is
+this skill's reference files and the Celo docs, it can be a drafted **change**
+instead. The agent drafts; the user submits. Nothing is
 filed with the user's account on their behalf: the hand-off is a prefilled
 GitHub link the user opens and submits.
 
@@ -19,8 +19,8 @@ ask the user to pick.
 
 | Feedback is about | Target repo | Default action |
 |---|---|---|
-| The Celopedia skill itself (its content / reference files) | `celo-org/celopedia-skills` | Issue; **offer a PR** for a small reference-file fix |
-| Celo docs (docs.celo.org) | `celo-org/docs` | Issue; **offer a PR** for a small doc fix |
+| The Celopedia skill itself (its content / reference files) | `celo-org/celopedia-skills` | Issue, or a proposed diff for a small reference-file fix |
+| Celo docs (docs.celo.org) | `celo-org/docs` | Issue, or a proposed diff for a small doc fix |
 | Celo Composer (scaffolding / templates) | `celo-org/celo-composer` | Issue |
 | x402 SDK / attribution tags / ERC-8021 | `celo-org/attribution-tags` | Issue |
 | x402 facilitator / gateway / payment infra | `celo-org/x402-facilitator` | Issue |
@@ -59,7 +59,7 @@ Otherwise use the generic templates below — ask the user only for the fields t
 <tool + version, OS, network (mainnet / Celo Sepolia), links>
 
 ### Additional context
-<logs, screenshots, references>
+<error text and references, with nothing private in them>
 ```
 
 **Feature request**
@@ -84,6 +84,8 @@ Before handing anything off, show the user the drafted **title**, **body**, and 
 **target repo**, and get explicit confirmation.
 
 The draft must be public-safe. Strip anything private into neutral phrasing:
+- No secrets: API keys, private keys, seed phrases, tokens or passwords.
+- No wallet addresses, proprietary code or raw logs unless the user chooses to include them.
 - No personal names ("a user reported" / "the partner team", not "X said").
 - No references to private calls, meetings, transcripts, or internal reviews.
 - No verbatim quotes from pasted source material.
@@ -97,6 +99,8 @@ user to open and submit themselves:
 ```
 https://github.com/<target>/issues/new?title=<url-encoded-title>&body=<url-encoded-body>
 ```
+
+The link carries the whole draft, so anything in it reaches GitHub when the user opens it.
 
 Add `&labels=bug` or `&labels=enhancement` only if that label exists on the
 repo. If the repo has issue forms, give the user the chooser link and the
