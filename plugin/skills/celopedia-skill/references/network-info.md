@@ -139,7 +139,7 @@ At 1s block time that is about 83 minutes of history per request, so any indexer
 **TypeScript workaround (viem):**
 
 ```ts
-import { createPublicClient, http, parseAbiItem } from "viem";
+import { createPublicClient, http, type AbiEvent, type Log } from "viem";
 import { celo } from "viem/chains";
 
 const client = createPublicClient({ chain: celo, transport: http() });
@@ -147,11 +147,11 @@ const CHUNK = 5_000n; // toBlock - fromBlock may be at most 5,000 on Forno mainn
 
 async function getLogsChunked(params: {
   address: `0x${string}`;
-  event: ReturnType<typeof parseAbiItem>;
+  event: AbiEvent; // for example parseAbiItem("event Transfer(address indexed from, address indexed to, uint256 value)")
   fromBlock: bigint;
   toBlock: bigint;
 }) {
-  const all = [];
+  const all: Log[] = [];
   for (let from = params.fromBlock; from <= params.toBlock; from += CHUNK + 1n) {
     const to = from + CHUNK > params.toBlock ? params.toBlock : from + CHUNK;
     const logs = await client.getLogs({

@@ -174,7 +174,7 @@ const [reservesData] = await client.readContract({
 });
 
 // Each reserve has liquidityRate (supply APR) and variableBorrowRate (borrow APR) in RAY (1e27),
-// both expressed as a per-second rate.
+// both already annual (0.02e27 means 2% APR).
 for (const r of reservesData) {
   const supplyAPR = Number(formatUnits(r.liquidityRate, 27)) * 100;
   const borrowAPR = Number(formatUnits(r.variableBorrowRate, 27)) * 100;
@@ -246,30 +246,33 @@ Carbon DeFi runs an MCP server and a matching REST API for exploring strategies,
 
 ### SDK Integration
 
+```bash
+npm install @bancor/carbon-sdk ethers@6
+```
+
 ```typescript
-import { Sdk } from "@bancor/carbon-sdk";
-import { createPublicClient, http } from "viem";
-import { celo } from "viem/chains";
+import { ContractsApi } from "@bancor/carbon-sdk/contracts-api";
+import { initSyncedCache } from "@bancor/carbon-sdk/chain-cache";
+import { Toolkit } from "@bancor/carbon-sdk/strategy-management";
+import { JsonRpcProvider } from "ethers"; // ethers v6
 
-const client = createPublicClient({ chain: celo, transport: http() });
-
-const sdk = new Sdk({
-  chainId: 42220, // Celo mainnet
-  provider: client,
+const provider = new JsonRpcProvider("https://forno.celo.org", 42220);
+const api = new ContractsApi(provider, {
+  carbonControllerAddress: "0x6619871118D144c1c28eC3b23036FC1f0829ed3a",
+  voucherAddress: "0x5E994Ac7d65d81f51a76e0bB5a236C6fDA8dBF9A",
+  multiCallAddress: "0xcA11bde05977b3631167028862bE2a173976CA11",
 });
+const { cache } = initSyncedCache(api.reader); // also returns startDataSync(), needed before quoting trades
+const carbon = new Toolkit(api, cache);
 
-// Create a recurring strategy: buy CELO at 0.50 USDC, sell at 0.60 USDC
-const tx = await sdk.strategy.createRecurringStrategy({
-  baseToken: "0x471EcE3750Da237f93B8E339c536989b8978a438", // CELO
-  quoteToken: "0xcebA9300f2b948710d2653dD7B07f33A8B32118C", // USDC
-  buyPriceLow:  "0.50",
-  buyPriceHigh: "0.50",
-  buyBudget:    "100",   // 100 USDC
-  sellPriceLow:  "0.60",
-  sellPriceHigh: "0.60",
-  sellBudget:    "0",    // funded from buy fills
-});
-// tx is unsigned — sign and broadcast with your wallet client
+// Recurring strategy: buy CELO at 0.50 USDC, sell it at 0.60 USDC. Prices are USDC per CELO.
+const tx = await carbon.createBuySellStrategy(
+  "0x471EcE3750Da237f93B8E339c536989b8978a438", // base token: CELO
+  "0xcebA9300f2b948710d2653dD7B07f33A8B32118C", // quote token: USDC
+  "0.50", "0.50", "0.50", "100", // buy: low, marginal, high, budget in USDC
+  "0.60", "0.60", "0.60", "0",   // sell: low, marginal, high, budget in CELO (filled by buys)
+);
+// tx is unsigned. The wallet owner approves the USDC, reviews tx.to and tx.value, then signs.
 ```
 
 ### Reading Carbon Liquidity On-Chain

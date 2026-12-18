@@ -77,8 +77,12 @@ const [address] = await client.getAddresses();
 ### With Wagmi (React)
 
 ```typescript
+import { useEffect } from "react";
 import { useConnect } from "wagmi";
 import { injected } from "wagmi/connectors";
+
+// Inside your component
+const { connect } = useConnect();
 
 // Auto-connect in MiniPay (no connect button needed)
 useEffect(() => {
@@ -384,7 +388,7 @@ export function useGetExchangeRate() {
       try {
         const result = await client.request({
           method: "minipay_getExchangeRate" as any,
-          params: [{ from, to }],
+          params: [{ from, to }] as any, // MiniPay's own method, unknown to viem's types
         });
         setRate(result as string);
       } catch (err) {

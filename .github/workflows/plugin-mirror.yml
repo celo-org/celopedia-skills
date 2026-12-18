@@ -118,6 +118,7 @@ jobs:
                         -e 'addAccount\(' \
                         -e '^\s*celocli (lockedcelo|governance:vote)' \
                         -e 'gateway\.usebuy\.ai' \
+                        -e 'thegrid\.id|The Grid\b' \
                         "$PLUGIN/skills"; then
             echo "pattern the plugin directory validator refuses; reword to point at the tool's docs or use a YOUR_..._KEY placeholder"
             exit 1

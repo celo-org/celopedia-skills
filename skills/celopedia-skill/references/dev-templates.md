@@ -168,7 +168,7 @@ hardhat verify --network celo <CONTRACT_ADDRESS> <CONSTRUCTOR_ARGS>
 ### Basic Public + Wallet Client
 
 ```typescript
-import { createPublicClient, createWalletClient, http, custom } from "viem";
+import { createPublicClient, createWalletClient, http, custom, type LocalAccount } from "viem";
 import { celo, celoSepolia } from "viem/chains";
 
 // Read-only client
@@ -184,6 +184,7 @@ const walletClient = createWalletClient({
 });
 
 // Server-side wallet client. `account` is a viem account from the developer's own key management.
+declare const account: LocalAccount;
 const serverWalletClient = createWalletClient({
   account,
   chain: celo,
@@ -223,7 +224,7 @@ const balance = await publicClient.readContract({
 ### `wagmi.config.ts`
 
 ```typescript
-import { http, createConfig } from "wagmi";
+import { http } from "wagmi";
 import { celo, celoSepolia } from "wagmi/chains";
 import { getDefaultConfig } from "@rainbow-me/rainbowkit";
 
@@ -236,6 +237,13 @@ export const config = getDefaultConfig({
     [celoSepolia.id]: http("https://forno.celo-sepolia.celo-testnet.org"),
   },
 });
+
+// Tells wagmi's hooks which chains you use; without it TypeScript rejects `feeCurrency`.
+declare module "wagmi" {
+  interface Register {
+    config: typeof config;
+  }
+}
 ```
 
 ### Provider Setup

@@ -45,29 +45,9 @@ Current round dates, pool amounts, stage criteria and application links are on h
 
 ---
 
-## 3. Ecosystem Products (The Grid — GraphQL)
+## 3. Ecosystem Products
 
-See `the-grid-skill.md` for complete query templates. The Grid is a public directory of crypto products.
-
-**Endpoint**: `https://beta.node.thegrid.id/graphql`
-**Auth**: None required
-
-### Quick: Products deployed on Celo
-
-```graphql
-{
-  products(
-    where: {
-      productDeployments: { smartContractDeployment: { deployedOnProduct: { name: { _ilike: "%celo%" } } } }
-      productStatus: { slug: { _eq: "live" } }
-    }
-    order_by: { root: { gridRank: { score: desc_nulls_last } } }
-    limit: 25
-  ) { name productType { slug name } root { slug urlMain } }
-}
-```
-
-**When to use**: Competitive analysis, "what exists on Celo?", vertical saturation.
+`ecosystem.md` is a curated snapshot. The public directory is https://celo.org/ecosystem, and DefiLlama (§1) lists DeFi protocols per chain with their TVL.
 
 ---
 
@@ -263,7 +243,7 @@ The same URL pattern works for other metrics: `https://api.growthepie.com/v1/met
 
 ## Which source covers what
 
-- **Public APIs** (DefiLlama, The Grid, Mondo, the forum, RPC, growthepie): current figures
+- **Public APIs** (DefiLlama, Mondo, the forum, RPC, growthepie): current figures
 - **docs.celo.org**: technical documentation
 - **`contracts.md`, `network-info.md`**: addresses and chain configuration, checked at the source
 - **`ecosystem.md`**: curated snapshot, may be stale

@@ -30,7 +30,7 @@ Consequence: an endpoint that accepts only Celo cannot appear in Coinbase's inde
 // Celo mainnet. npm i express @x402/express @x402/core @x402/evm @x402/extensions
 import express from "express";
 import { paymentMiddleware, x402ResourceServer } from "@x402/express";
-import { HTTPFacilitatorClient } from "@x402/core/server";
+import { HTTPFacilitatorClient, type RoutesConfig } from "@x402/core/server";
 import { ExactEvmScheme } from "@x402/evm/exact/server";
 import { bazaarResourceServerExtension, declareDiscoveryExtension } from "@x402/extensions/bazaar";
 
@@ -45,7 +45,7 @@ const server = new x402ResourceServer(facilitator)
   .register("eip155:42220", new ExactEvmScheme())
   .registerExtension(bazaarResourceServerExtension);
 
-const routes = {
+const routes: RoutesConfig = {
   "GET /weather": {
     accepts: {
       scheme: "exact", network: "eip155:42220", payTo: "0xSellerPayout",
@@ -54,7 +54,6 @@ const routes = {
     description: "Current weather for a city",   // ≤ 500 chars, written for an agent deciding whether to call
     mimeType: "application/json",
     extensions: declareDiscoveryExtension({
-      method: "GET",
       input: { city: "Lagos" },
       inputSchema: { properties: { city: { type: "string" } }, required: ["city"] },
       output: { example: { city: "Lagos", tempC: 31, sky: "haze" } },
@@ -67,7 +66,7 @@ app.get("/weather", (req, res) => res.json({ city: req.query.city, tempC: 31, sk
 app.listen(3000);
 ```
 
-Resulting 402 (abridged): `resource.description`, `accepts[]`, and `extensions.bazaar.info = { input: { type: "http", method: "GET", queryParams: { city: "Lagos" } }, output: { type: "json", example: {...} } }` plus a generated `schema`. For `POST` routes pass `method: "POST"`, `bodyType: "json"`, and the example body as `input`.
+Resulting 402 (abridged): `resource.description`, `accepts[]`, and `extensions.bazaar.info = { input: { type: "http", method: "GET", queryParams: { city: "Lagos" } }, output: { type: "json", example: {...} } }` plus a generated `schema`. The method comes from the route key. For `POST` routes pass `bodyType: "json"` and the example body as `input`.
 
 Gotchas:
 - No `extensions` block in the 402 → `registerExtension(bazaarResourceServerExtension)` missing, or the route has no `extensions` entry.

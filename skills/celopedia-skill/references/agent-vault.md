@@ -7,7 +7,7 @@ Agent Vault is a product of **Self Labs** (self.xyz). Self is also the identity 
 
 ## x402 payments on Celo: buy only
 
-Agent Vault creates an onchain wallet for the account holder and pays x402 services from it for the agent. It pays in USDC, USD₮ or USA₮. The Wallet page (https://docs.agentvault.io/dashboard/wallet) names the network; check it before funding the wallet, and treat what it holds as real money. **Fees:** the wallet needs no CELO: for an x402 payment it signs the payment and the facilitator submits it, so the payment costs the wallet no network fee; a withdrawal pays its network fee in the token withdrawn.
+Agent Vault creates an onchain wallet for the account holder and pays x402 services from it for the agent. It pays in USDC, USD₮ or USA₮. The wallet is available on **Celo mainnet and Celo Sepolia**; on mainnet it holds real money. Docs: https://docs.agentvault.io/dashboard/wallet. **Fees:** the wallet needs no CELO: for an x402 payment it signs the payment and the facilitator submits it, so the payment costs the wallet no network fee; a withdrawal pays its network fee in the token withdrawn.
 
 - **Scope: only x402 services sold on buy** (the pay-per-call API marketplace). It does not pay arbitrary x402 endpoints or website checkouts from the wallet. For any other x402 endpoint, use `buy` or an x402 client (`ai-agents.md` → x402).
 - **Tokens:** those the Wallet page lists (USDC, USD₮, USA₮). Tokens not listed on the Wallet page cannot be withdrawn.

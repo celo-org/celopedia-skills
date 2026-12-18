@@ -180,7 +180,9 @@ You may call **FederatedAttestations** with **viem** `readContract` and **`Feder
 ## Packages
 
 ```bash
-npm install @celo/contractkit @celo/identity
+npm install @celo/contractkit@7.2.0 @celo/identity@5.1.2
 ```
+
+`@celo/identity` 5.x is built against ContractKit 7; passing it a newer kit (11.x) fails type checking, so keep the two on these versions.
 
 `@celo/identity` depends on ContractKit-compatible tooling for **`WALLET_KEY`** signing.

@@ -103,8 +103,10 @@ const client = createWalletClient({
   transport: custom(window.ethereum),
 });
 
-// Register agent with metadata URI
+// The owner approves this in their wallet. `identityRegistryABI` is the registry's ABI.
+const [account] = await client.requestAddresses();
 const txHash = await client.writeContract({
+  account,
   address: IDENTITY_REGISTRY,
   abi: identityRegistryABI,
   functionName: "register",
@@ -393,7 +395,7 @@ Built by other teams, not by Celo. Docs: `https://docs.altana.network` and `http
 `https://agentvault.io` · docs `https://docs.agentvault.io`. The agent works with mock tokens and never holds a card number, password or wallet key.
 
 - **Card and login flows:** a hosted MCP server (setup: `https://docs.agentvault.io/mcp/setup`), a Playwright SDK, or an HTTP API.
-- **x402 on Celo:** Agent Vault creates an onchain wallet for the account holder and pays x402 services from it for the agent via `pay_request` (MCP), `payRequest` (Playwright SDK) or `POST /v1/wallet/pay` (on the proxy). Tokens: those the Wallet page lists (USDC, USD₮, USA₮). It pays for API calls sold on Buy, not for website checkouts. Spending limits come from the account holder's agent card, and a payment can wait for approval first; a wallet no agent card governs has no spending cap (once the holder approves a seller, it pays that seller any amount). Payments are final. The Wallet page (https://docs.agentvault.io/dashboard/wallet) names the network; check it before funding the wallet, and treat what it holds as real money. The wallet needs no CELO, as the facilitator pays the gas for x402 payments.
+- **x402 on Celo:** Agent Vault creates an onchain wallet for the account holder and pays x402 services from it for the agent via `pay_request` (MCP), `payRequest` (Playwright SDK) or `POST /v1/wallet/pay` (on the proxy). Tokens: those the Wallet page lists (USDC, USD₮, USA₮). It pays for API calls sold on Buy, not for website checkouts. Spending limits come from the account holder's agent card, and a payment can wait for approval first; a wallet no agent card governs has no spending cap (once the holder approves a seller, it pays that seller any amount). Payments are final. The wallet is available on **Celo mainnet and Celo Sepolia**; on mainnet it holds real money. Docs: https://docs.agentvault.io/dashboard/wallet. The wallet needs no CELO, as the facilitator pays the gas for x402 payments.
 - **Custody:** Agent Vault holds the wallet key for the account holder, and only the account holder can withdraw. State the key-holding fact and do not label it: do not call it self-custodial or non-custodial.
 - **Which one:** Altana when the owner must keep the key; Agent Vault when logins, cards and payment authority must stay out of the agent's hands. On spend limits for x402: Altana's cap is a client-side SDK check (1.2.0+), not onchain; Agent Vault applies the agent card's limits itself.
 

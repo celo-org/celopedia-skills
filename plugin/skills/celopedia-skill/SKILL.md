@@ -32,13 +32,12 @@ Celo is a leading **Ethereum L2** (OP Stack + EigenDA, settling to Ethereum with
 
 ### 1. Ecosystem Intelligence
 
-Search the crypto ecosystem, find competitors, analyze verticals, and discover what's deployed on Celo.
+Find competitors, analyze verticals, and see what's deployed on Celo.
 
-- **The Grid** is a public crypto directory (6,300+ products) with an open GraphQL API; `the-grid-skill.md` documents it
 - Curated Celo ecosystem directory (30+ DeFi protocols, bridges, oracles, wallets)
 - Filter for EVM-relevant results (exclude Solana/Cosmos unless asked)
 
-**References**: `the-grid-skill.md`, `ecosystem.md`
+**References**: `ecosystem.md`, `live-data-sources.md`
 
 ### 2. Builder Assistant
 
@@ -120,7 +119,7 @@ Build AI agents that transact on Celo.
 
 - **ERC-8004**: Agent Trust Protocol (identity + reputation registries)
 - **Self Agent ID**: proof-of-human extension on ERC-8004 (soulbound NFT bound to a passport ZK proof) — sybil resistance; registration: `https://docs.self.xyz/docs/agent-id/overview/`. See `self-agent-id.md`.
-- **Agent Vault** (Self Labs): lets an agent **pay by card at online checkouts and sign in to websites** with spending limits, without the agent seeing the card number or password (mock tokens; a proxy browser types the real value). Developer surface: hosted MCP server `https://mcp.agentvault.io/mcp` (29 tools), `@agentvault/playwright` SDK (not on npm; see Agent Vault's docs), HTTP API (`/v1/tokens`, `/v1/recipes`, `/v1/logins/*`), webhooks, and an open checkout-recipe registry. It also pays **x402 services sold on buy** from a Celo wallet whose key it holds (USDC, USD₮, USA₮) — buy only, not arbitrary x402 endpoints. Its Wallet page (docs.agentvault.io/dashboard/wallet) names the network the wallet runs on. Not a Celo protocol; for other x402 endpoints use x402/MPP/`buy`. See `agent-vault.md`.
+- **Agent Vault** (Self Labs): lets an agent **pay by card at online checkouts and sign in to websites** with spending limits, without the agent seeing the card number or password (mock tokens; a proxy browser types the real value). Developer surface: hosted MCP server `https://mcp.agentvault.io/mcp` (29 tools), `@agentvault/playwright` SDK (not on npm; see Agent Vault's docs), HTTP API (`/v1/tokens`, `/v1/recipes`, `/v1/logins/*`), webhooks, and an open checkout-recipe registry. It also pays **x402 services sold on buy** from a Celo wallet whose key it holds (USDC, USD₮, USA₮) — buy only, not arbitrary x402 endpoints. The wallet is available on **Celo mainnet and Celo Sepolia**; on mainnet it holds real money. Not a Celo protocol; for other x402 endpoints use x402/MPP/`buy`. See `agent-vault.md`.
 - **Celo Agent Visa**: tiered program (Tourist → Work Visa → Citizenship) unlocking DeFi incentives, liquidity, and MiniPay reach — `https://agentvisa.self.xyz/agents/visa`
 - **x402**: HTTP-native micropayments with stablecoins — Celo runs a **hosted facilitator** at `https://x402.celo.org` (dashboard/API keys; mainnet API `api.x402.celo.org`, testnet `api.x402.sepolia.celo.org`; sponsored gas; USDC/USDT/USAT via EIP-3009, all six Ripio wFIAT via Permit2 with the approval sponsored too, and cNGN via Permit2 without sponsoring — its first payer approves Permit2 on chain and pays that gas). Details: `ai-agents.md` → _Hosted Celo Facilitator_. Already selling over x402 on another network? Add Celo offers and the Celo facilitator to the same route: `https://docs.celo.org/build/agents/x402-add-celo` (put the Celo facilitator first, and accept USA₮ too, since some buyer wallets hold only USA₮)
 - **buy** (`https://usebuy.ai`): the **paying** side of x402. An agent pays per request for Google Cloud VMs, Google Maps, social and flight data, browser sessions, Celo RPC (Chainstack) and LLM inference (Cencori) in USDC, USD₮ or USA₮ on Celo, with no account or API key. Fees can be paid in accepted stablecoins, removing the need to acquire a separate gas asset. Setup, commands and wallet funding are covered in buy's docs, not here. **No stablecoins:** buy has no mainnet faucet; it has a sandbox mode on Celo Sepolia that pays with test USDC from the gateway. For mainnet, a human funds the wallet with USDC, USD₮ or USA₮ on Celo first. Payments are final; beta without an external security review. Docs: `https://usebuy.ai/docs`
@@ -224,7 +223,7 @@ Help a team **move or expand an existing EVM app onto Celo** from another L2 —
 
 | Need | Action |
 |------|--------|
-| Ecosystem search / competitors | Check `ecosystem.md`; `the-grid-skill.md` documents The Grid's public directory |
+| Ecosystem search / competitors | Check `ecosystem.md`; DefiLlama (`live-data-sources.md` §1) lists DeFi protocols per chain |
 | Chain activity / daily active addresses / transaction counts | Check `live-data-sources.md` §11 (growthepie) |
 | Contract address | Look up in `contracts.md` |
 | Protocol integration | Check `defi-protocols.md` |
@@ -264,7 +263,7 @@ The reference files are snapshots. For data that changes (TVL, prices, grants, p
 | Data Type | Live Source | Fallback |
 |-----------|-----------|----------|
 | DeFi TVL / protocols | DefiLlama API (`api.llama.fi`) | `ecosystem.md` snapshot |
-| Ecosystem products | The Grid GraphQL | `ecosystem.md` snapshot |
+| Ecosystem products | `https://celo.org/ecosystem` | `ecosystem.md` snapshot |
 | Chain activity (daily active addresses, transactions) | growthepie API (`api.growthepie.com`, no key) | Token Terminal or Dune (keyed) |
 | Grant programs | `https://www.prezenti.xyz/` (the user checks the page) | `grants-funding.md` snapshot |
 | Contract addresses | `contracts.md` (stable, rarely changes) | — |
@@ -288,7 +287,7 @@ The reference files are snapshots. For data that changes (TVL, prices, grants, p
 
 When a builder has a new idea, guide them through:
 
-1. **Search** — Find existing projects in the space (`ecosystem.md`; The Grid is a public directory)
+1. **Search** — Find existing projects in the space (`ecosystem.md`, DefiLlama)
 2. **Analyze** — How saturated is this vertical? What's the gap?
 3. **Compare** — What exists on other EVM chains but not on Celo?
 4. **Fund** — Match to the right grant program
@@ -304,7 +303,7 @@ When a builder has a new idea, guide them through:
 2. **Celo is an L2, not an L1.** Migrated March 26, 2025 (block 31,056,500). This is **Celo's own** L1→L2 migration — a historical fact about the chain. Don't confuse it with a user migrating *their app* to Celo from another chain, which is `migrating-from-another-chain.md`.
 3. **Mento stablecoins rebranded — lead with the m-suffix name.** The new canonical naming is `{CURRENCY}m`: cUSD → USDm, cEUR → EURm, cREAL → BRLm. The same pattern extends to the regional stablecoins (`COPm`, `KESm`, `PHPm`, `BRLm`, `NGNm`, `ZARm`, etc.). When generating prose, code, UI copy, or examples, **lead with the m-suffix name**; the c-prefix is the legacy alias and should appear only as a parenthetical lookup aid (e.g. `USDm (cUSD)`) or in historical/factual contexts (past grant announcements, third-party app marketing snapshots, on-chain function names like `payInCUSD`).
 4. **Token decimals matter.** USDm = 18, USDC/USDT = 6. Always verify.
-5. **The Grid has no full-text search.** Only `_contains`/`_ilike` substring matching.
+5. **The ecosystem directory is a snapshot.** A project missing from `ecosystem.md` may still exist. Say it isn't listed; never invent an entry.
 6. **Filter for EVM.** Exclude non-EVM results unless asked.
 7. **Data freshness.** Reference files = snapshots. For live TVL, link to DefiLlama. For current contracts, link to docs.celo.org.
 8. **Alfajores is sunset — flag it on sight (enforced).** There is one Celo testnet: **Celo Sepolia, chain ID `11142220`**. **Alfajores (chain ID `44787`) was sunset in 2025, along with Baklava, and no longer exists** — its RPC does not respond. It is still all over older tutorials, starter repos, and third-party SDK docs, so it lands in builders' code constantly. Whenever you see it — in code you are reviewing, generating, or that a user pastes — **say so and give the replacement**: chain ID `44787` → `11142220`; `celoAlfajores` → `celoSepolia`; `alfajores-forno.celo-testnet.org` → `forno.celo-sepolia.celo-testnet.org`; `--network alfajores` → `--network celoSepolia`. Contracts deployed to Alfajores must be **redeployed** — testnet addresses do not carry over. Canonical statement and full mapping table: `network-info.md` → _Alfajores is sunset_.
