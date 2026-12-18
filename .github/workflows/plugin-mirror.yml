@@ -103,6 +103,9 @@ jobs:
                         -e '`buy (--|[a-z]+ --)' \
                         -e '[Cc]haos ?[Cc]hain' \
                         -e '[Aa]lways fetch' \
+                        -e 'https?://[^ )`|]+/(SKILL|skill)\.md' \
+                        -e '/plugin (install|marketplace)' \
+                        -e '-X POST https?://[^ ]*(register|/auth/)' \
                         "$PLUGIN/skills"; then
             echo "pattern the plugin directory validator refuses; reword to point at the tool's docs or use a YOUR_..._KEY placeholder"
             exit 1

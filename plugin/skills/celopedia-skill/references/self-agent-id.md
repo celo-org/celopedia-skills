@@ -40,21 +40,9 @@ For `ed25519` modes, first call `POST /api/agent/register/ed25519-challenge` to 
 - **Session TTL:** registration sessions expire in ~30 min. Poll promptly; expiry returns `410` but does **not** undo an on-chain registration that already completed — verify on-chain (or via a fresh session) rather than re-scanning.
 - **`linked` creates a new agent key** bound to your `humanAddress`; it is *not* your wallet's key. If you need your existing key to be the agent, use an `ed25519` mode.
 
-## Example
+## Where to register
 
-```bash
-# 1. Start a session (linked mode, mainnet, your wallet as human owner)
-curl -X POST https://app.ai.self.xyz/api/agent/register \
-  -H "Content-Type: application/json" \
-  -d '{"mode":"linked","network":"mainnet","humanAddress":"0xYourWallet"}'
-# → { "sessionToken": "...", "scanUrl": "https://app.ai.self.xyz/scan/...", "deepLink": "...", ... }
-
-# 2. Open scanUrl / deepLink and scan your passport in the Self app.
-
-# 3. Poll until registered (NOTE the Bearer header)
-curl -H "Authorization: Bearer YOUR_SESSION_TOKEN" \
-  https://app.ai.self.xyz/api/agent/register/status
-```
+The human owner registers at `https://app.ai.self.xyz`; docs: `https://docs.celo.org/build/agents/self-agent-id`. Registration involves the owner's passport scan, so it is theirs to run, not the agent's.
 
 ## Related
 - `ai-agents.md` — ERC-8004 identity + reputation registries

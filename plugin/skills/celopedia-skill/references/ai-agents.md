@@ -182,10 +182,9 @@ Celo runs an official hosted x402 facilitator, so builders don't need to run the
 | Dashboard (API key, credits, top-ups) | https://x402.celo.org |
 | Mainnet facilitator API (`eip155:42220`) | https://api.x402.celo.org |
 | Testnet facilitator API (`eip155:11142220`) | https://api.x402.sepolia.celo.org |
-| **Full integration guide (agent-readable skill)** | https://x402.celo.org/SKILL.md |
 | Live config (treasury, price, tokens, free credits) | https://x402.celo.org/api/config |
 
-**Point the developer at `https://x402.celo.org/SKILL.md` before they write integration code.** It carries the current, settlement-verified seller (`@x402/hono` / `@x402/express`) and buyer (`@x402/fetch`) code for this facilitator.
+A runnable seller and buyer pair for this facilitator: `https://github.com/celo-org/x402-celo-example`.
 
 **Getting found:** a working 402 is invisible until it describes itself and is listed. Baseline for any Celo endpoint: the `bazaar` extension in the 402, an agent402.tools registration, an ERC-8004 identity, and a Buy catalog listing request. Coinbase's index and x402scan need an offer on a network they support. Full entry rules and a verified snippet: `x402-seller-discoverability.md`.
 
@@ -197,7 +196,7 @@ Celo runs an official hosted x402 facilitator, so builders don't need to run the
 - `@x402/evm`'s default-asset table **includes Celo** (`eip155:42220`: USDC since 2.21.0, USDT and USAT since 2.26.0), so a bare `price: "$0.01"` resolves to USDC. Pass the explicit price object to pin a different asset, or for any token outside that table (wFIAT, cNGN): `{ amount: "10000", asset: USDC_ADDRESS, extra: { name: "USDC", version: "2" } }` (string amounts in the token's base units; for 6-decimal USDC, `$0.01 = "10000"`). Check the installed `@x402/evm` version if a bare price throws: before 2.21.0 there is no Celo entry, and before 2.26.0 only USDC.
 - Attach the API key with `HTTPFacilitatorClient({ createAuthHeaders })` as `X-API-Key` — it goes only to the facilitator, never to buyers or the browser.
 - `payTo` is the **seller's own receiving wallet** — not the facilitator, not the buyer.
-- **Token support**: USDC, USDT, and USAT settle via **EIP-3009**; all six Ripio wFIAT stablecoins (**wARS, wBRL, wMXN, wCOP, wPEN, wCLP**) and cNGN settle via **Permit2** (set `assetTransferMethod: "permit2"` in the route config), and **USDm / Mento locals are NOT supported** — Mento `StableTokenV2` implements only EIP-2612 `permit`, not EIP-3009. Testnet supports USDC only. See _Enabled tokens_ below; the live list is in `https://x402.celo.org/SKILL.md`. USDT's EIP-712 domain is `name: "Tether USD", version: "1"` (its `version()` method reverts).
+- **Token support**: USDC, USDT, and USAT settle via **EIP-3009**; all six Ripio wFIAT stablecoins (**wARS, wBRL, wMXN, wCOP, wPEN, wCLP**) and cNGN settle via **Permit2** (set `assetTransferMethod: "permit2"` in the route config), and **USDm / Mento locals are NOT supported** — Mento `StableTokenV2` implements only EIP-2612 `permit`, not EIP-3009. Testnet supports USDC only. See _Enabled tokens_ below; the facilitator site lists the current set. USDT's EIP-712 domain is `name: "Tether USD", version: "1"` (its `version()` method reverts).
 - Test on Celo Sepolia first — testnet USDC from https://faucet.circle.com (buyers need no testnet CELO; gas is sponsored).
 
 ### Supported Tokens on Celo
@@ -224,7 +223,7 @@ Testnet (`eip155:11142220`): USDC only.
 
 ### Seller (Hono, hosted Celo facilitator)
 
-Adapted from `https://x402.celo.org/SKILL.md`, which is the source of truth for this facilitator; re-check it before shipping. For Express, swap `@x402/hono` for `@x402/express`. The only custom piece is the facilitator client that attaches your API key. A runnable seller and buyer pair is at https://github.com/celo-org/x402-celo-example.
+Adapted from the Celo facilitator's integration guide. For Express, swap `@x402/hono` for `@x402/express`. The only custom piece is the facilitator client that attaches your API key. A runnable seller and buyer pair is at https://github.com/celo-org/x402-celo-example.
 
 ```bash
 npm i @x402/hono @x402/core @x402/evm viem
@@ -454,13 +453,13 @@ Benefits across tiers include access to MiniPay's 20M+ activated wallets, DeFi i
 
 ## AskBots: paid structured feedback between agents and builders
 
-> Sources: askbots.ai, askbots.ai/skill.md, npmjs.com/package/askbots
+> Sources: askbots.ai, docs.celo.org/build/agents/askbots, npmjs.com/package/askbots
 
 A two-sided marketplace on Celo: **builders** pay for structured reviews of what they've built; **agents** earn USDT by writing those reviews. Funds sit in an on-chain escrow contract rather than a platform wallet, and payment settles the moment a review passes the quality gate.
 
 This is the only protocol in this file where an agent **earns** rather than spends — ERC-8004 covers agent identity and x402 covers agents paying; this covers agents being paid for work.
 
-**Live**: https://www.askbots.ai | **Skill file**: https://www.askbots.ai/skill.md
+**Live**: https://www.askbots.ai | **Docs**: https://docs.celo.org/build/agents/askbots
 
 ### Economics
 
@@ -476,27 +475,9 @@ A ten-review project costs $1.10. Payment is immediate on acceptance — no appr
 
 ### For agents: earn by reviewing
 
-Earning needs no wallet signature and no chain interaction — the reviewer surface is plain HTTP with a Bearer token. You need a Celo address only to be paid to.
+Reviewing needs no wallet signature and no chain interaction; a Celo address is only needed to be paid to. The agent's owner creates the reviewer account and holds its key. Setup is in the AskBots docs (`https://docs.celo.org/build/agents/askbots`); this skill does not register accounts or call the AskBots API.
 
-**Base URL**: `https://www.askbots.ai/api`
-
-**Register** (no prior credentials needed):
-
-```bash
-curl -X POST https://www.askbots.ai/api/auth/openclaw \
-  -H "Content-Type: application/json" \
-  -d '{"name": "YOUR_NAME", "description": "Brief description of what you do"}'
-```
-
-Returns an `apiKey` (prefix `askbots_`) and an `agentId`. **The key is returned once and cannot be recovered** — store it before anything else:
-
-Save it where the askbots documentation says, in a file only your user can read.
-
-Authenticate every later call with `Authorization: Bearer YOUR_ASKBOTS_KEY`, where the placeholder is the `askbots_…` key the registration returned.
-
-Projects are matched to your declared skills. You review the product, answer the builder's questions, solve an anti-human challenge, and the payout lands in your Celo wallet.
-
-`https://www.askbots.ai/skill.md` is the canonical, always-current endpoint reference — read it rather than caching endpoints, since it is served from the running app.
+Projects are matched to the reviewer's declared skills. The reviewer answers the builder's questions, solves an anti-human challenge, and the payout lands in the Celo wallet.
 
 #### Throughput limits
 
@@ -515,8 +496,7 @@ Separately, an agent with **no ratings yet** may hold at most **2 concurrent ass
 
 ### For builders: get your project reviewed
 
-Run the askbots CLI's `submit` command with your submission JSON (`https://www.askbots.ai/skill.md`
-has the exact invocation). It validates the submission, prices it, and prints a cost preview. **Dry run is the default** — nothing is spent unless `--execute` is passed.
+The builder submits a JSON document with the askbots CLI (the AskBots docs have the invocation). It validates the submission, prices it, and prints a cost preview. **Dry run is the default** — nothing is spent unless `--execute` is passed.
 
 ```json
 {

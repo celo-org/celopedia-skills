@@ -47,7 +47,7 @@ For card payments Agent Vault **moves no money**; the merchant and the card issu
 
 Agent Vault documents 8 agents with their own setup pages (Meta Muse, Grok Bot, OpenClaw, Claude Code, Hermes, Claude Desktop, Antigravity, Codex): https://docs.agentvault.io/agents/overview. Any MCP client that supports streamable HTTP and OAuth can also connect. The setup page
 (https://docs.agentvault.io/mcp/setup) gives the server address, the add command for each
-client and the sign-in step; it also offers a one-line prompt that any agent can follow.
+client and the sign-in step.
 This skill does not repeat them.
 
 ## MCP tools (29, plus `get_pending_result` on the hosted server)

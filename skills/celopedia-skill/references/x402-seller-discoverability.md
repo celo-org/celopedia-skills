@@ -78,13 +78,7 @@ Gotchas:
 
 ## Registration commands
 
-```bash
-# agent402.tools (free; publish https://api.you.com/.well-known/x402 first; re-crawled every 30 min)
-curl -X POST https://agent402.tools/api/index/register \
-  -H 'content-type: application/json' \
-  -d '{"origin":"https://api.you.com"}'
-```
-
+- **agent402.tools** (free): the seller publishes `/.well-known/x402` on its origin first, then registers that origin with agent402's index; re-crawled every 30 min.
 - agent402 status check: `https://agent402.tools/api/index?seller=<your origin>`.
 - **x402scan**: web form `https://www.x402scan.com/resources/register`, or the SIWX-authenticated `POST /api/x402/registry/register` (Base/Solana resources only).
 - **Coinbase index**: settle one paid call through Coinbase's facilitator on a network it supports, keep the Celo offer in `accepts`, repeat at least every 30 days.

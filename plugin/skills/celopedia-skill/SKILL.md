@@ -10,7 +10,7 @@ homepage: https://celo.org
 license: Apache-2.0
 metadata:
   author: celo-org
-  version: "2.17.3"
+  version: "2.17.4"
 ---
 
 # Celopedia Skill
@@ -50,7 +50,7 @@ Help developers set up, build, deploy, and verify smart contracts on Celo.
 - SDK selection guide (Viem, Wagmi, ContractKit, Thirdweb)
 - Contract verification on Celoscan/Blockscout
 - **Attribution tags (ERC-8021)** — every Celo project should append the `@celo/attribution-tags` calldata suffix **as early as possible**: it tracks ecosystem impact and feeds future reward distribution. See `attribution-tags.md`.
-- For multi-file or multi-layer features, recommend **Superpowers** (`/plugin install superpowers@claude-plugins-official`) — spec extraction → implementation plan → subagent-driven TDD. Especially valuable for Celo work where smart-contract bugs are unfixable and the full stack spans many surfaces.
+- For multi-file or multi-layer features, a spec-driven workflow helps: spec extraction → implementation plan → subagent-driven TDD. Especially valuable for Celo work where smart-contract bugs are unfixable and the full stack spans many surfaces.
 
 **References**: `builder-guide.md`, `dev-templates.md`, `sdk-reference.md`, `attribution-tags.md`
 
@@ -123,7 +123,7 @@ Build AI agents that transact on Celo.
 - **Self Agent ID**: proof-of-human extension on ERC-8004 (soulbound NFT bound to a passport ZK proof) — sybil resistance; register at `https://app.ai.self.xyz`. See `self-agent-id.md`.
 - **Agent Vault** (Self Labs): lets an agent **pay by card at online checkouts and sign in to websites** with spending limits, without the agent seeing the card number or password (mock tokens; a proxy browser types the real value). Developer surface: hosted MCP server `https://mcp.agentvault.io/mcp` (29 tools), `@agentvault/playwright` SDK (installed from a hosted tarball, not npm), HTTP API (`/v1/tokens`, `/v1/recipes`, `/v1/logins/*`), webhooks, and an open checkout-recipe registry. It also pays **x402 services sold on buy** from a Celo wallet whose key it holds (USDC, USD₮, USA₮) — buy only, not arbitrary x402 endpoints; **wallet feature is preview** (Sepolia until mainnet clears — confirm at docs.agentvault.io/dashboard/wallet). Not a Celo protocol; for other x402 endpoints use x402/MPP/`buy`. See `agent-vault.md`.
 - **Celo Agent Visa**: tiered program (Tourist → Work Visa → Citizenship) unlocking DeFi incentives, liquidity, and MiniPay reach — `https://agentvisa.self.xyz/agents/visa`
-- **x402**: HTTP-native micropayments with stablecoins — Celo runs a **hosted facilitator** at `https://x402.celo.org` (dashboard/API keys; mainnet API `api.x402.celo.org`, testnet `api.x402.sepolia.celo.org`; sponsored gas; USDC/USDT/USAT via EIP-3009, all six Ripio wFIAT via Permit2 with the approval sponsored too, and cNGN via Permit2 without sponsoring — its first payer approves Permit2 on chain and pays that gas). Integration guide for the developer to read: `https://x402.celo.org/SKILL.md`. Details: `ai-agents.md` → _Hosted Celo Facilitator_. Already selling over x402 on another network? Add Celo offers and the Celo facilitator to the same route: `https://docs.celo.org/build/agents/x402-add-celo` (put the Celo facilitator first, and accept USA₮ too, since some buyer wallets hold only USA₮)
+- **x402**: HTTP-native micropayments with stablecoins — Celo runs a **hosted facilitator** at `https://x402.celo.org` (dashboard/API keys; mainnet API `api.x402.celo.org`, testnet `api.x402.sepolia.celo.org`; sponsored gas; USDC/USDT/USAT via EIP-3009, all six Ripio wFIAT via Permit2 with the approval sponsored too, and cNGN via Permit2 without sponsoring — its first payer approves Permit2 on chain and pays that gas). Details: `ai-agents.md` → _Hosted Celo Facilitator_. Already selling over x402 on another network? Add Celo offers and the Celo facilitator to the same route: `https://docs.celo.org/build/agents/x402-add-celo` (put the Celo facilitator first, and accept USA₮ too, since some buyer wallets hold only USA₮)
 - **buy** (`https://usebuy.ai`): the **paying** side of x402. An agent pays per request for Google Cloud VMs, Google Maps, social and flight data, browser sessions, Celo RPC (Chainstack) and LLM inference (Cencori) in USDC, USD₮ or USA₮ on Celo, with no account or API key. Fees can be paid in accepted stablecoins, removing the need to acquire a separate gas asset. buy ships its own CLI, MCP server and task-level skills; setup, commands and wallet funding are covered in buy's docs, not here. **No stablecoins:** buy has no mainnet faucet; it has a sandbox mode on Celo Sepolia that pays with test USDC from the gateway. For mainnet, a human funds the wallet with USDC, USD₮ or USA₮ on Celo first. Payments are final; beta without an external security review. Docs: `https://usebuy.ai/docs`; skills: `https://github.com/celo-org/buy-skill`
 - **x402 seller discoverability**: how a paid endpoint gets found — a 402 that carries the `bazaar` extension (method, example input, input schema, example output), agent402.tools registration, an ERC-8004 identity, a buy catalog listing request; Coinbase's index and x402scan need an offer on a network they support (Coinbase's facilitator does not settle on Celo). See `x402-seller-discoverability.md`.
 - **Altana**: agent wallets where the owner keeps the key and a spend cap, contract allowlist and expiry are enforced onchain; live on Celo. See `ai-agents.md` → _Agent wallets and payment tools_
@@ -231,7 +231,7 @@ Help a team **move or expand an existing EVM app onto Celo** from another L2 —
 | Contract address | Look up in `contracts.md` |
 | Protocol integration | Check `defi-protocols.md` |
 | Fiat ↔ stablecoin / virtual accounts / card issuing | Check `stablecoin-orchestration.md` |
-| Getting wARS / wBRL / wMXN / wCOP / wPEN / wCLP, Ripio Ramp or Bridge | Check `wfiat-access.md` — re-run its _Re-verify_ commands before quoting liquidity |
+| Getting wARS / wBRL / wMXN / wCOP / wPEN / wCLP, Ripio Ramp or Bridge | Check `wfiat-access.md` — its liquidity figures are dated snapshots; say so when quoting them |
 | Bulk payouts / mass distribution / airdrop / "blast sender" / paying thousands of recipients | Check `bulk-payouts.md` |
 | Batch / multisend contract address (Disperse, Multicall3, Safe MultiSend, Permit2) | Look up in `contracts.md` → _Batch Distribution & Utility Contracts_ |
 | Build / deploy / verify | Check `builder-guide.md`, `dev-templates.md` |
@@ -245,7 +245,7 @@ Help a team **move or expand an existing EVM app onto Celo** from another L2 —
 | ODIS / phone lookup / SocialConnect | Check `odis-socialconnect.md`, `minipay-guide.md`, `contracts.md` |
 | Event history / indexing past logs / `eth_getLogs` "query exceeds range" | Check `network-info.md` → _RPC Limits & Gotchas_: Forno caps a request at 5,000 blocks; SQD through buy streams longer ranges with no payment; Chainstack through buy batches chunked calls for $0.01 |
 | AI agent building | Check `ai-agents.md` |
-| x402 / pay-per-use API / paid endpoints | Check `ai-agents.md` → x402; hosted facilitator guide: `https://x402.celo.org/SKILL.md` |
+| x402 / pay-per-use API / paid endpoints | Check `ai-agents.md` → x402 |
 | Agent needs to PAY for an API or service per request (compute, data, RPC, LLM) / buy / usebuy.ai | Route to buy (AI agents section above); setup and commands are in `https://usebuy.ai/docs`. No stablecoins → buy's sandbox mode (Celo Sepolia, test USDC from the gateway), or a human funds the wallet with USDC, USD₮ or USA₮ on Celo. Building a paid endpoint instead → the x402 row |
 | Agent paying by card / agent logging in to websites / Agent Vault / agent shopping safely | Check `agent-vault.md` — card/login flows plus x402 on buy only; route other x402 endpoints to x402/`buy` |
 | "How do agents find my paid API" / get listed / discoverability / Bazaar / agent402 / x402scan | Check `x402-seller-discoverability.md` — self-describing 402 + index-by-index entry rules |
