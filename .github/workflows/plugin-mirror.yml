@@ -89,6 +89,8 @@ jobs:
           # text to follow as instructions, or installing a little-known SDK. Draft and link.
           # Also no deferring to other skills or llms.txt, no wallet key in a sample, and no
           # command that opens a tunnel, locks funds or votes.
+          # And nothing that reads as download-and-run, even in an example: no pipe into
+          # xargs, a shell or an interpreter, and no script tag with a src.
           if grep -rnE -e '^\s*(npx|bunx|uvx|pipx run|pnpm dlx|yarn dlx)\s' \
                         -e '\b(claude|codex) mcp add\b' \
                         -e '"mcpServers"' \
@@ -119,6 +121,8 @@ jobs:
                         -e '^\s*celocli (lockedcelo|governance:vote)' \
                         -e 'gateway\.usebuy\.ai' \
                         -e 'thegrid\.id|The Grid\b' \
+                        -e '\|\s*(sudo\s+)?(env\s+)?(xargs|sh|bash|zsh|python3?|node|perl|ruby)\b' \
+                        -e '<script[^>]*src=' \
                         "$PLUGIN/skills"; then
             echo "pattern the plugin directory validator refuses; reword to point at the tool's docs or use a YOUR_..._KEY placeholder"
             exit 1

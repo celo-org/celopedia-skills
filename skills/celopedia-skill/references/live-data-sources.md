@@ -58,8 +58,10 @@ Current round dates, pool amounts, stage criteria and application links are on h
 ```bash
 curl -s -X POST https://forno.celo.org \
   -H "Content-Type: application/json" \
-  -d '{"jsonrpc":"2.0","method":"eth_blockNumber","params":[],"id":1}' | jq -r '.result' | xargs printf "%d\n"
+  -d '{"jsonrpc":"2.0","method":"eth_blockNumber","params":[],"id":1}' | jq -r '.result'
 ```
+
+The result is hexadecimal, for example `0x10` for block 16.
 
 ### Balances
 
