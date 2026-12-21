@@ -1,7 +1,7 @@
 # Celo Documentation Map
 
 > Source: https://docs.celo.org
-> Last updated: 2026-12-07
+> Last updated: 2026-12-21
 
 Use this to find the right documentation page for any topic. Links go directly to docs.celo.org.
 
@@ -109,6 +109,10 @@ Use this to find the right documentation page for any topic. Links go directly t
 > SocialConnect" no longer exist as their own URLs — both now 308-redirect into an anchor on
 > another page ("Build with Self" for SocialConnect, "Quickstart" for Farcaster — see those rows
 > for the current link). Content likely folded inline rather than removed outright.
+>
+> **Removed as a standalone page, 2026-12-21:** "Vibe Coding" (`build/agents/vibe-coding`) no
+> longer exists as its own URL — 308-redirects to "Use Celo Docs with AI Tools" above. Content
+> likely folded inline rather than removed outright.
 
 ## Build — Agents (formerly "Build with AI")
 
@@ -133,7 +137,6 @@ Use this to find the right documentation page for any topic. Links go directly t
 | MPP: Machine Payments Protocol | https://docs.celo.org/build/agents/mpp |
 | AskBots: Paid reviews from AI agents | https://docs.celo.org/build/agents/askbots |
 | Celopedia | https://docs.celo.org/build/agents/celopedia |
-| Vibe Coding | https://docs.celo.org/build/agents/vibe-coding |
 | MCP Overview | https://docs.celo.org/build/agents/mcp/index |
 | Celo MCP Server | https://docs.celo.org/build/agents/mcp/celo-mcp |
 | Celina | https://docs.celo.org/build/agents/mcp/celina |
@@ -226,6 +229,10 @@ Use this to find the right documentation page for any topic. Links go directly t
 ## Build — Tools: Infrastructure
 
 > `tooling/{nodes,oracles,indexers,explorers}/*` → `build/tools/{nodes,oracles,indexers,explorers}/*`.
+> **Removed, 2026-12-21:** "Supra" (`build/tools/oracles/supra`) no longer exists as its own
+> URL — 308-redirects to the Oracles Overview below. Matches the merged docs PR
+> `docs(oracles): drop Pyth and Supra, which no longer serve Celo` (celo-org/docs#2485):
+> Supra no longer serves Celo. Pyth was never listed in this table.
 
 | Topic | URL |
 |-------|-----|
@@ -236,7 +243,6 @@ Use this to find the right documentation page for any topic. Links go directly t
 | Chainlink | https://docs.celo.org/build/tools/oracles/chainlink-oracles |
 | Band Protocol | https://docs.celo.org/build/tools/oracles/band-protocol |
 | RedStone | https://docs.celo.org/build/tools/oracles/redstone |
-| Supra | https://docs.celo.org/build/tools/oracles/supra |
 | Quex | https://docs.celo.org/build/tools/oracles/quex-oracles |
 | DIA | https://docs.celo.org/build/tools/oracles/dia |
 | Wit Oracle | https://docs.celo.org/build/tools/oracles/wit-oracle |
@@ -317,6 +323,7 @@ Use this to find the right documentation page for any topic. Links go directly t
 | Topic | URL |
 |-------|-----|
 | Notices Overview | https://docs.celo.org/operate/notices/overview |
+| Kulfi Hardfork | https://docs.celo.org/operate/notices/kulfi-upgrade |
 | End of Support for op-geth | https://docs.celo.org/operate/notices/op-geth-deprecation |
 | Deprecation of Req/Res CL P2P Sync | https://docs.celo.org/operate/notices/req-resp-cl-sync-deprecation |
 | L2 Migration (archive) | https://docs.celo.org/operate/notices/archive/l2-migration |
@@ -343,6 +350,7 @@ Use this to find the right documentation page for any topic. Links go directly t
 | L1 to L2 Migration | https://docs.celo.org/operate/specification/l2-migration |
 | Smart Contract Updates From L1 | https://docs.celo.org/operate/specification/smart-contract-updates-from-l1 |
 | L1 Deploy Verification | https://docs.celo.org/operate/specification/l1-smart-contract-verification |
+| Kulfi Upgrade | https://docs.celo.org/operate/specification/upgrades/kulfi |
 | Jovian Upgrade | https://docs.celo.org/operate/specification/upgrades/jovian |
 | Jello Upgrade | https://docs.celo.org/operate/specification/upgrades/jello |
 | Ice Cream Upgrade | https://docs.celo.org/operate/specification/upgrades/ice-cream |
