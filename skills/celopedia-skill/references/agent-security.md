@@ -15,10 +15,10 @@ Model output is untrusted input. It reaches your users as HTML, which makes your
 **The bug to avoid — host prefix matching.** A renderer that decides "is this my domain?" with a string prefix accepts every one of these:
 
 ```
-https://docs.example.org.evil.com/install    suffix — a different registrable domain
+https://docs.example.org.evil.com/p          suffix — a different registrable domain
 https://docs.example.org@evil.com/p          userinfo — the real host is evil.com
 https://docs.example.org:pw@evil.com/p       same, with a password
-https://docs.example.org./install            trailing dot
+https://docs.example.org./p                  trailing dot
 ```
 
 Each renders as a link styled exactly like a real citation. On a docs site whose value is trustworthy links to contract addresses and RPC endpoints, that is an assistant that phishes its own readers.

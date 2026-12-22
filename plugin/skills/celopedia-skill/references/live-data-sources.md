@@ -151,10 +151,7 @@ curl -s https://api.github.com/repos/celo-org/governance/contents/CGPs | jq -r '
 
 ### Read a specific CGP
 
-```bash
-# Replace 0232 in the URL with any CGP number
-curl -s 'https://raw.githubusercontent.com/celo-org/governance/main/CGPs/cgp-0232.md' | head -40
-```
+Each CGP is a page in the repository, for example https://github.com/celo-org/governance/blob/main/CGPs/cgp-0232.md. Replace `0232` with any CGP number.
 
 ### CGP frontmatter fields
 
