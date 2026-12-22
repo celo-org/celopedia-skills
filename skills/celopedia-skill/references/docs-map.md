@@ -1,7 +1,7 @@
 # Celo Documentation Map
 
 > Source: https://docs.celo.org
-> Last updated: 2026-12-07
+> Last updated: 2026-12-18
 
 Use this to find the right documentation page for any topic. Links go directly to docs.celo.org.
 
@@ -319,6 +319,7 @@ Use this to find the right documentation page for any topic. Links go directly t
 | Notices Overview | https://docs.celo.org/operate/notices/overview |
 | End of Support for op-geth | https://docs.celo.org/operate/notices/op-geth-deprecation |
 | Deprecation of Req/Res CL P2P Sync | https://docs.celo.org/operate/notices/req-resp-cl-sync-deprecation |
+| Kulfi Hardfork | https://docs.celo.org/operate/notices/kulfi-upgrade |
 | L2 Migration (archive) | https://docs.celo.org/operate/notices/archive/l2-migration |
 | Jello Hardfork — ZK (archive) | https://docs.celo.org/operate/notices/archive/jello-upgrade |
 | Jovian Hardfork (archive) | https://docs.celo.org/operate/notices/archive/jovian-upgrade |
@@ -347,6 +348,7 @@ Use this to find the right documentation page for any topic. Links go directly t
 | Jello Upgrade | https://docs.celo.org/operate/specification/upgrades/jello |
 | Ice Cream Upgrade | https://docs.celo.org/operate/specification/upgrades/ice-cream |
 | Isthmus Upgrade | https://docs.celo.org/operate/specification/upgrades/isthmus |
+| Kulfi Upgrade | https://docs.celo.org/operate/specification/upgrades/kulfi |
 
 ---
 
