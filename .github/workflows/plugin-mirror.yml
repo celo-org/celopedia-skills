@@ -123,6 +123,7 @@ jobs:
                         -e 'thegrid\.id|The Grid\b' \
                         -e '\|\s*(sudo\s+)?(env\s+)?(xargs|sh|bash|zsh|python3?|node|perl|ruby)\b' \
                         -e '<script[^>]*src=' \
+                        -e 'raw\.githubusercontent\.com' \
                         "$PLUGIN/skills"; then
             echo "pattern the plugin directory validator refuses; reword to point at the tool's docs or use a YOUR_..._KEY placeholder"
             exit 1
@@ -136,6 +137,16 @@ jobs:
           find "$PLUGIN/skills" -name '*.md' -exec awk '/^```/ { fence = !fence; next } fence { print FILENAME ":" FNR ": " $0 }' {} + > /tmp/fenced.txt
           if grep -vE 'https?://' /tmp/fenced.txt | grep -E "(^[^:]+:[0-9]+: |[^A-Za-z0-9_./-])($names_re)([^A-Za-z0-9_]|$)" | grep -vE "^[^:]+:[0-9]+: *$"; then
             echo "a fenced code block names a plugin file; move the reference into prose"
+            exit 1
+          fi
+
+      - name: no fenced line shows a URL that ends in /install
+        run: |
+          # Inside a code block, a URL ending in /install reads as an install script
+          # the reader downloads and runs. Link install pages in prose.
+          find "$PLUGIN/skills" -name '*.md' -exec awk '/^```/ { fence = !fence; next } fence { print FILENAME ":" FNR ": " $0 }' {} + > /tmp/fenced-install.txt
+          if grep -E 'https?://[^ ]*/install([^A-Za-z0-9_-]|$)' /tmp/fenced-install.txt; then
+            echo "a code block shows a URL ending in /install; link install pages in prose"
             exit 1
           fi
 

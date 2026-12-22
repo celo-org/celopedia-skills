@@ -10,7 +10,7 @@ homepage: https://celo.org
 license: Apache-2.0
 metadata:
   author: celo-org
-  version: "2.17.5"
+  version: "2.17.6"
 ---
 
 # Celopedia Skill
