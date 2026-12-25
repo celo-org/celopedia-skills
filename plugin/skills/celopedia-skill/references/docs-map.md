@@ -386,7 +386,7 @@ Use this to find the right documentation page for any topic. Links go directly t
 | Resource | URL |
 |----------|-----|
 | Website | https://celo.org |
-| Discord | https://discord.com/invite/celo |
+| Discord | https://discord.com/invite/celoorg |
 | Forum | https://forum.celo.org |
 | Faucet | https://faucet.celo.org/celo-sepolia |
 | FAQ | https://docs.celo.org/operate/operators/faq |
