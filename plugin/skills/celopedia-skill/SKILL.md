@@ -10,7 +10,7 @@ homepage: https://celo.org
 license: Apache-2.0
 metadata:
   author: celo-org
-  version: "2.17.8"
+  version: "2.17.9"
 ---
 
 # Celopedia Skill
@@ -130,8 +130,9 @@ Build AI agents that transact on Celo.
 - **Agents Open for Business Hackathon** (ended): Nov 20 – Dec 7, 2026; winners announced Dec 11. $5,000 across four tracks: Stablecoin Corridors (Textile FX), Agent Vault, Self Agent ID, Altana Agent Wallets. Every entry needed an ERC-8004 agent, Celo mainnet activity and an attribution tag on each counted transaction. Kept as a reference in `ai-agents.md` → _Agents Open for Business Hackathon (past)_. The previous hackathon, Agents on Open Rails, ended Nov 9, 2026.
 - Use cases for agents that transact in stablecoins: consumer money (savings, remittance, bill-pay, FX hedging), agentic commerce, DeFAI, prediction markets, freelancer/invoice agents
 - **Securing an agent or chatbot**: `agent-security.md` — rendering model output safely, scoping by grounding rather than prompt instructions, treating tool output as untrusted, Denial of Wallet budgeting, and what changes once the agent holds a key (injection reaching a signing path, x402 spend, permanent ERC-8004 reputation). Read it before shipping anything public.
+- **Agent preflight verification**: `agent-preflight.md`: build-time repo checks (Alfajores removal, manifest compliance, bytecode checks) and runtime ERC-8004 URI-drift and ownership checks before paying an x402 counterparty.
 
-**References**: `ai-agents.md`, `self-agent-id.md`, `agent-vault.md`, `agent-security.md`, `x402-seller-discoverability.md`
+**References**: `ai-agents.md`, `self-agent-id.md`, `agent-vault.md`, `agent-security.md`, `agent-preflight.md`, `x402-seller-discoverability.md`
 
 ### 6. Security & Audit Readiness
 
