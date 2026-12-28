@@ -163,6 +163,7 @@ CI (`plugin-mirror.yml`) checks that the mirror matches, that the `plugin.json` 
 |------|------|
 | [`governance.md`](skills/celopedia-skill/references/governance.md) | On-chain governance reference |
 | [`ai-agents.md`](skills/celopedia-skill/references/ai-agents.md) | ERC-8004, x402 + hosted Celo facilitator, MCP, Agent Skills |
+| [`agent-preflight.md`](skills/celopedia-skill/references/agent-preflight.md) | Build-time and runtime preflight checks for ERC-8004 URI drift, ownership, and x402 counterparties |
 | [`self-agent-id.md`](skills/celopedia-skill/references/self-agent-id.md) | Self Agent ID: proof-of-human on ERC-8004, soulbound NFT on Celo |
 | [`agent-vault.md`](skills/celopedia-skill/references/agent-vault.md) | Agent Vault (Self Labs): card payments and logins for agents with spending limits — not a Celo protocol |
 | [`security-patterns.md`](skills/celopedia-skill/references/security-patterns.md) | Celo-specific security risks (pairs with [pashov/skills](https://github.com/pashov/skills)) |

@@ -252,4 +252,4 @@ Before shipping an agent or assistant:
 - MDN, Subresource Integrity — https://developer.mozilla.org/en-US/docs/Web/Security/Subresource_Integrity
 - W3C CSP Level 3 — https://www.w3.org/TR/CSP3/
 - Denial of Wallet — https://genai.owasp.org/llmrisk/llm102025-unbounded-consumption/
-- Related Celopedia references: `ai-agents.md` (ERC-8004, x402, MCP), `self-agent-id.md`, `security-patterns.md` (Solidity/protocol layer), `contracts.md` (canonical addresses)
+- Related Celopedia references: `ai-agents.md` (ERC-8004, x402, MCP), `agent-preflight.md` (ERC-8004 URI-drift and counterparty preflight checks), `self-agent-id.md`, `security-patterns.md` (Solidity/protocol layer), `contracts.md` (canonical addresses)
