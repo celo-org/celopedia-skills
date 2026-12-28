@@ -20,6 +20,15 @@
 | Fault Proofs | ZK via Succinct SP1 (Jello hardfork) |
 | L1 → L2 Migration | March 26, 2025 (block 31,056,500) |
 
+> **Upcoming — Kulfi hardfork:** moves native CELO bridging from `OptimismPortal2` to a dedicated
+> `CeloGasBridgeL1`/`CeloGasBridgeL2` pair (dates below are tentative, as of 2026-12-28, all
+> 00:00 UTC). **Mainnet:** start a legacy CELO withdrawal to Ethereum before January 14, 2027
+> and finalize it before January 24, 2027. **Celo Sepolia:** start before January 2, 2027 and
+> finalize before January 12, 2027. **A legacy withdrawal not finalized by its network's
+> deadline can never be paid out — there is no refund path.** If you're building or operating a
+> CELO bridge integration, finalize every in-flight withdrawal before the relevant deadline; see
+> `docs-map.md` → _Operate — Notices & Hardforks_ for the live notice page.
+
 ### Fee-Accepted Tokens (Gas Abstraction)
 
 Users can pay gas fees with these ERC-20 tokens instead of native CELO. The address below is what you pass in the `feeCurrency` transaction field — **for USDC/USDT this is the 6→18 decimal adapter, NOT the token address**. Passing the token address will cause the transaction to fail.
