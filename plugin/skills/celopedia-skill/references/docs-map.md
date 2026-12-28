@@ -1,7 +1,7 @@
 # Celo Documentation Map
 
 > Source: https://docs.celo.org
-> Last updated: 2026-12-07
+> Last updated: 2026-12-28
 
 Use this to find the right documentation page for any topic. Links go directly to docs.celo.org.
 
@@ -133,12 +133,16 @@ Use this to find the right documentation page for any topic. Links go directly t
 | MPP: Machine Payments Protocol | https://docs.celo.org/build/agents/mpp |
 | AskBots: Paid reviews from AI agents | https://docs.celo.org/build/agents/askbots |
 | Celopedia | https://docs.celo.org/build/agents/celopedia |
-| Vibe Coding | https://docs.celo.org/build/agents/vibe-coding |
 | MCP Overview | https://docs.celo.org/build/agents/mcp/index |
 | Celo MCP Server | https://docs.celo.org/build/agents/mcp/celo-mcp |
 | Celina | https://docs.celo.org/build/agents/mcp/celina |
 | AI Agent Examples | https://docs.celo.org/build/agents/usecases |
 | Attribution Tags | https://docs.celo.org/build/agents/attribution-tags |
+
+> **Removed as a standalone page, 2026-12-28:** "Vibe Coding" (`build/agents/vibe-coding`) no
+> longer has its own URL — it 308-redirects into "Use Celo Docs with AI Tools"
+> (`build/agents/use-docs-with-ai`, see above), so this reads as content folded inline rather
+> than removed outright.
 
 ## Build — MiniPay
 
@@ -236,7 +240,6 @@ Use this to find the right documentation page for any topic. Links go directly t
 | Chainlink | https://docs.celo.org/build/tools/oracles/chainlink-oracles |
 | Band Protocol | https://docs.celo.org/build/tools/oracles/band-protocol |
 | RedStone | https://docs.celo.org/build/tools/oracles/redstone |
-| Supra | https://docs.celo.org/build/tools/oracles/supra |
 | Quex | https://docs.celo.org/build/tools/oracles/quex-oracles |
 | DIA | https://docs.celo.org/build/tools/oracles/dia |
 | Wit Oracle | https://docs.celo.org/build/tools/oracles/wit-oracle |
@@ -252,6 +255,11 @@ Use this to find the right documentation page for any topic. Links go directly t
 | Explorer Overview | https://docs.celo.org/build/tools/explorers/overview |
 | Block Explorer (Celoscan + Blockscout) | https://docs.celo.org/build/tools/explorers/block-explorers |
 | Analytics | https://docs.celo.org/build/tools/explorers/analytics |
+
+> **Removed as a standalone page, 2026-12-28:** "Supra" (`build/tools/oracles/supra`) no longer
+> has its own tutorial URL — it 308-redirects to the Oracles Overview index
+> (`build/tools/oracles/index`, above) rather than to another individual oracle page, and the
+> live sitemap carries no replacement Supra tutorial.
 
 ## Build — Tools: Wallets
 
@@ -326,6 +334,13 @@ Use this to find the right documentation page for any topic. Links go directly t
 | Ice Cream Hardfork — EigenDA v2 (archive) | https://docs.celo.org/operate/notices/archive/eigenda-v2-upgrade |
 | L1 Fusaka Upgrade (archive) | https://docs.celo.org/operate/notices/archive/l1-fusaka-upgrade |
 | Celo Sepolia Launch (archive) | https://docs.celo.org/operate/notices/archive/celo-sepolia-launch |
+| Kulfi Hardfork | https://docs.celo.org/operate/notices/kulfi-upgrade |
+
+> **New page, 2026-12-28:** "Kulfi Hardfork" — not yet an archive notice; this is the live,
+> upcoming-upgrade page (tentative Jan 2027 dates as of this run). Moves CELO's native bridge
+> from `OptimismPortal2` to a dedicated `CeloGasBridgeL1`/`CeloGasBridgeL2` pair (Custom Gas
+> Token v2). See this run's PR body, Needs Review, before touching `contracts.md` or
+> `network-info.md` for this — the new bridge contract addresses aren't published yet.
 
 ## Operate — L2 Specification
 
@@ -347,6 +362,11 @@ Use this to find the right documentation page for any topic. Links go directly t
 | Jello Upgrade | https://docs.celo.org/operate/specification/upgrades/jello |
 | Ice Cream Upgrade | https://docs.celo.org/operate/specification/upgrades/ice-cream |
 | Isthmus Upgrade | https://docs.celo.org/operate/specification/upgrades/isthmus |
+| Kulfi Upgrade | https://docs.celo.org/operate/specification/upgrades/kulfi |
+
+> **New page, 2026-12-28:** the technical spec for the Kulfi hardfork (see the Notices &
+> Hardforks section above) — `CeloGasBridgeL1`/`CeloGasBridgeL2` contract behavior, the L1
+> contract upgrade to op-contracts v6.0.0, and the bridging-pause mechanics.
 
 ---
 

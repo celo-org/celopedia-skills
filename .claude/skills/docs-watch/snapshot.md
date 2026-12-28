@@ -4,6 +4,79 @@ Baseline seeded: 2026-07-07 (from the repo's own reference files, not a fresh
 live fetch — their own "Last updated" stamp is 2026-04-15, so treat this
 snapshot as unverified against live sources until the first real run).
 
+Last attempt: 2026-12-28 — PARTIAL BLOCK, same pattern as every run since
+2026-08-24 (same `403`/connection-refused signature, confirmed with a retry, for every host
+below, including a second direct check of `www.celopg.eco`: it connects fine and 301-redirects
+to the bare `celopg.eco`, which is itself still blocked — same redirect-target pattern as every
+prior run, not new): `celopg.eco`, `docs.minipay.xyz`, `minipay.to`, `developer.minipay.to`,
+`link.minipay.xyz`, `askbots.ai`, `api.x402.celo.org`/`x402.celo.org`, `ramp.ripio.com`,
+`bridge.ripio.com`, `api.textilecredit.com`, `api.geckoterminal.com`, `li.quest` — an eleventh
+consecutive run blocked on `celopg.eco`/`docs.minipay.xyz` specifically. Reachable:
+`docs.celo.org`, `api.llama.fi`, `forno.celo.org`. **New this run: source 8 (the celo-org/docs
+monthly freshness run) could not be checked at all** — `gh api repos/celo-org/docs/...` returns
+"GitHub access to this repository is not enabled for this session" (this session's GitHub scope
+is `celo-org/celopedia-skills` only); a `search/issues` query scoped to `repo:celo-org/docs` ran
+but returned zero hits for a "Docs freshness" PR or issue title, which is not conclusive given
+the direct-access denial. Flagged in this run's PR as a tooling gap, not re-attempted via
+`add_repo` (out of this session's repository scope). **Findings this run:**
+1. **2 new docs.celo.org pages, 2 pages gone as standalone URLs** (reference update): diffed the
+   full live `llms.txt` URL list (232 URLs) against every URL in `docs-map.md`. New: "Kulfi
+   Hardfork" (`operate/notices/kulfi-upgrade`) and "Kulfi Upgrade" (`operate/specification/upgrades/kulfi`)
+   — the notice and technical-spec pages for an upcoming OP Stack maintenance hardfork that moves
+   CELO, Celo's gas token, from the legacy custom-gas-token design to Custom Gas Token v2: a new
+   dedicated `CeloGasBridgeL1` (Ethereum) / `CeloGasBridgeL2` (Celo) pair takes over native CELO
+   bridging from `OptimismPortal2`, which currently holds the L1 CELO. Both pages confirmed live
+   (200), added to `docs-map.md`'s Operate — Notices & Hardforks and Operate — L2 Specification
+   sections respectively. **Not a contracts.md/network-info.md edit this run** — see Needs Review
+   below; the new bridge's addresses aren't published yet (tentative mainnet dates
+   2027-01-14 cutoff / 2027-01-25 upgrade, still "tentative" per the page itself) and
+   `contracts.md` still correctly reflects the *current*, pre-Kulfi bridge
+   (`OptimismPortalProxy` as the L1 CELO custodian). Gone as standalone pages: "Vibe Coding"
+   (`build/agents/vibe-coding`, 308→`build/agents/use-docs-with-ai`) and "Supra"
+   (`build/tools/oracles/supra`, 308→`build/tools/oracles/index`, the Oracles Overview index,
+   not another individual oracle tutorial) — both dropped from `docs-map.md` with a note. No
+   other sitemap additions, removals, or renames beyond the already-out-of-scope Celo CLI 19
+   per-subcommand pages. `api-reference/openapi.json` still 404.
+2. `contracts.md` re-verified address-by-address against live `core-contracts`,
+   `stablecoin-contracts`, `l1-contracts`, `uniswap-contracts` — unchanged from 2026-12-07. The
+   `stablecoin-contracts` live page now visibly includes every third-party token (previously
+   this file's own note said those were sourced from `build-with-local-stablecoin` instead) with
+   both mainnet and Celo Sepolia columns — a presentation change on docs.celo.org's side, not a
+   fact change: every address checked (including USA₮'s feeCurrency-adapter-vs-token-address
+   pair) still matches `contracts.md` exactly. `network-info.md`'s chain IDs, RPC, and all 7
+   named fee-currency addresses (re-verified against the live `fee-currencies` page, which now
+   also publishes a full Celo Sepolia fee-currency table — not previously tracked, not flagged,
+   same "testnet subset out of scope" gap as the Sepolia core-contract rows noted on 2026-12-07)
+   unchanged.
+3. `ecosystem.md`'s tracked DefiLlama Celo-chain TVL figures: all but two moved by well under 2×
+   versus last-recorded values (Textile FX $807K → $871K, Uniswap V3 $3.20M → $3.19M, Aave V3
+   $2.55M → $2.26M, Mento V2 $903K → $902K, stCELO $786K → $791K, Ubeswap V2 $798K → $630K,
+   Uniswap V4 $739K → $764K, Feather $463K → $461K, Morpho Blue $464K → $465K, Mento V3 $529K →
+   $490K, Curve DEX $273K → $152K, TheDeep $241K → $233K, ICHI $221K → $213K, Untangled Vault
+   $144K → $144K) — per this file's own >2×/zero-cross rule, no figures updated. AutoRange
+   ($35.0K) and Velodrome V3 ($30.4K) stay below/at the floor. **Needs review — two zero-crosses:**
+   Superfluid ($427K → **$0**) and SushiSwap ($186K → **$0**) both now show exactly `chainTvls.Celo
+   = 0` on DefiLlama (key present, not missing — `Celo` still listed in both protocols'
+   `chains` array, neither flagged `deadUrl`). Given this exact kind of signal has been a
+   DefiLlama data-quality false positive before (Toucan's `deadUrl`/`chains: []` flags, the
+   2026-10-16 `.tvl`-vs-`chainTvls.Celo` methodology bug), this is left unresolved for a human
+   to decide — real liquidity drain vs. a DefiLlama attribution gap — rather than removed from
+   `ecosystem.md`'s DEXes / Payments & Streaming tables on this run's own say-so.
+4. **Unresolved from last run, unchanged — not re-flagged as new:** Toucan Protocol still shows
+   `chains: []` and `deadUrl: true` on DefiLlama, still pending a human check from an
+   unrestricted network. LayerZero V2 (Celo TVL now ~$488K, still Bridge category with no
+   fitting DeFi-Protocols-table row, still pending a human categorization call), Autofarm (still
+   `deadUrl: true` on DefiLlama, ~$10.5K, unchanged), and Moola Market (~$674K, exclusion
+   decision stands).
+5. Source 7's on-chain checks (`forno.celo.org`) ran clean: Aave `getReservesList` still decodes
+   to USDC/USDT/EURm/USDm/CELO/WETH (no wFIAT), CapyFi Comptroller `eth_getCode` still returns
+   `0x` (no code) — both unchanged from 2026-12-07. Every third-party wFIAT/x402 API is still
+   blocked (see above); liquidity/route/x402-asset facts in section 7 remain unverified, still
+   dated 2026-10-22.
+`SKILL.md` bumped 2.17.8 → 2.17.9 for this data refresh; `plugin/` mirror
+(`plugin/skills/celopedia-skill/`, `plugin/.claude-plugin/plugin.json`) synced to match. See PR
+for this run, `docs-watch/2026-12-28` branch.
+
 Last attempt: 2026-12-07 — PARTIAL BLOCK, same pattern as every run since
 2026-08-24 (403 "no rule or network setting allows this host" on the CONNECT tunnel, confirmed
 with a retry, for every host below): `celopg.eco` (both `www.celopg.eco`'s redirect target and
@@ -284,9 +357,21 @@ longer existed; deleted. `api-reference/openapi.json` returns 404
 ## 1. Docs sitemap (`docs-map.md`)
 
 - Source: `docs.celo.org/llms.txt`
-- Last verified: 2026-12-07 (originally 2026-10-05; re-verified 2026-10-16
+- Last verified: 2026-12-28 (originally 2026-10-05; re-verified 2026-10-16
   after a second live restructuring, 2026-10-19 after a third, and again
-  on 2026-10-26, 2026-11-02, 2026-11-16, 2026-11-23 and 2026-12-07 for new pages)
+  on 2026-10-26, 2026-11-02, 2026-11-16, 2026-11-23, 2026-12-07 and 2026-12-28 for new pages)
+- **2026-12-28 finding: 2 new pages, 2 pages gone as standalone URLs.** Diffed the full live
+  `llms.txt` URL list (232 URLs) against every URL in the file. New: "Kulfi Hardfork"
+  (`operate/notices/kulfi-upgrade`) and "Kulfi Upgrade" (`operate/specification/upgrades/kulfi`)
+  — both confirmed live (200), added to the Operate — Notices & Hardforks and Operate — L2
+  Specification sections. These describe an upcoming hardfork that replaces `OptimismPortal2`'s
+  role in CELO bridging with a new `CeloGasBridgeL1`/`CeloGasBridgeL2` pair; tentative dates only
+  (mainnet cutoff 2027-01-14, upgrade 2027-01-25) and no published contract addresses yet — see
+  `contracts.md` section below and this run's PR, Needs Review. Gone as standalone pages: "Vibe
+  Coding" (`build/agents/vibe-coding`, 308→`build/agents/use-docs-with-ai`) and "Supra"
+  (`build/tools/oracles/supra`, 308→`build/tools/oracles/index`) — both dropped from the file
+  with a note. No other additions, removals, or renames beyond the already-tracked-as-out-of-scope
+  Celo CLI 19 per-subcommand pages. `api-reference/openapi.json` still 404.
 - **2026-12-07 finding: 2 new pages, 2 pages gone as standalone URLs.** Diffed
   the full live `llms.txt` URL list (231 URLs) against every URL in the file.
   New: "Agentic DeFi on Celo" (`build/agents/defi`) and "Altana: Agent Wallets
@@ -396,7 +481,23 @@ longer existed; deleted. `api-reference/openapi.json` returns 404
   and its third-party-stablecoin cross-link were still pointing at the old
   path until this run — fixed, using source-1 data, not new contract-data
   drift)
-- Last verified: 2026-12-07 (previously 2026-11-23, 2026-11-16, 2026-11-02, 2026-10-26, 2026-10-19, 2026-10-05)
+- Last verified: 2026-12-28 (previously 2026-12-07, 2026-11-23, 2026-11-16, 2026-11-02, 2026-10-26, 2026-10-19, 2026-10-05)
+- **2026-12-28: re-verified, no drift.** Fetched `core-contracts`,
+  `l1-contracts`, `uniswap-contracts`, `stablecoin-contracts`, `fee-currencies` directly and
+  diffed every address against `contracts.md` and `network-info.md`: all 24 core protocol
+  mainnet contracts, the 11-contract Sepolia core subset, all 31 L1 mainnet + 7 tracked L1
+  Sepolia contracts, Uniswap V3 (14) and V4 (7) mainnet contracts, all 15 Mento stablecoins and
+  20 external/third-party stablecoins, unchanged from 2026-12-07. The live `stablecoin-contracts`
+  page now lists every third-party stablecoin inline (mainnet + Sepolia columns) instead of
+  only via the `build-with-local-stablecoin` cross-link this file's note previously assumed —
+  a docs.celo.org presentation change, not a fact change; USA₮'s feeCurrency-adapter
+  (`0x0357EE22…`) vs. token-address (`0xD2ab3C9A…`) pair, the one easy-to-transpose case,
+  double-checked line by line against the live `fee-currencies` page and still matches. Also
+  re-confirmed (not new drift, same gap noted 2026-12-07): the live `core-contracts`/
+  `l1-contracts` Sepolia tables and the live Uniswap V4 page carry more testnet addresses
+  (`EpochManagerEnabler`, `FeeHandler`, `ScoreManager`, several L1 Sepolia Impl addresses, a
+  Uniswap V4 Celo Sepolia deployment) than this file's curated testnet subset tracks — still
+  out of scope, not flagged as drift.
 - **2026-12-07: re-verified, no drift.** Fetched `core-contracts`,
   `l1-contracts.md`, `uniswap-contracts.md`, `stablecoin-contracts.md`
   directly and diffed every address against `contracts.md`: all 24 core
@@ -461,7 +562,15 @@ longer existed; deleted. `api-reference/openapi.json` returns 404
   before 2026-10-06; `network-info.md`'s own "Source:" link and its
   fee-currencies cross-link were still on the old paths until this run —
   fixed, using source-1 data)
-- Last verified: 2026-12-07 (previously 2026-11-23, 2026-11-16, 2026-11-02, 2026-10-26, 2026-10-19, 2026-10-05)
+- Last verified: 2026-12-28 (previously 2026-12-07, 2026-11-23, 2026-11-16, 2026-11-02, 2026-10-26, 2026-10-19, 2026-10-05)
+- **2026-12-28: re-verified by fetching both pages directly, no drift.**
+  Chain IDs (42220 / 11142220), RPC (`forno.celo.org` /
+  `forno.celo-sepolia.celo-testnet.org`), and the live `fee-currencies` page's full 20-token
+  mainnet allowlist (7 named in this file + the other 13 Mento local-currency stablecoins named
+  in prose) all match, unchanged from 2026-12-07. The live `fee-currencies` page now also
+  publishes a full Celo Sepolia Testnet fee-currency table (not previously present as its own
+  section) — not tracked by this file, same out-of-scope testnet gap noted in `contracts.md`'s
+  section, not flagged as drift.
 - **2026-12-07: re-verified by fetching both pages directly, no drift.**
   Chain IDs (42220 / 11142220, Sepolia), RPC (`forno.celo.org`), and the
   live `fee-currencies` page's full 20-token mainnet allowlist (7 named in
@@ -508,7 +617,27 @@ longer existed; deleted. `api-reference/openapi.json` returns 404
 
 - Source: DefiLlama (`api.llama.fi/protocols`, `api.llama.fi/protocol/<slug>`),
   docs.celo.org, celo.org/ecosystem
-- Last verified: 2026-12-07 (TVL methodology corrected 2026-10-16)
+- Last verified: 2026-12-28 (TVL methodology corrected 2026-10-16)
+- **2026-12-28: re-verified against `api.llama.fi/protocols` `chainTvls.Celo`.** Most tracked
+  figures moved well under 2× versus last-recorded values (Textile FX $807K → $871K, Uniswap V3
+  $3.20M → $3.19M, Aave V3 $2.55M → $2.26M, Mento V2 $903K → $902K, stCELO $786K → $791K,
+  Ubeswap V2 $798K → $630K, Uniswap V4 $739K → $764K, Feather $463K → $461K, Morpho Blue $464K →
+  $465K, Mento V3 $529K → $490K, Curve DEX $273K → $152K, TheDeep $241K → $233K, ICHI $221K →
+  $213K, Untangled Vault $144K → $144K) — `ecosystem.md` not edited for TVL figures this run.
+  AutoRange ($35.0K) and Velodrome V3 ($30.4K) stay below/at the floor.
+  **New needs-review finding: Superfluid and SushiSwap both zero-crossed.** Superfluid's
+  Celo TVL went $427K → **$0**, SushiSwap's went $186K → **$0** — both confirmed as the key
+  `chainTvls.Celo` present with value `0` (not absent/`None`), both still list `Celo` in their
+  `chains` array, neither is flagged `deadUrl`. This is the file's own zero-cross trigger, but
+  given this exact signal shape (zero/`deadUrl`/empty-chains on DefiLlama while the protocol is
+  still demonstrably live) has been a confirmed DefiLlama false positive before for this file
+  (Toucan, UNCX Network V3's pre-10-16 TVL-field bug), left in `ecosystem.md`'s DEXes and
+  Payments & Streaming tables unchanged pending a human call — real TVL drain vs. a DefiLlama
+  attribution gap for Celo specifically — rather than removed on this run's own say-so. Moola
+  Market (~$674K) and Autofarm (~$10.5K, `deadUrl: true`) remain excluded/unresolved — unchanged,
+  not re-flagged. Toucan Protocol still shows `chains: []`/`deadUrl: true` — same unresolved
+  flag as 2026-11-23/2026-12-07, not new. LayerZero V2 now shows ~$488K Celo TVL (was ~$549K),
+  still pending the same human categorization call — not new.
 - **2026-12-07: re-verified against `api.llama.fi/protocols`
   `chainTvls.Celo`.** No tracked figure crossed the 2×/zero-cross threshold
   versus last-recorded values (Textile FX $936K → $807K, Uniswap V3 $3.16M →
@@ -743,6 +872,12 @@ longer existed; deleted. `api-reference/openapi.json` returns 404
   `www.` redirect target), confirmed with a retry. Still unconfirmed since
   2026-05-18, as escalated on 2026-11-16 and 2026-11-23 — not re-attempting
   the underlying allowlist fix from here.
+- **2026-12-28: ninth consecutive blocked attempt.** `www.celopg.eco` itself connects (HTTP/2,
+  valid TLS) but 301-redirects to the bare `celopg.eco`, which is still `403 "no rule or network
+  setting allows this host"` — same redirect-target block as every run since 2026-08-24,
+  confirmed with a retry. End dates below are now over seven months in the past relative to
+  this run; still unconfirmed. Not re-attempting the underlying allowlist fix from here, per the
+  2026-11-16/2026-11-23 escalation note.
 
 ## 6. MiniPay docs (`minipay-docs-map.md`, `minipay-requirements.md`, `minipay-common-mistakes.md`)
 
@@ -794,6 +929,10 @@ longer existed; deleted. `api-reference/openapi.json` returns 404
   `403 "no rule or network setting allows this host"`, confirmed with a
   retry. Facts below remain unchanged from 2026-09-10, seven runs blocked
   running.
+- **2026-12-28: still blocked, same hosts** — `docs.minipay.xyz`, `minipay.to`,
+  `developer.minipay.to`, `link.minipay.xyz`, `askbots.ai` all `403 "no rule or network setting
+  allows this host"`, confirmed with a retry. Facts below remain unchanged from 2026-09-10,
+  eight runs blocked running.
 
 ## 7. wFIAT access (`wfiat-access.md`)
 
@@ -847,6 +986,13 @@ longer existed; deleted. `api-reference/openapi.json` returns 404
   confirmed with a retry. Liquidity/route/x402-asset facts below remain
   unverified, still dated 2026-10-22 — now six runs running without a live
   recheck.
+- **2026-12-28: same partial block.** `forno.celo.org` on-chain reads re-ran clean and
+  unchanged: Aave `getReservesList` decodes to `[USDC, USDT, EURm, USDm, CELO, WETH]`, CapyFi
+  Comptroller `eth_getCode` still returns `0x`. Every third-party API (`api.x402.celo.org`,
+  `x402.celo.org`, `ramp.ripio.com`, `bridge.ripio.com`, `api.textilecredit.com`,
+  `api.geckoterminal.com`, `li.quest`) still `403 "no rule or network setting allows this
+  host"`, confirmed with a retry. Liquidity/route/x402-asset facts below remain unverified,
+  still dated 2026-10-22 — now seven runs running without a live recheck.
 - x402 mainnet assets: USDC, USDT, USAT (eip3009); wARS, wBRL, wMXN, wCOP,
   wPEN, wCLP, cNGN (permit2). `eip2612GasSponsoring`: true for the six
   wFIAT, false for cNGN and the eip3009 assets.
@@ -860,3 +1006,19 @@ longer existed; deleted. `api-reference/openapi.json` returns 404
 - Aave v3 Celo reserves: USDC, USDT, WETH, USDm, CELO, EURm (no wFIAT).
   CapyFi Comptroller `0x0b9af1fd73885aD52680A1aeAa7A3f17AC702afA` on Celo:
   no code.
+
+## 8. Docs freshness run (`celo-org/docs` monthly workflow)
+
+- Source: `gh pr list -R celo-org/docs --search "head:freshness/<YM>" ...` and
+  `gh issue list -R celo-org/docs --search "Docs freshness in:title" ...`, per SKILL.md
+- **Not checkable this run (first attempt) — this session's GitHub access is scoped to
+  `celo-org/celopedia-skills` only.** `gh api repos/celo-org/docs/...` returns "GitHub access
+  to this repository is not enabled for this session"; a `gh api search/issues` query scoped to
+  `repo:celo-org/docs` with `"Docs freshness" in:title` ran (search isn't blocked the same way)
+  but returned zero hits, which isn't conclusive given the direct-access denial — it could mean
+  no freshness PR/issue exists for December 2026 yet, or that search can't see this private/
+  scoped repo either. Not resolved by attaching the repo via `add_repo`, since that would widen
+  this session's GitHub scope beyond what it's been given — flagged in this run's PR instead for
+  a human to either grant this session (or docs-watch's environment) read access to
+  `celo-org/docs`, or re-route this check through a tool that already has it.
+- Re-check as soon as this session (or whatever runs docs-watch) can read `celo-org/docs`.
