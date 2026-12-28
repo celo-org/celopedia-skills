@@ -171,8 +171,12 @@ Frax also issues WFRAX, frxETH and sfrxETH natively on Celo as LayerZero OFTs (n
 | Chainlink | https://docs.celo.org/build/tools/oracles/chainlink-oracles |
 | Band Protocol | https://docs.celo.org/build/tools/oracles/band-protocol |
 | RedStone | https://docs.celo.org/build/tools/oracles/redstone |
-| Supra | https://docs.celo.org/build/tools/oracles/supra |
 | Quex | https://docs.celo.org/build/tools/oracles/quex-oracles |
+
+> "Supra" (previously `tools/oracles/supra`) dropped above, 2026-12-28 — its docs.celo.org page
+> no longer exists as a standalone tutorial (308s to the Oracles Overview index), and per
+> celo-org/docs#2485 that's because Supra no longer serves Celo, not a reorganization. See
+> `docs-map.md` → _Build — Tools: Infrastructure_.
 
 ### Data Indexers
 
@@ -310,10 +314,10 @@ Celo is positioning itself for AI agent use cases:
   - Docs: https://docs.celo.org/build/agents/x402
 - **Celo MCP Server**: Model Context Protocol for blockchain data
   - Docs: https://docs.celo.org/build/agents/mcp/celo-mcp
-- **Vibe Coding**: AI-assisted development on Celo
-  - Docs: https://docs.celo.org/build/agents/vibe-coding
 
-> The full list of agent pages is in `docs-map.md` → _Build — Agents_.
+> The full list of agent pages is in `docs-map.md` → _Build — Agents_. "Vibe Coding" (previously
+> `build/agents/vibe-coding`) dropped above, 2026-12-28 — its page is now folded into "Use Celo
+> Docs with AI Tools" (`build/agents/use-docs-with-ai`), no longer a standalone agent topic.
 
 ---
 

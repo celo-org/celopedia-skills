@@ -258,8 +258,10 @@ Use this to find the right documentation page for any topic. Links go directly t
 
 > **Removed as a standalone page, 2026-12-28:** "Supra" (`build/tools/oracles/supra`) no longer
 > has its own tutorial URL — it 308-redirects to the Oracles Overview index
-> (`build/tools/oracles/index`, above) rather than to another individual oracle page, and the
-> live sitemap carries no replacement Supra tutorial.
+> (`build/tools/oracles/index`, above) rather than to another individual oracle page. Per
+> celo-org/docs#2485 (per review on this run's PR; not independently confirmed here — this
+> session can't read celo-org/docs), the page was removed because Supra no longer serves Celo,
+> not merely reorganized.
 
 ## Build — Tools: Wallets
 
@@ -339,8 +341,10 @@ Use this to find the right documentation page for any topic. Links go directly t
 > **New page, 2026-12-28:** "Kulfi Hardfork" — not yet an archive notice; this is the live,
 > upcoming-upgrade page (tentative Jan 2027 dates as of this run). Moves CELO's native bridge
 > from `OptimismPortal2` to a dedicated `CeloGasBridgeL1`/`CeloGasBridgeL2` pair (Custom Gas
-> Token v2). See this run's PR body, Needs Review, before touching `contracts.md` or
-> `network-info.md` for this — the new bridge contract addresses aren't published yet.
+> Token v2). `CeloGasBridgeL2` is a Celo predeploy, already published at
+> `0x42000000000000000000000000000000000007ef`; only `CeloGasBridgeL1`'s Ethereum-side
+> addresses are still TBD. See this run's PR body, Needs Review, before touching `contracts.md`
+> or `network-info.md` for this.
 
 ## Operate — L2 Specification
 

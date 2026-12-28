@@ -28,13 +28,24 @@ the direct-access denial. Flagged in this run's PR as a tooling gap, not re-atte
    bridging from `OptimismPortal2`, which currently holds the L1 CELO. Both pages confirmed live
    (200), added to `docs-map.md`'s Operate — Notices & Hardforks and Operate — L2 Specification
    sections respectively. **Not a contracts.md/network-info.md edit this run** — see Needs Review
-   below; the new bridge's addresses aren't published yet (tentative mainnet dates
-   2027-01-14 cutoff / 2027-01-25 upgrade, still "tentative" per the page itself) and
-   `contracts.md` still correctly reflects the *current*, pre-Kulfi bridge
-   (`OptimismPortalProxy` as the L1 CELO custodian). Gone as standalone pages: "Vibe Coding"
+   below. **Correction (2026-12-28 review, ghozzza):** the first push of this branch said the
+   new bridge's addresses "aren't published yet" without qualification — wrong. `CeloGasBridgeL2`
+   is a Celo predeploy, already published at `0x42000000000000000000000000000000000007ef` (spec
+   page §L2 changes); only `CeloGasBridgeL1`'s Ethereum-side address is still TBD (spec page
+   §CeloGasBridgeL1: "Its addresses are TBD"). Tentative mainnet dates 2027-01-14 cutoff /
+   2027-01-25 upgrade, still "tentative" per the page itself. `contracts.md` still correctly
+   reflects the *current*, pre-Kulfi bridge (`OptimismPortalProxy` as the L1 CELO custodian) —
+   not editing it for the L1 side's TBD address, and not adding the L2 predeploy address either,
+   since it's one half of a bridge pair that doesn't exist yet operationally. Added a short
+   Kulfi warning to `network-info.md` next to the Native Bridge line per the same review's
+   non-blocking suggestion. Gone as standalone pages: "Vibe Coding"
    (`build/agents/vibe-coding`, 308→`build/agents/use-docs-with-ai`) and "Supra"
-   (`build/tools/oracles/supra`, 308→`build/tools/oracles/index`, the Oracles Overview index,
-   not another individual oracle tutorial) — both dropped from `docs-map.md` with a note. No
+   (`build/tools/oracles/supra`, 308→`build/tools/oracles/index`, the Oracles Overview index —
+   per celo-org/docs#2485 per the same review, removed because Supra no longer serves Celo, not
+   a reorganization; not independently confirmed here, this session can't read celo-org/docs) —
+   both dropped from `docs-map.md` with a note, and also dropped from `ecosystem.md`'s own
+   Oracles table and AI & Agent Infrastructure list, which still linked both (missed on the
+   first push; `docs-map.md` isn't the only file that mirrors the sitemap). No
    other sitemap additions, removals, or renames beyond the already-out-of-scope Celo CLI 19
    per-subcommand pages. `api-reference/openapi.json` still 404.
 2. `contracts.md` re-verified address-by-address against live `core-contracts`,
@@ -366,11 +377,14 @@ longer existed; deleted. `api-reference/openapi.json` returns 404
   — both confirmed live (200), added to the Operate — Notices & Hardforks and Operate — L2
   Specification sections. These describe an upcoming hardfork that replaces `OptimismPortal2`'s
   role in CELO bridging with a new `CeloGasBridgeL1`/`CeloGasBridgeL2` pair; tentative dates only
-  (mainnet cutoff 2027-01-14, upgrade 2027-01-25) and no published contract addresses yet — see
-  `contracts.md` section below and this run's PR, Needs Review. Gone as standalone pages: "Vibe
-  Coding" (`build/agents/vibe-coding`, 308→`build/agents/use-docs-with-ai`) and "Supra"
-  (`build/tools/oracles/supra`, 308→`build/tools/oracles/index`) — both dropped from the file
-  with a note. No other additions, removals, or renames beyond the already-tracked-as-out-of-scope
+  (mainnet cutoff 2027-01-14, upgrade 2027-01-25). `CeloGasBridgeL2` (Celo predeploy) is already
+  published at `0x42000000000000000000000000000000000007ef`; only `CeloGasBridgeL1`'s
+  Ethereum-side address is still TBD — see `contracts.md` section below and this run's PR, Needs
+  Review. Gone as standalone pages: "Vibe Coding" (`build/agents/vibe-coding`,
+  308→`build/agents/use-docs-with-ai`) and "Supra" (`build/tools/oracles/supra`,
+  308→`build/tools/oracles/index`; per celo-org/docs#2485, because Supra no longer serves Celo,
+  not a reorganization) — both dropped from `docs-map.md` and `ecosystem.md` with a note. No
+  other additions, removals, or renames beyond the already-tracked-as-out-of-scope
   Celo CLI 19 per-subcommand pages. `api-reference/openapi.json` still 404.
 - **2026-12-07 finding: 2 new pages, 2 pages gone as standalone URLs.** Diffed
   the full live `llms.txt` URL list (231 URLs) against every URL in the file.
