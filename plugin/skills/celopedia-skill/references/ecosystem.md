@@ -174,9 +174,9 @@ Frax also issues WFRAX, frxETH and sfrxETH natively on Celo as LayerZero OFTs (n
 | Quex | https://docs.celo.org/build/tools/oracles/quex-oracles |
 
 > "Supra" (previously `tools/oracles/supra`) dropped above, 2026-12-28 — its docs.celo.org page
-> no longer exists as a standalone tutorial (308s to the Oracles Overview index), and per
-> celo-org/docs#2485 that's because Supra no longer serves Celo, not a reorganization. See
-> `docs-map.md` → _Build — Tools: Infrastructure_.
+> no longer exists as a standalone tutorial (308s to the Oracles Overview index, which now notes
+> Supra doesn't serve Celo). Removed because Supra stopped serving Celo, not a reorganization
+> (celo-org/docs#2485, per review). See `docs-map.md` → _Build — Tools: Infrastructure_.
 
 ### Data Indexers
 

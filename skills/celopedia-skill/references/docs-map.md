@@ -258,10 +258,10 @@ Use this to find the right documentation page for any topic. Links go directly t
 
 > **Removed as a standalone page, 2026-12-28:** "Supra" (`build/tools/oracles/supra`) no longer
 > has its own tutorial URL — it 308-redirects to the Oracles Overview index
-> (`build/tools/oracles/index`, above) rather than to another individual oracle page. Per
-> celo-org/docs#2485 (per review on this run's PR; not independently confirmed here — this
-> session can't read celo-org/docs), the page was removed because Supra no longer serves Celo,
-> not merely reorganized.
+> (`build/tools/oracles/index`, above), which now carries its own note: "Pyth Network and Supra
+> do not serve Celo... Celo is not in Supra's list of supported networks. Do not build on their
+> legacy Celo addresses." Confirmed live on that page — removed because Supra stopped serving
+> Celo, not merely reorganized (celo-org/docs#2485, per review).
 
 ## Build — Tools: Wallets
 

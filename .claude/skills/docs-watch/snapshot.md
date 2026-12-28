@@ -40,10 +40,11 @@ the direct-access denial. Flagged in this run's PR as a tooling gap, not re-atte
    Kulfi warning to `network-info.md` next to the Native Bridge line per the same review's
    non-blocking suggestion. Gone as standalone pages: "Vibe Coding"
    (`build/agents/vibe-coding`, 308→`build/agents/use-docs-with-ai`) and "Supra"
-   (`build/tools/oracles/supra`, 308→`build/tools/oracles/index`, the Oracles Overview index —
-   per celo-org/docs#2485 per the same review, removed because Supra no longer serves Celo, not
-   a reorganization; not independently confirmed here, this session can't read celo-org/docs) —
-   both dropped from `docs-map.md` with a note, and also dropped from `ecosystem.md`'s own
+   (`build/tools/oracles/supra`, 308→`build/tools/oracles/index`, the Oracles Overview index,
+   which now carries its own note confirming Supra doesn't serve Celo — independently checked
+   on that live page, not just taken from celo-org/docs#2485 per the review) — removed because
+   Supra stopped serving Celo, not a reorganization. Both dropped from `docs-map.md` with a
+   note, and also dropped from `ecosystem.md`'s own
    Oracles table and AI & Agent Infrastructure list, which still linked both (missed on the
    first push; `docs-map.md` isn't the only file that mirrors the sitemap). No
    other sitemap additions, removals, or renames beyond the already-out-of-scope Celo CLI 19
@@ -382,8 +383,9 @@ longer existed; deleted. `api-reference/openapi.json` returns 404
   Ethereum-side address is still TBD — see `contracts.md` section below and this run's PR, Needs
   Review. Gone as standalone pages: "Vibe Coding" (`build/agents/vibe-coding`,
   308→`build/agents/use-docs-with-ai`) and "Supra" (`build/tools/oracles/supra`,
-  308→`build/tools/oracles/index`; per celo-org/docs#2485, because Supra no longer serves Celo,
-  not a reorganization) — both dropped from `docs-map.md` and `ecosystem.md` with a note. No
+  308→`build/tools/oracles/index`, which now notes Supra doesn't serve Celo, confirmed live —
+  removed because Supra stopped serving Celo, not a reorganization) — both dropped from
+  `docs-map.md` and `ecosystem.md` with a note. No
   other additions, removals, or renames beyond the already-tracked-as-out-of-scope
   Celo CLI 19 per-subcommand pages. `api-reference/openapi.json` still 404.
 - **2026-12-07 finding: 2 new pages, 2 pages gone as standalone URLs.** Diffed
